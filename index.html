@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MacroCorp — инженерное бюро цифровых продуктов</title>
+<meta name="claude:search" content="Многостраничный сайт студии веб-разработки для малого и среднего бизнеса в тёмном корпоративном стиле. Интерактивное 3D-ядро на three.js, интро со сканированием, плавные переходы между страницами, кейсы, процесс, калькулятор стоимости и форма брифа. Похож на промо-сайты технологических компаний уровня Linear или Stripe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* DESIGN: near-black ground, near-white ink, cyan for details, blue only for actions. One family + mono. Hairlines. One big moment per page. */
+:root{color-scheme:dark;--bg:#07080A;--bg2:#0C0E12;--ink:#EDEFF2;--mute:#8A9099;--dim:#7A818B;--cy:#6FE3FF;--bl:#2F6BFF;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.16);--f:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;--m:'JetBrains Mono',ui-monospace,Menlo,monospace;--e:cubic-bezier(.22,1,.36,1);--e2:cubic-bezier(.65,0,.35,1);--pad:clamp(20px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3{font-weight:300;letter-spacing:-.035em;line-height:1.04;margin:0}h2{font-size:clamp(36px,5vw,72px)}h3{font-size:clamp(22px,2.2vw,30px);letter-spacing:-.02em;font-weight:400}
+p{margin:0}.mu{color:var(--mute)}.lab{font:500 11.5px/1.4 var(--m);color:var(--mute);letter-spacing:.04em}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:4px}
+::selection{background:var(--cy);color:#000}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ---- адаптация под планшеты и телефоны (только узкие экраны) ---- */
+@media(max-width:900px){.hud{display:none}.hero-foot{flex-direction:column;align-items:flex-start;gap:10px}.layers{height:300vh}.fg a{overflow-wrap:anywhere}.yours .slot{width:100%;max-width:100%;min-width:0}.yours .slot h3{overflow-wrap:anywhere}.yours .meta,.cs .meta{flex-wrap:wrap}}
+@media(max-width:600px){.hero{padding-top:150px}.hero h1{font-size:clamp(38px,11vw,56px)}.btn{height:48px}.hero .ctas .btn{flex:1 1 100%;justify-content:center}.sec{padding-block:96px}.head{margin-bottom:36px}.cta h2{font-size:clamp(40px,12vw,64px)}.fbig{margin-top:64px}.tabs{width:100%}.tabs button{flex:1 1 auto;padding:0 10px;font-size:13.5px}.res{padding:22px}.kp b{font-size:clamp(34px,10vw,48px)}.kp div{padding:20px 16px}.ph{padding-top:130px}.ph h1{font-size:clamp(40px,11vw,60px)}.chero h1{font-size:clamp(36px,10vw,56px)}.next{padding-block:72px}.fb{flex-direction:column}}
+@media(hover:none){.card::before{display:none}.marq .t{animation-duration:60s}}
+</style>
+</head>
+<body>
+
+<style>
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,footer,.hd{position:relative;z-index:2}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:#000;padding:10px 14px;border-radius:8px}.skip:focus{top:12px}
+.hd{position:fixed;inset:0 0 auto;z-index:50;transition:transform .5s var(--e),background .4s}
+.hd.up{transform:translateY(-100%)}.hd.sol{background:rgba(7,8,10,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hd .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;font-size:17px}
+.logo svg{width:22px;height:22px}
+.nav{display:flex;gap:26px;margin-left:auto;font-size:14.5px}
+.nav a{color:var(--mute);transition:color .2s;position:relative;padding:6px 0}
+.nav a:hover,.nav a[aria-current]{color:var(--ink)}
+.nav a[aria-current]::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:1px;background:var(--cy)}
+.kbd{font:500 11.5px var(--m);color:var(--mute);border:1px solid var(--line2);border-radius:6px;padding:6px 9px;transition:border-color .2s,color .2s}.kbd:hover{color:var(--ink);border-color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-size:15px;font-weight:500;transition:background .25s,border-color .25s,transform .3s var(--e);white-space:nowrap}
+.btn.p{background:var(--bl);color:#fff}.btn.p:hover{background:#4a7fff}
+.btn.g{border:1px solid var(--line2)}.btn.g:hover{border-color:var(--ink);background:rgba(255,255,255,.04)}
+.btn.s{height:40px;padding:0 18px;font-size:14px}
+.btn svg{width:14px;height:14px;transition:transform .3s var(--e)}.btn:hover svg{transform:translateX(3px)}
+.burger{display:none;width:44px;height:44px;margin-left:auto;position:relative}
+.burger i{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:transform .4s var(--e)}.burger i:first-child{top:18px}.burger i:last-child{top:25px}
+.menu-open .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}.menu-open .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.prog{position:absolute;left:0;bottom:0;height:1px;background:var(--cy);width:100%;transform-origin:0 50%;transform:scaleX(0)}
+.mnav{position:fixed;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:var(--pad);gap:6px;clip-path:inset(0 0 100% 0);transition:clip-path .6s var(--e2);visibility:hidden}
+.menu-open .mnav{clip-path:inset(0);visibility:visible}
+.mnav a{font-size:clamp(34px,9vw,56px);font-weight:300;letter-spacing:-.03em;padding:4px 0}
+@media(max-width:980px){.nav,.hd .kbd,.hd .btn{display:none}.burger{display:block}}
+</style>
+<button class="skip" id="skip">К содержимому</button>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a href="#home" class="logo" aria-label="MacroCorp — на главную"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 1.5 18.5 6.5 19.5 12 18.5 17.5 12 22.5 5.5 17.5 4.5 12 5.5 6.5Z"/><path d="M5.5 9.5h13M5.5 14.5h13" stroke="#6FE3FF"/></svg>MacroCorp</a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#services">Услуги</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#pricing">Цены</a><a href="#about">О студии</a>
+    </nav>
+    <button class="kbd" id="cmdBtn" aria-label="Быстрый переход">⌘ K</button>
+    <a href="#contact" class="btn p s mag">Обсудить проект</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+  </div>
+  <div class="prog" id="prog"></div>
+</header>
+<nav class="mnav" id="mnav" aria-label="Мобильное меню">
+  <a href="#home">Главная</a><a href="#services">Услуги</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#pricing">Цены</a><a href="#about">О студии</a><a href="#contact">Контакты</a>
+</nav>
+
+<style>
+#intro{position:fixed;inset:0;z-index:90;pointer-events:none;display:flex;flex-direction:column;justify-content:flex-end;padding:var(--pad);transition:opacity .8s var(--e)}
+#intro.go{opacity:0}
+#intro .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+#intro .n{font:300 clamp(64px,12vw,180px)/.9 var(--f);letter-spacing:-.05em}
+#intro .sk{position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--cy),transparent);opacity:.7;top:100%}
+#veil{position:fixed;inset:0;z-index:80;background:var(--bg2);transform:translateY(100%);display:grid;place-items:center;pointer-events:none;visibility:hidden}
+#veil.in{visibility:visible;transform:none;transition:transform .5s var(--e2)}
+#veil.out{visibility:visible;transform:translateY(-100%);transition:transform .6s var(--e2)}
+#veil .vl{font:300 clamp(40px,7vw,96px)/1 var(--f);letter-spacing:-.04em;opacity:0;transform:translateY(20px);transition:opacity .4s .12s,transform .5s .12s var(--e)}
+#veil.in .vl{opacity:1;transform:none}
+#veil .lab{position:absolute;bottom:var(--pad);left:var(--pad)}
+#cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;display:none}
+#cur i{position:absolute;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--ink)}
+#cur b{position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1px solid rgba(255,255,255,.35);transition:width .35s var(--e),height .35s var(--e),margin .35s var(--e),background .3s,border-color .3s;display:grid;place-items:center;font:500 10.5px var(--m);color:#000;overflow:hidden}
+#cur.on b{width:58px;height:58px;margin:-29px;border-color:var(--cy)}
+#cur.view b{width:92px;height:92px;margin:-46px;background:var(--ink);border-color:var(--ink)}
+@media(pointer:fine){#cur{display:block}body,a,button,label,summary{cursor:none}input,textarea,select{cursor:auto}}
+main,.hd{transition:opacity 1s var(--e)}.pre main,.pre .hd{opacity:0}
+</style>
+<div id="intro" aria-hidden="true">
+  <div class="sk" id="introScan"></div>
+  <div class="row"><span class="lab">ИНИЦИАЛИЗАЦИЯ ЯДРА · СКАНИРОВАНИЕ ПОВЕРХНОСТИ</span><span class="n" id="introN">000</span></div>
+</div>
+<div id="veil" aria-hidden="true"><span class="vl" id="veilL"></span><span class="lab" id="veilS">MACROCORP / ПЕРЕХОД</span></div>
+<div id="cur" aria-hidden="true"><i></i><b></b></div>
+
+<main id="main" tabindex="-1">
+
+<!-- ============ HOME ============ -->
+<style>
+.page{display:none}.page.on{display:block}
+.hero{min-height:100svh;display:grid;grid-template-rows:1fr auto;padding-top:120px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;width:100%}
+.hero h1{font-size:clamp(44px,7vw,112px);margin:22px 0 28px}
+.hero .sub{font-size:clamp(17px,1.4vw,20px);color:var(--mute);max-width:520px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:40px}
+.hud{position:absolute;inset:96px var(--pad) 24px;pointer-events:none}
+.hud span{position:absolute;font:500 11px var(--m);color:var(--dim)}
+.hud .a{right:0;top:0}.hud .b{right:0;bottom:56px}.hud .c{left:0;bottom:56px}
+.hud::before,.hud::after{content:'';position:absolute;width:14px;height:14px;border:1px solid var(--line2)}
+.hud::before{right:-8px;top:-8px;border-left:0;border-bottom:0}.hud::after{left:-8px;bottom:40px;border-right:0;border-top:0}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;padding-block:22px;border-top:1px solid var(--line)}
+.scrollhint{display:flex;align-items:center;gap:12px}.scrollhint i{width:1px;height:28px;background:var(--line2);position:relative;overflow:hidden}
+.scrollhint i::after{content:'';position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--cy);animation:sh 2s var(--e2) infinite}
+@keyframes sh{to{top:100%}}
+.poster{display:none}
+.no-gl .poster{display:block;width:min(420px,80%);justify-self:center;opacity:.9}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:200px}.hud .a,.hud .b{display:none}}
+/* split words */
+.w{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;opacity:0;transform:translateY(.35em);filter:blur(8px);transition:opacity .55s var(--e),transform .7s var(--e),filter .55s var(--e)}
+.in .w>span{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--e),transform .9s var(--e)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv,.no-js .w>span{opacity:1;transform:none;filter:none}
+</style>
+<section class="page" id="p-home" data-title="Главная">
+  <section class="hero" data-core="hero" id="hero">
+    <div class="hud" aria-hidden="true"><span class="a" id="hudFps">CORE v1.0 · — FPS</span><span class="b">НАВЕДИТЕ НА ЯДРО · КЛИК ПО СЕТКЕ</span><span class="c" id="hudClock">МСК —:—:—</span></div>
+    <div class="wrap">
+      <div>
+        <span class="lab rv">ИНЖЕНЕРНОЕ БЮРО ЦИФРОВЫХ ПРОДУКТОВ</span>
+        <h1 data-split>Сайты, которые работают как отдел продаж</h1>
+        <p class="sub rv">Сайты, лендинги, Telegram-боты, веб-дизайн и 3D-модели. Уровень крупной компании по цене малого бизнеса: лендинги от 8 000 ₽, запуск — от 3 дней.</p>
+        <div class="ctas rv"><a href="#pricing" class="btn p mag">Рассчитать проект <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></a><a href="#work" class="btn g mag" data-cursor="view">Готовые проекты</a></div>
+      </div>
+      <svg class="poster" viewBox="0 0 200 300" fill="none" stroke="#6FE3FF" stroke-width=".8" aria-hidden="true"><path d="M100 10 155 60 165 130 165 170 155 240 100 290 45 240 35 170 35 130 45 60Z" stroke="#EDEFF2" stroke-opacity=".5"/><path d="M50 95h100M45 135h110M45 175h110M50 215h100"/><path d="M100 10v280M45 60l110 180M155 60 45 240" stroke-opacity=".15"/></svg>
+    </div>
+    <div class="wrap hero-foot"><span class="lab">Сайты · Лендинги · Telegram-боты · Веб-дизайн · 3D-модели</span><span class="scrollhint lab"><i></i>Листайте</span></div>
+  </section>
+
+<style>
+.marq{border-block:1px solid var(--line);overflow:hidden;padding-block:22px;background:rgba(7,8,10,.6)}
+.marq .t{display:flex;gap:56px;width:max-content;animation:mq 40s linear infinite;font-size:clamp(18px,2vw,26px);font-weight:300;letter-spacing:-.02em;color:var(--mute)}
+.marq .t span::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--cy);margin-right:56px;vertical-align:middle;opacity:.6}
+@keyframes mq{to{transform:translateX(-50%)}}.marq:hover .t{animation-play-state:paused}
+</style>
+  <div class="marq" aria-label="Технологии"><div class="t" id="marq"></div></div>
+
+<style>
+.layers{height:380vh;position:relative}
+.layers .st{position:sticky;top:0;height:100svh;display:flex;align-items:center}
+.layers .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.layers h2{max-width:560px}
+.lyr{margin-top:40px;max-width:460px;border-top:1px solid var(--line)}
+.lyr div{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:120px 1fr;gap:16px;opacity:.35;transition:opacity .5s}
+.lyr div.on{opacity:1}.lyr b{font-weight:500}.lyr div.on b{color:var(--cy)}
+.tag{position:fixed;left:0;top:0;z-index:3;pointer-events:none;display:flex;align-items:center;gap:10px;opacity:0;font:500 11.5px var(--m);color:var(--ink);white-space:nowrap}
+.tag::before{content:'';width:40px;height:1px;background:var(--cy)}
+@media(max-width:900px){.layers .wrap{grid-template-columns:1fr}.layers .st{align-items:flex-end;padding-bottom:6vh}.lyr div{grid-template-columns:96px 1fr;padding:12px 0;font-size:15px}.tag{display:none}}
+</style>
+  <section class="layers" data-core="layers" id="layers">
+    <div class="st"><div class="wrap"><div>
+      <span class="lab">ЧТО ВЫ ПОЛУЧАЕТЕ</span>
+      <h2 data-split style="margin-top:18px">Сайт — это система из четырёх слоёв</h2>
+      <div class="lyr" id="lyr">
+        <div><b>Продажи</b><span class="mu">Заявки, калькуляторы и CRM. Каждый лид приходит с источником трафика.</span></div>
+        <div><b>Аналитика</b><span class="mu">Цели Метрики, вебвизор и Core Web Vitals. Видно, что работает.</span></div>
+        <div><b>Код</b><span class="mu">Next.js, TypeScript, CMS. Быстро, безопасно, без зависимости от разработчика.</span></div>
+        <div><b>Дизайн</b><span class="mu">Своя визуальная система, а не шаблон. Типографика, сетка, 3D.</span></div>
+      </div>
+    </div></div></div>
+  </section>
+  <div class="tag" id="tag0">L4 · ПРОДАЖИ</div><div class="tag" id="tag1">L3 · АНАЛИТИКА</div><div class="tag" id="tag2">L2 · КОД</div><div class="tag" id="tag3">L1 · ДИЗАЙН</div>
+
+<style>
+.sec{padding-block:clamp(110px,14vw,220px)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.head p{max-width:420px}
+.grid4{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.grid4 .card{border:1px solid var(--line);border-radius:14px}
+.card{position:relative;background:rgba(9,10,13,.82);padding:28px;transition:background .3s}
+.card:hover{background:rgba(20,22,27,.85)}
+.card::before{content:'';position:absolute;inset:0;padding:1px;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(111,227,255,.55),transparent 65%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before{opacity:1}
+.ico{height:150px;margin:-8px -8px 18px;position:relative;background:transparent}
+.ico svg{display:none;position:absolute;inset:30px;margin:auto;width:90px;height:90px}
+.no-gl .ico svg{display:block}
+.svc{display:flex;flex-direction:column}.svc h3{margin-bottom:10px}.svc .mu{font-size:15px;margin-bottom:26px}
+.svc .ft{display:flex;justify-content:space-between;margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}
+.grid4 .card{background:rgba(9,10,13,.55)}
+@media(max-width:1200px){.grid4{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:860px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid4{grid-template-columns:1fr}}
+</style>
+  <section class="sec wrap" data-core="dim">
+    <div class="head"><div><span class="lab">УСЛУГИ</span><h2 data-split style="margin-top:18px">Пять направлений.<br>Не больше</h2></div><p class="mu rv">Мы не делаем всё подряд. Только то, что умеем доводить до уровня, за который не стыдно перед крупным клиентом.</p></div>
+    <div class="grid4 rv" id="svcGrid"></div>
+  </section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.cs{display:block}.yours .slot{aspect-ratio:auto;height:calc(100% - 52px);min-height:240px;border:1px dashed var(--line2);border-radius:12px;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;transition:border-color .3s,background .3s}.yours:hover .slot{border-color:var(--cy);background:rgba(111,227,255,.03)}.yours .slot h3{font-size:clamp(24px,2.4vw,34px)}
+.mock{aspect-ratio:16/10.5;border-radius:12px;border:1px solid var(--line2);overflow:hidden;background:var(--c2);position:relative;transition:transform .7s var(--e)}
+.cs:hover .mock{transform:scale(.985)}
+.mock .bar{height:28px;border-bottom:1px solid rgba(255,255,255,.08);display:flex;align-items:center;gap:6px;padding-inline:12px;background:rgba(0,0,0,.25)}
+.mock .bar i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.18)}
+.mock .bar em{margin-left:12px;font:500 10px var(--m);color:rgba(255,255,255,.35);font-style:normal}
+.mock .shot{position:absolute;left:0;top:28px;width:100%;height:calc(100% - 28px);object-fit:cover;transition:transform 1s var(--e)}.cs:hover .mock .shot{transform:scale(1.04)}.mock .in[hidden]{display:none}
+.lart{position:absolute;left:0;right:0;top:28px;bottom:0;overflow:hidden;background:radial-gradient(ellipse 60% 45% at 55% 72%,#1d2027,#0A0B0D 72%)}
+.lart .strip{position:absolute;left:18%;right:18%;top:9%;height:2px;background:#F4F7FF;box-shadow:0 0 24px 6px rgba(244,247,255,.35)}.lart .s2{top:15%;left:28%;right:28%;opacity:.5}
+.lart svg{position:absolute;width:74%;left:13%;bottom:6%}
+.lart .lamp{position:absolute;width:38%;aspect-ratio:1;left:36%;top:38%;border-radius:50%;background:radial-gradient(circle,rgba(244,247,255,.22),transparent 65%);mix-blend-mode:screen;transition:transform 1.2s var(--e)}
+.cs:hover .lart .lamp{transform:translateX(-45%)}
+.mock{container-type:inline-size}.lart .lt{position:absolute;left:7%;top:24%;max-width:52%;font-weight:600;font-size:max(14px,5cqi);line-height:1.05;letter-spacing:-.03em;color:#ECEDEF}
+.lart .lb{position:absolute;left:7%;top:calc(24% + max(36px,13cqi));width:24%;height:7%;max-height:22px;background:#FF5B14;border-radius:2px}.shots4{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-block:72px}.shots4 figure{margin:0}.shots4 img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;border:1px solid var(--line2);display:block}.shots4 figcaption{margin-top:10px}@media(max-width:700px){.shots4{grid-template-columns:1fr}}
+.mock .in{position:absolute;inset:28px 0 0;padding:7% 8%;display:grid;grid-template-columns:1.1fr .9fr;gap:6%;align-items:center}
+.mock .ttl{font-size:clamp(16px,2.1vw,30px);line-height:1.05;letter-spacing:-.03em;color:#fff;font-weight:400}
+.mock .ln{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:10px}
+.mock .bt{display:inline-block;margin-top:16px;height:22px;width:42%;border-radius:11px;background:var(--c)}
+.mock .art{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 70%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 30%,#000) 100%);box-shadow:0 30px 60px -20px var(--c)}
+.mock.v1 .art{border-radius:18%;transform:rotate(12deg)}
+.mock.v2 .art{border-radius:50% 50% 12% 12%}
+.mock.v3 .art{clip-path:polygon(50% 0,100% 30%,100% 70%,50% 100%,0 70%,0 30%);border-radius:0}
+.mock.v4 .art{border-radius:24px;aspect-ratio:.8;background:repeating-linear-gradient(0deg,var(--c) 0 6%,transparent 6% 12%)}
+.cs .meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;align-items:baseline}
+.cs h3{font-size:22px}
+.cnav{display:flex;gap:8px}
+.cnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;transition:border-color .2s}.cnav button:hover{border-color:var(--ink)}
+.note{margin-top:28px}
+@media(max-width:1000px){.cases{grid-template-columns:1fr 1fr}}@media(max-width:640px){.cases{grid-template-columns:1fr}.yours .slot{height:auto;aspect-ratio:16/10}}
+</style>
+  <section class="sec" data-core="dim" style="padding-top:0">
+    <div class="wrap head"><div><span class="lab">ГОТОВЫЕ ПРОЕКТЫ</span><h2 data-split style="margin-top:18px">Примеры работ</h2></div><a href="#work" class="btn g mag">Все проекты</a></div>
+    <div class="wrap"><div class="cases rv" id="caseRow" aria-label="Готовые проекты"></div></div>
+  </section>
+
+<style>
+.route{position:relative;margin-top:24px}
+.route svg{width:100%;height:auto;display:block;overflow:visible}
+.route .base{stroke:var(--line2)}.route .draw{stroke:var(--cy);stroke-dasharray:1;stroke-dashoffset:1}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:-6px}
+.steps div{padding-top:22px;opacity:.35;transition:opacity .6s}.steps div.on{opacity:1}
+.steps b{display:block;font-weight:500;font-size:19px;margin-bottom:6px}.steps .mu{font-size:14.5px}
+.steps .lab{display:block;margin-bottom:12px}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}.route{display:none}.steps div{opacity:1;border-top:1px solid var(--line)}}
+</style>
+  <section class="sec wrap" data-core="dim" id="routeSec">
+    <div class="head"><div><span class="lab">ПРОЦЕСС</span><h2 data-split style="margin-top:18px">Пять шагов от брифа<br>до запуска</h2></div><a href="#process" class="btn g mag">Как мы работаем</a></div>
+    <div class="route" aria-hidden="true"><svg viewBox="0 0 1000 60" fill="none" stroke-width="1.2"><path class="base" d="M10 30 C 150 30, 150 10, 250 10 S 350 50, 500 50 S 650 10, 750 10 S 850 30, 990 30"/><path class="draw" id="routeDraw" pathLength="1" d="M10 30 C 150 30, 150 10, 250 10 S 350 50, 500 50 S 650 10, 750 10 S 850 30, 990 30"/><g id="routeDots"></g></svg></div>
+    <div class="steps" id="steps"></div>
+  </section>
+
+<style>
+.live{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px;align-items:end}
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.kp div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 24px}
+.kp b{display:block;font:300 clamp(40px,4.6vw,68px)/1 var(--f);letter-spacing:-.04em;margin:14px 0 6px;font-variant-numeric:tabular-nums}
+.kp b small{font-size:.4em;color:var(--mute);margin-left:6px;letter-spacing:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cy);margin-right:8px;box-shadow:0 0 0 0 rgba(111,227,255,.6);animation:pl 2s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 8px rgba(111,227,255,0)}}
+@media(max-width:900px){.live{grid-template-columns:1fr}}
+</style>
+  <section class="sec wrap" data-core="dim">
+    <div class="live">
+      <div><span class="lab"><span class="dot"></span>ЖИВЫЕ МЕТРИКИ ЭТОЙ СТРАНИЦЫ</span><h2 data-split style="margin:18px 0 24px">Этот сайт — и есть демонстрация</h2><p class="mu rv">Цифры ниже не нарисованы: их считает браузер прямо сейчас. Так же мы отчитываемся по скорости ваших проектов.</p></div>
+      <div class="kp rv">
+        <div><span class="lab">КАДРОВ В СЕКУНДУ</span><b id="mFps">—</b><span class="mu">рендер 3D-сцены</span></div>
+        <div><span class="lab">DOM ГОТОВ</span><b id="mDom">—<small>мс</small></b><span class="mu">от начала загрузки</span></div>
+        <div><span class="lab">ЧАСТИЦ В ЯДРЕ</span><b id="mPts">—</b><span class="mu">физика пересчитывается каждый кадр</span></div>
+        <div><span class="lab">ТРЕУГОЛЬНИКОВ</span><b id="mTri">—</b><span class="mu">в последнем кадре</span></div>
+      </div>
+    </div>
+  </section>
+
+<style>
+.cta{min-height:100svh;display:grid;place-items:center;text-align:center}
+.cta h2{font-size:clamp(48px,9vw,150px);margin:22px 0 36px}
+.cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+</style>
+  <section class="cta wrap" data-core="cta">
+    <div><span class="lab">СЛЕДУЮЩИЙ ШАГ</span><h2 data-split>Соберём ваше ядро?</h2><div class="ctas rv"><a href="#contact" class="btn p mag">Обсудить проект</a><a href="#pricing" class="btn g mag">Рассчитать стоимость</a></div><p class="lab" style="margin-top:28px">Отвечаем в течение 2 часов в рабочее время</p></div>
+  </section>
+</section>
+
+<!-- ============ INNER PAGES COMMON ============ -->
+<style>
+.ph{padding-top:clamp(150px,18vw,230px);padding-bottom:clamp(60px,8vw,110px);border-bottom:1px solid var(--line)}
+.ph h1{font-size:clamp(48px,8vw,128px);margin-top:22px;max-width:1100px}
+.ph p{margin-top:28px;max-width:560px;color:var(--mute);font-size:19px}
+.crumb{display:flex;gap:10px}.crumb a:hover{color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;padding-block:72px;border-bottom:1px solid var(--line)}
+.row2 h3,.row2 .h3{font-size:clamp(28px,3vw,42px)}
+ul.ck{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+ul.ck li{padding-left:28px;position:relative}ul.ck li::before{content:'';position:absolute;left:0;top:.65em;width:14px;height:1px;background:var(--cy)}
+.big{font:300 clamp(36px,4vw,56px)/1 var(--f);letter-spacing:-.04em}
+@media(max-width:900px){.row2{grid-template-columns:1fr;gap:24px;padding-block:48px}}
+</style>
+
+<!-- SERVICES -->
+<section class="page" id="p-services" data-title="Услуги">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>УСЛУГИ</span></span><h1 data-split>Пять направлений, понятные цены</h1><p class="rv">Лендинги и простые сайты — от 8 000 ₽. С каждым уровнем сложности цена растёт в среднем на 20%: точную сумму покажет калькулятор.</p></div>
+  <div class="wrap" id="svcList"></div>
+  <section class="sec wrap" data-core="dim"><div class="grid4 rv" id="svcGrid2"></div></section>
+</section>
+
+<!-- WORK -->
+<style>
+.flt{display:flex;gap:8px;flex-wrap:wrap;margin:48px 0 40px}
+.flt button{height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);font-size:14px;color:var(--mute);transition:all .25s}
+.flt button[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.wgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px;padding-bottom:140px}
+.wgrid .cs:nth-child(even){margin-top:90px}
+@media(max-width:800px){.wgrid{grid-template-columns:1fr}.wgrid .cs:nth-child(even){margin-top:0}}
+</style>
+<section class="page" id="p-work" data-title="Готовые проекты">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>ПРОЕКТЫ</span></span><h1 data-split>Готовые проекты</h1><p class="rv">Примеры наших работ: сайты с 3D-сценами, бронированием и калькуляторами. Портфолио пополняется — следующим может быть ваш проект.</p></div>
+  <div class="wrap"><div class="cases" id="wgrid" style="padding-block:64px 140px"></div></div>
+</section>
+
+<!-- CASE -->
+<style>
+.chero{padding-top:clamp(140px,16vw,200px)}
+.chero h1{font-size:clamp(44px,7vw,110px);margin:22px 0 36px;max-width:1100px}
+.chero .mock{aspect-ratio:16/8.5;border-radius:18px}
+.cmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin-top:56px}
+.cmeta div{padding:22px 0;border-right:1px solid var(--line);padding-left:20px}.cmeta div:first-child{padding-left:0}.cmeta div:last-child{border:0}
+.cmeta b{display:block;font-weight:400;margin-top:8px}
+.shots{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:24px;padding-block:72px}
+.phone{border-radius:34px;border:1px solid var(--line2);background:var(--c2);aspect-ratio:9/18.5;padding:18% 10% 10%;position:relative;overflow:hidden}
+.phone::before{content:'';position:absolute;top:12px;left:50%;width:30%;height:5px;border-radius:3px;background:rgba(255,255,255,.15);transform:translateX(-50%)}
+.phone .ttl{font-size:clamp(18px,2vw,26px);color:#fff;letter-spacing:-.03em;line-height:1.05}
+.phone .art{width:70%;margin:24px auto}
+.next{display:block;padding-block:110px;border-top:1px solid var(--line);text-align:center}
+.next h2{font-size:clamp(44px,7vw,110px);transition:color .3s}.next:hover h2{color:var(--cy)}
+@media(max-width:800px){.cmeta{grid-template-columns:1fr 1fr}.cmeta div:nth-child(2){border-right:0}.cmeta div:nth-child(3){padding-left:0}.shots{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-case" data-title="Кейс"><div id="caseBody"></div></section>
+
+<!-- PROCESS -->
+<style>
+.tl{padding-block:40px 0}
+.tl .it{display:grid;grid-template-columns:120px minmax(0,.9fr) minmax(0,1.1fr);gap:40px;padding-block:44px;border-bottom:1px solid var(--line);position:relative}
+.tl .it::before{content:'';position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--cy);transition:width 1.2s var(--e)}
+.tl .it.in::before{width:100%}
+.tl h3,.tl .h3{font-size:clamp(28px,3vw,40px)}
+.gate{margin-top:18px;display:inline-flex;gap:10px;align-items:center;font:500 12px var(--m);color:var(--cy)}
+.gate::before{content:'';width:9px;height:9px;border:1px solid var(--cy);transform:rotate(45deg)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:56px}
+.g4 div{background:var(--bg);padding:28px}.g4 b{display:block;font-weight:500;margin:14px 0 8px;font-size:18px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:26px 40px 26px 0;font-size:clamp(19px,1.8vw,24px);letter-spacing:-.01em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'';position:absolute;right:6px;top:50%;width:14px;height:14px;margin-top:-7px;background:linear-gradient(var(--ink),var(--ink)) center/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 14px no-repeat;transition:transform .4s var(--e)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 28px;color:var(--mute);max-width:760px}
+@media(max-width:900px){.tl .it{grid-template-columns:1fr;gap:14px}.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-process" data-title="Процесс">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>ПРОЦЕСС</span></span><h1 data-split>Предсказуемо, как инженерный проект</h1><p class="rv">Пять этапов, у каждого — результат и проверка. Следующий этап не начинается, пока вы не приняли предыдущий.</p></div>
+  <div class="wrap tl" id="tl"></div>
+  <section class="sec wrap" style="padding-bottom:60px"><span class="lab">ГАРАНТИИ</span><h2 data-split style="margin-top:18px">Что закреплено в договоре</h2>
+    <div class="g4 rv">
+      <div><span class="lab">СМЕТА</span><b>Фиксированная цена</b><span class="mu">Цена не растёт после согласования, если не меняется объём.</span></div>
+      <div><span class="lab">ОПЛАТА</span><b>50 / 50</b><span class="mu">Половина перед стартом, половина после приёмки.</span></div>
+      <div><span class="lab">ВЛАДЕНИЕ</span><b>Код и исходники ваши</b><span class="mu">Код, доступы, макеты и файлы Blender — всё передаётся вам.</span></div>
+      <div><span class="lab">ПОДДЕРЖКА</span><b>14 дней правок</b><span class="mu">Бесплатные правки после запуска и короткая инструкция.</span></div>
+    </div>
+  </section>
+  <section class="wrap" style="padding-bottom:140px"><span class="lab">ВОПРОСЫ</span><div style="margin-top:20px" id="faq"></div></section>
+</section>
+
+<!-- PRICING -->
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:40px;padding-block:64px 140px;align-items:start}
+.tabs{display:flex;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px;width:max-content;max-width:100%;overflow-x:auto}
+.tabs button{height:40px;padding:0 18px;border-radius:999px;font-size:14px;color:var(--mute);transition:all .3s var(--e);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:#000}
+.tabs button.done:not([aria-selected=true]){color:var(--ink)}
+.pane{display:none;margin-top:36px}.pane.on{display:block;animation:pi .5s var(--e)}
+@keyframes pi{from{opacity:0;transform:translateY(12px)}}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:block;position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:block;border:1px solid var(--line2);border-radius:14px;padding:22px;transition:border-color .25s,background .25s;height:100%}
+.opt b{display:block;font-weight:500;font-size:18px;margin-bottom:6px}
+.opt small{display:block;color:var(--mute);font-size:14px}
+.opt em{display:block;margin-top:14px;font:500 12px var(--m);color:var(--cy);font-style:normal}
+.opt input:checked+span{border-color:var(--cy);background:rgba(111,227,255,.05)}
+.opt input:focus-visible+span{outline:2px solid var(--cy);outline-offset:2px}
+.rng{margin-top:10px}
+.rng input{width:100%;accent-color:var(--bl);height:44px}
+.rng .big{margin-bottom:6px}
+.pnav{display:flex;justify-content:space-between;margin-top:32px}
+.res{position:sticky;top:100px;border:1px solid var(--line2);border-radius:18px;padding:30px;background:rgba(12,14,18,.8);backdrop-filter:blur(10px)}
+.res .big{font-size:clamp(34px,3.4vw,50px);margin:16px 0 4px;font-variant-numeric:tabular-nums}
+.res ul{list-style:none;padding:0;margin:22px 0;border-top:1px solid var(--line)}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.res li span:last-child{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.res .btn{width:100%;justify-content:center}
+@media(max-width:900px){.calc{grid-template-columns:1fr}.res{position:static}.opts{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-pricing" data-title="Цены">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>ЦЕНЫ</span></span><h1 data-split>Стоимость за 90 секунд</h1><p class="rv">Лендинги и простые сайты — от 8 000 ₽. Выберите направление и уровень сложности: каждый следующий уровень в среднем на 20% дороже.</p></div>
+  <div class="wrap calc">
+    <div>
+      <div class="tabs" role="tablist" id="ctabs"><button role="tab" aria-selected="true" data-s="0">Тип</button><button role="tab" aria-selected="false" data-s="1">Сложность</button><button role="tab" aria-selected="false" data-s="2">Опции</button><button role="tab" aria-selected="false" data-s="3">Сроки</button></div>
+      <div class="pane on" data-p="0"><div class="opts" id="oType"></div></div>
+      <div class="pane" data-p="1"><p class="mu" style="margin-bottom:20px;font-size:15px">Каждый следующий уровень сложности в среднем на 20% дороже предыдущего.</p><div class="opts" id="oLvl"></div></div>
+      <div class="pane" data-p="2"><div class="opts" id="oOpt"></div></div>
+      <div class="pane" data-p="3"><div class="opts" id="oSpd"></div></div>
+      <div class="pnav"><button class="btn g s" id="cBack">Назад</button><button class="btn p s" id="cFwd">Далее</button></div>
+    </div>
+    <aside class="res" aria-live="polite">
+      <span class="lab">ПРЕДВАРИТЕЛЬНАЯ ОЦЕНКА</span>
+      <div class="big" id="rSum">—</div>
+      <span class="mu" id="rW">—</span>
+      <ul id="rList"></ul>
+      <a href="#contact" class="btn p" id="rGo">Получить точную смету</a>
+      <p class="lab" style="margin-top:16px">Ориентировочная оценка. Точную цену фиксируем после брифа.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.pr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.pr div{background:var(--bg);padding:40px 28px 48px 0}.pr div+div{padding-left:28px}
+.pr b{display:block;font-weight:400;font-size:24px;letter-spacing:-.02em;margin:16px 0 10px}
+.fnd{display:grid;grid-template-columns:minmax(0,1fr);max-width:820px;gap:56px;padding-block:110px;align-items:center}
+.ph-blank{aspect-ratio:4/5;border:1px dashed var(--line2);border-radius:18px;display:grid;place-items:center;text-align:center;padding:24px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.015) 14px 15px)}
+.stk{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.stk span{border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:14px}
+@media(max-width:900px){.pr{grid-template-columns:1fr}.pr div,.pr div+div{padding:32px 0}.fnd{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-about" data-title="О студии">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>О СТУДИИ</span></span><h1 data-split>Небольшая команда. Корпоративная дисциплина</h1><p class="rv">Мы работаем как инженерное бюро: сначала расчёт и чертёж, потом производство. Поэтому сроки сходятся, а сайт живёт годами.</p></div>
+  <div class="wrap"><div class="pr rv">
+    <div><span class="lab">ПРИНЦИП</span><b>Сайт измеряется заявками</b><span class="mu">Красота — средство. Цели в Метрике настраиваем до запуска, чтобы видеть результат.</span></div>
+    <div><span class="lab">ПРИНЦИП</span><b>Один большой момент</b><span class="mu">Одна сильная сцена на страницу вместо анимации в каждом блоке. Так дорого выглядят продукты Apple и Stripe.</span></div>
+    <div><span class="lab">ПРИНЦИП</span><b>Скорость — часть дизайна</b><span class="mu">3D грузится после текста, а на слабых телефонах заменяется картинкой.</span></div>
+  </div>
+  <div class="fnd">
+    <div><span class="lab">ОСНОВАТЕЛЬ</span><h2 data-split style="margin:18px 0 24px">Вы говорите с тем, кто делает</h2><p class="mu rv" style="max-width:560px">Без цепочки менеджеров: бриф, смету и ключевые решения ведёт основатель студии. Биография и опыт заполняются в CMS.</p>
+      <div class="stk rv"><span>Next.js</span><span>TypeScript</span><span>three.js</span><span>WebGL / GLSL</span><span>Blender</span><span>GSAP</span><span>Sanity / Payload</span><span>amoCRM</span><span>Bitrix24</span><span>Яндекс Метрика</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:64px;padding-block:64px 140px}
+.fld{display:grid;gap:8px;margin-bottom:22px}
+.fld label{font-size:14px;color:var(--mute)}
+.fld input,.fld textarea,.fld select{font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line2);padding:12px 0;border-radius:0;transition:border-color .25s;width:100%}
+.fld select option{background:var(--bg2)}
+.fld input:focus,.fld textarea:focus,.fld select:focus{outline:0;border-color:var(--cy)}
+.fld textarea{min-height:110px;resize:vertical}
+.fld .er{font-size:13.5px;color:#ff8f7a;min-height:0}
+.fld.bad input,.fld.bad textarea{border-color:#ff8f7a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+.cb{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--mute);margin:8px 0 28px;cursor:pointer}
+.cb input{width:20px;height:20px;accent-color:var(--bl);margin-top:2px;flex:none}
+.ok{display:none;border:1px solid var(--cy);border-radius:18px;padding:36px}
+.ok.on{display:block;animation:pi .6s var(--e)}
+.ct aside div{padding:22px 0;border-bottom:1px solid var(--line)}
+.ct aside b{display:block;font-weight:400;font-size:20px;margin-top:6px}
+.brief{display:none}.brief.on{display:block}
+@media(max-width:900px){.ct{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+<section class="page" id="p-contact" data-title="Контакты">
+  <div class="wrap ph"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<span>КОНТАКТЫ</span></span><h1 data-split>Расскажите о задаче</h1><p class="rv">Короткая заявка — если удобнее созвониться. Бриф — если хотите получить цену без звонка.</p></div>
+  <div class="wrap ct">
+    <div>
+      <div class="tabs" role="tablist" id="ftabs"><button role="tab" aria-selected="true" data-f="0">Быстрая заявка</button><button role="tab" aria-selected="false" data-f="1">Бриф</button></div>
+      <form id="form" novalidate style="margin-top:40px">
+        <div class="two"><div class="fld"><label for="fn">Как вас зовут</label><input id="fn" name="name" autocomplete="name" required><span class="er"></span></div>
+        <div class="fld"><label for="fc">Телефон или Telegram</label><input id="fc" name="contact" autocomplete="tel" required><span class="er"></span></div></div>
+        <div class="brief" id="brief">
+          <div class="two"><div class="fld"><label for="fco">Компания и ниша</label><input id="fco" name="company"></div>
+          <div class="fld"><label for="fb">Бюджет</label><select id="fb" name="budget"><option>до 15 000 ₽</option><option>15 000–30 000 ₽</option><option>30 000–60 000 ₽</option><option>больше 60 000 ₽</option><option>пока не знаю</option></select></div></div>
+          <div class="fld"><label for="fg">Цель сайта</label><input id="fg" name="goal" placeholder="например, заявки на запись"></div>
+          <div class="fld"><label for="fr">Сайты, которые нравятся (ссылки)</label><input id="fr" name="refs"></div>
+        </div>
+        <div class="fld"><label for="fm">Комментарий</label><textarea id="fm" name="msg"></textarea></div>
+        <label class="cb"><input type="checkbox" id="fpd" required><span>Согласен на обработку персональных данных в соответствии с политикой конфиденциальности</span></label>
+        <button class="btn p mag" type="submit">Отправить заявку <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
+      </form>
+      <div class="ok" id="ok" tabindex="-1"><span class="lab">ЗАЯВКА СФОРМИРОВАНА</span><h3 style="margin:16px 0 12px">Спасибо, <span id="okN"></span></h3><p class="mu">Это демо-версия: данные пока никуда не отправляются. После подключения CRM заявка будет приходить в amoCRM и Telegram с источником трафика, а клиент увидит срок ответа.</p><div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn g s" id="okCopy">Скопировать текст заявки</button><button class="btn g s" id="okNew">Новая заявка</button></div></div>
+    </div>
+    <aside>
+      <div><span class="lab">ПОЧТА</span><b>MacroCorp9@gmail.com</b></div>
+      <div><span class="lab">TELEGRAM</span><b>@MacroCorp</b></div>
+      <div><span class="lab">ОТВЕТ</span><b>в течение 2 часов в рабочее время</b></div>
+      <div><span class="lab">РЕКВИЗИТЫ</span><b class="mu">заполняются из CMS</b></div>
+      
+    </aside>
+  </div>
+</section>
+
+<!-- 404 -->
+<section class="page" id="p-404" data-title="Страница не найдена">
+  <section class="cta wrap" data-core="broken"><div><span class="lab">ОШИБКА 404 · СЛОИ РАССИНХРОНИЗИРОВАНЫ</span><h2 data-split>Здесь ничего нет</h2><p class="mu rv" style="margin:-12px auto 32px;max-width:440px">Мы не нашли эту страницу. Но мы быстро чиним и не такое.</p><div class="ctas rv"><a href="#home" class="btn p mag">На главную</a><a href="#work" class="btn g mag">Готовые проекты</a></div></div></section>
+</section>
+</main>
+
+<!-- FOOTER -->
+<style>
+.ft{position:relative;border-top:1px solid var(--line);padding-top:90px;overflow:hidden;background:var(--bg)}
+#ftc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ft .wrap{position:relative}
+.fg{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr));gap:40px}
+.fg h4{margin:0 0 16px;font:500 11.5px var(--m);color:var(--mute);letter-spacing:.04em}
+.fg a{display:block;padding:5px 0;color:var(--ink);opacity:.8;transition:opacity .2s}.fg a:hover{opacity:1;color:var(--cy)}
+.fbig{font:300 clamp(56px,15.5vw,250px)/.8 var(--f);letter-spacing:-.06em;margin-top:110px;color:var(--ink);opacity:.92;white-space:nowrap}
+.fb{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:24px;border-top:1px solid var(--line);margin-top:28px}
+@media(max-width:800px){.fg{grid-template-columns:1fr 1fr}}
+</style>
+<footer class="ft" id="ft">
+  <canvas id="ftc" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="fg">
+      <div><h2 style="font-size:clamp(30px,3.2vw,46px)">Есть задача? Начнём с брифа.</h2><a href="#contact" class="btn p mag" style="margin-top:28px;display:inline-flex;opacity:1;color:#fff">Обсудить проект</a></div>
+      <div><h4>СТУДИЯ</h4><a href="#services">Услуги</a><a href="#work">Проекты</a><a href="#process">Процесс</a><a href="#about">О студии</a></div>
+      <div><h4>КЛИЕНТАМ</h4><a href="#pricing">Калькулятор</a><a href="#services">Telegram-боты</a><a href="#contact">Бриф</a><a href="#process">Гарантии</a></div>
+      <div><h4>СВЯЗЬ</h4><a href="#contact">MacroCorp9@gmail.com</a><a href="#contact">@MacroCorp</a></div>
+    </div>
+    <div class="fbig" aria-hidden="true">MacroCorp</div>
+    <div class="fb"><span class="lab">© 2026 MacroCorp. Инженерное бюро цифровых продуктов</span><span class="lab" id="ftClock">МОСКВА —:—</span><button class="lab" id="toTop">НАВЕРХ ↑</button></div>
+  </div>
+</footer>
+
+<!-- COMMAND PALETTE -->
+<style>
+#cmd{position:fixed;inset:0;z-index:99;display:none;place-items:start center;padding-top:16vh;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+#cmd.on{display:grid;animation:fi .25s}
+@keyframes fi{from{opacity:0}}
+#cmd .bx{width:min(560px,92vw);background:var(--bg2);border:1px solid var(--line2);border-radius:16px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6);animation:pi .35s var(--e)}
+#cmd input{width:100%;font:inherit;font-size:17px;padding:20px 22px;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink)}#cmd input:focus{outline:0}
+#cmd ul{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+#cmd li a{display:flex;justify-content:space-between;padding:13px 14px;border-radius:10px}
+#cmd li a.sel{background:rgba(255,255,255,.06)}
+</style>
+<div id="cmd" role="dialog" aria-modal="true" aria-label="Быстрый переход"><div class="bx"><input id="cmdI" placeholder="Куда перейти?" autocomplete="off" aria-label="Поиск раздела"><ul id="cmdL"></ul></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=matchMedia('(pointer:fine)').matches;
+const MOB=innerWidth<900;
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------------- DATA ---------------- */
+const SVC=[
+ {id:'land',ic:1,t:'Лендинг',d:'Одна страница под продукт, услугу или акцию — с анимацией и формой заявки.',lo:8000,hi:12000,w:'от 3 дней',days:3,inc:['Структура и тексты блоков','Адаптив под телефоны','Заявки в Telegram или на почту','Яндекс Метрика и цели']},
+ {id:'site',ic:0,t:'Сайт',d:'Многостраничный сайт компании: услуги, цены, контакты, редактирование без программиста.',lo:8000,hi:12000,w:'от 5 дней',days:5,inc:['3–5 страниц на простом уровне','Редактирование текстов и фото','Заявки в Telegram или CRM','SEO-разметка и Вебмастер']},
+ {id:'bot',ic:4,t:'Telegram-бот',d:'Бот для записи, заказов, рассылок и ответов на частые вопросы клиентов.',lo:8000,hi:12000,w:'от 3 дней',days:3,inc:['Сценарий диалога и кнопки','Заявки и уведомления администратору','База клиентов','Размещение на сервере']},
+ {id:'design',ic:2,t:'Веб-дизайн',d:'Макеты сайта или приложения в Figma — для нас или для вашего разработчика.',lo:5000,hi:8000,w:'от 2 дней',days:2,inc:['Макеты desktop и mobile','UI-кит: цвета, шрифты, кнопки','Кликабельный прототип','Передача в разработку']},
+ {id:'3d',ic:3,t:'3D-модели',d:'Модели в Blender для сайта, игры, рекламы или 3D-печати — с материалами и экспортом.',lo:7000,hi:10000,w:'от 3 дней',days:3,inc:['Моделирование по референсам','PBR-материалы и текстуры','Экспорт glTF, FBX, OBJ, STL','Рендер-превью']}];
+const ICO=['<svg viewBox="0 0 90 90" fill="none" stroke="#6FE3FF"><path d="M15 55 45 70 75 55 45 40Z"/><path d="M15 45 45 60 75 45 45 30Z" stroke="#EDEFF2"/></svg>','<svg viewBox="0 0 90 90" fill="none" stroke="#6FE3FF"><rect x="12" y="20" width="56" height="40" rx="4" stroke="#EDEFF2"/><rect x="40" y="34" width="38" height="30" rx="3"/></svg>','<svg viewBox="0 0 90 90" fill="none" stroke="#6FE3FF"><rect x="22" y="18" width="40" height="54" rx="4" stroke="#EDEFF2" transform="rotate(-10 42 45)"/><rect x="28" y="18" width="40" height="54" rx="4" transform="rotate(8 48 45)"/></svg>','<svg viewBox="0 0 90 90" fill="none" stroke="#6FE3FF"><path d="M45 15 72 68H18Z" stroke="#EDEFF2"/><path d="M4 50h26M58 45l28-8M58 48l28 2M58 51l28 12"/></svg>','<svg viewBox="0 0 90 90" fill="none" stroke="#6FE3FF"><path d="M12 44 78 18 62 72 44 54Z" stroke="#EDEFF2"/><path d="M44 54 78 18M44 54l-4 16 10-10"/></svg>'];
+const CASES=[
+ {id:'gluhoy',name:'Клуб квестов «Глухой переулок»',dom:'gluhoy-pereulok.demo',niche:'Развлечения',type:'Сайт · 3D-рендеры',img:'gluhoy/img/hero.jpg',alt:'Тёмный коридор, в конце освещённая дверь с силуэтом',shots:[['gluhoy/img/q1.jpg','Палата с решёткой и лунным лучом'],['gluhoy/img/q2.jpg','Архив с фонарём'],['gluhoy/img/q3.jpg','Детская с лунным светом'],['gluhoy/img/q4.jpg','Лесной обряд у камней']],url:'gluhoy/index.html',c:'#e3b35c',c2:'#0b0a09',head:'Хоррор-квесты с живыми актёрами',task:'Сайт клуба хоррор-квестов: передать атмосферу с первого экрана и довести посетителя до брони сеанса без звонка.',sol:['Пять 3D-сцен, отрендеренных для сайта: коридор, палата, архив, детская, лесной обряд','Каталог квестов со шкалой страха и фильтрами','Онлайн-бронирование по сеансам с расчётом цены','Сертификаты, праздники, правила и ответы на вопросы','Первый кадр проявляется из темноты, заголовок — из размытия'],stack:'3D-рендеры · HTML · CSS · JavaScript · GSAP',weeks:'Демо-проект',goals:['Атмосфера с первого экрана','Бронь сеанса за минуту, без звонка','Цена видна до заявки']},
+ {id:'lumen',name:'Детейлинг-студия «Люмен»',dom:'lumen-detailing.demo',niche:'Авто',type:'Сайт · 3D-модель',art:'lumen',url:'lumen/index.html',c:'#FF5B14',c2:'#0A0B0D',head:'Мы видим вашу краску насквозь',task:'Сайт детейлинг-студии премиум-класса: показать, что студия работает точнее других, и довести владельца машины до записи на осмотр.',sol:['Процедурная 3D-модель автомобиля на three.js с отражением в полу бокса','Курсор-лампа: голограммы на лаке видны под светом и «сполировываются» скроллом','Интерактивные капли на капоте — с керамикой и без','Калькулятор стоимости по кузову, состоянию лака и услугам','Примерка цвета оклейки на 3D-модели в реальном времени','Страницы услуг, кейсов, статей, политика обработки ПДн и согласие'],stack:'three.js · GLSL · GSAP · Lenis · Canvas 2D',weeks:'Демо-проект',goals:['Запись на бесплатный осмотр','Доверие через замеры и цифры','Цена видна до звонка']}];
+const STEPS=[
+ {t:'Бриф',w:'1 день',d:'Обсуждаем задачу, аудиторию и примеры. Фиксируем цену и срок.',res:['Список страниц или функций','Цена и срок','Примеры, которые нравятся'],gate:'согласованы состав, цена и срок'},
+ {t:'Прототип',w:'1–2 дня',d:'Структура и тексты на месте. Видно, как всё работает, до дизайна.',res:['Структура страниц или сценарий бота','Тексты','Путь до заявки'],gate:'прототип принят'},
+ {t:'Дизайн',w:'1–3 дня',d:'Финальный вид главных экранов и, если нужно, 3D-модели.',res:['Макеты desktop и mobile','Концепты 3D','Ориентиры по анимации'],gate:'утверждены макеты'},
+ {t:'Разработка',w:'2–10 дней',d:'Вёрстка, логика, формы и интеграции. Ссылка для проверки на каждом этапе.',res:['Рабочая версия для проверки','Заявки в Telegram или CRM','Редактирование без программиста'],gate:'все экраны приняты'},
+ {t:'Запуск',w:'1 день + 14 дней',d:'Публикация, подключение аналитики и 14 дней бесплатных правок.',res:['Проект на вашем домене или в Telegram','Короткая инструкция','Аналитика и цели'],gate:'проект принят полностью'}];
+const FAQ=[['Почему так недорого?','Отлаженный процесс и готовые наработки: мы не изобретаем каждый раз заново форму заявки или адаптив. Вы платите за результат, а не за часы.'],['Чем отличаются уровни сложности?','Простой уровень — аккуратная типовая структура. Каждый следующий добавляет в среднем 20% к цене: свой дизайн, анимации, интеграции, CMS и в конце — 3D и WebGL.'],['Сайт не будет тормозить из-за 3D?','Нет. 3D загружается после текста, а на слабых устройствах заменяется картинкой.'],['Смогу ли я сам менять тексты?','Да, начиная с базового уровня. Покажем, как это делать, и оставим короткую инструкцию.'],['Как проходит оплата?','50% перед началом и 50% после приёмки. Код, файлы и доступы передаём вам.']];
+const LV=[{t:'Простой',d:'Типовая структура, аккуратный адаптив'},{t:'Базовый',d:'Свой дизайн, форма заявок, аналитика'},{t:'Средний',d:'Больше блоков, анимации, интеграции'},{t:'Продвинутый',d:'Нестандартный дизайн, CMS, сложная логика'},{t:'Премиум',d:'3D, WebGL и эффекты уровня этого сайта'}];
+const CALC={type:SVC,
+ opt:[{id:'pages',t:'Ещё 3 страницы или экрана',p:2500,d:'Для сайта, дизайна или бота'},{id:'crm',t:'Интеграция с CRM',p:3000,d:'amoCRM или Bitrix24'},{id:'lang',t:'Второй язык',p:2500,d:'Перевод интерфейса и переключатель'},{id:'copy',t:'Тексты под ключ',p:2000,d:'Пишем продающие тексты сами'},{id:'host',t:'Домен и хостинг на год',p:2500,d:'Настроим и подключим'},{id:'sup',t:'Поддержка 3 месяца',p:4500,d:'Правки и мелкие доработки'}],
+ spd:[{id:'std',t:'Стандартно',k:1,f:1,d:'Оптимальный срок для качества'},{id:'fast',t:'Срочно',k:1.3,f:.6,d:'Срок короче на 40%, цена выше на 30%'}]};
+const K=1.2;
+
+/* ---------------- ROUTER ---------------- */
+const PAGES={home:'p-home',services:'p-services',work:'p-work',process:'p-process',pricing:'p-pricing',about:'p-about',contact:'p-contact'};
+let curPage=null,first=true,busy=false;
+const veil=$('#veil');
+function resolve(){const h=location.hash.slice(1)||'home';if(PAGES[h])return{id:PAGES[h],h};if(h.startsWith('case-')){const c=CASES.find(x=>x.id===h.slice(5));if(c)return{id:'p-case',h,c}}return{id:'p-404',h}}
+function show(r){
+ $$('.page').forEach(p=>p.classList.toggle('on',p.id===r.id));
+ if(r.c)renderCase(r.c);
+ const pg=$('#'+r.id);curPage=pg;
+ document.title=(r.c?r.c.name:pg.dataset.title)+' — MacroCorp';
+ $$('.nav a').forEach(a=>{const on=a.getAttribute('href')==='#'+r.h||(r.c&&a.getAttribute('href')==='#work');on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+ window.scrollTo({top:0,behavior:'instant'});
+ $$('.in',pg).forEach(e=>e.classList.remove('in'));
+ prep(pg);
+ if(r.id==='p-contact')prefill();
+ document.body.classList.remove('menu-open');$('#burger').setAttribute('aria-expanded','false');
+ coreKick();
+}
+function route(){
+ const r=resolve();
+ if(first||RM){first=false;show(r);return}
+ if(busy)return;busy=true;
+ $('#veilL').textContent=r.c?r.c.name:$('#'+r.id).dataset.title;
+ veil.className='in';
+ setTimeout(()=>{show(r);veil.className='out';setTimeout(()=>{veil.className='';busy=false;if(location.hash.slice(1)!==r.h&&(location.hash.slice(1)||'home')!==r.h)route()},620)},520);
+}
+addEventListener('hashchange',route);
+
+/* ---------------- REVEALS ---------------- */
+function split(el){if(el.dataset.done)return;el.dataset.done=1;const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.append(w);return}const s=document.createElement('span');s.className='w';const i=document.createElement('span');i.textContent=w;s.append(i);f.append(s)});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el);$$('.w>span',el).forEach((s,i)=>s.style.transitionDelay=(i*60)+'ms')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.classList.contains('it'))e.target.classList.add('in')}}),{rootMargin:'0px 0px -12% 0px'});
+function prep(root){$$('[data-split]',root).forEach(split);$$('[data-split],.rv,.tl .it',root).forEach(e=>{io.unobserve(e);io.observe(e)})}
+
+/* ---------------- BUILD CONTENT ---------------- */
+$('#marq').innerHTML=Array(2).fill(['Лендинги','Сайты','Telegram-боты','Веб-дизайн','3D-модели','three.js','Figma','Blender','Telegram Bot API','Яндекс Метрика']).flat().map(t=>`<span>${t}</span>`).join('');
+const svcCard=s=>`<a class="card svc" href="#services"><div class="ico" data-icon="${s.ic}">${ICO[s.ic]}</div><span class="lab">${s.w.toUpperCase()}</span><h3 style="margin-top:12px">${s.t}</h3><p class="mu">${s.d}</p><div class="ft"><span>от ${rub(s.lo)}</span><span class="mu">→</span></div></a>`;
+$('#svcGrid').innerHTML=SVC.map(svcCard).join('');
+$('#svcGrid2').innerHTML=SVC.map(svcCard).join('').replaceAll('data-icon="','data-icon="1');
+$('#svcList').innerHTML=SVC.map(s=>`<div class="row2"><div><span class="lab">${s.w.toUpperCase()}</span><h2 class="h3" style="margin-top:14px" data-split>${s.t}</h2><div class="big" style="margin-top:28px">от ${rub(s.lo)}</div></div><div><p style="font-size:19px">${s.d}</p><ul class="ck rv">${s.inc.map(x=>`<li>${x}</li>`).join('')}</ul><a href="#pricing" class="btn g s mag" style="margin-top:32px">Рассчитать по уровню сложности</a></div></div>`).join('');
+const LART=`<div class="lart" role="img" aria-label="Спортивное купе в студийном боксе под лампой"><i class="strip"></i><i class="strip s2"></i><i class="lamp"></i><span class="lt">Мы видим вашу краску насквозь</span><span class="lb"></span><svg viewBox="0 0 470 175" fill="none" aria-hidden="true"><defs><linearGradient id="lbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f48"/><stop offset=".45" stop-color="#1a1d22"/><stop offset="1" stop-color="#0c0d10"/></linearGradient><linearGradient id="lgl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5260"/><stop offset=".5" stop-color="#0a0b0d"/><stop offset="1" stop-color="#1c2028"/></linearGradient><linearGradient id="lhl" x1="0" x2="1"><stop offset="0" stop-color="#F4F7FF" stop-opacity="0"/><stop offset=".5" stop-color="#F4F7FF" stop-opacity=".9"/><stop offset="1" stop-color="#F4F7FF" stop-opacity="0"/></linearGradient></defs><ellipse cx="238" cy="168" rx="215" ry="7" fill="#000" opacity=".7"/><path d="M22 136L19 114Q21 100 46 93L122 69Q170 45 214 45Q246 46 276 71L312 79Q402 85 446 97Q459 103 457 117L454 134L408 136A42 42 0 0 0 322 136L150 136A42 42 0 0 0 64 136Z" fill="url(#lbg)" stroke="#4a505a"/><path d="M134 72Q172 52 213 51Q239 52 263 73Z" fill="url(#lgl)" stroke="#5a616d" stroke-width=".8"/><path d="M205 52L201 73" stroke="#2a2e35" stroke-width="3"/><path d="M120 71Q170 47 214 46Q246 47 275 72" stroke="url(#lhl)" stroke-width="1.6"/><path d="M300 81Q390 86 440 98" stroke="url(#lhl)" stroke-width="1.2" opacity=".7"/><path d="M50 104Q250 90 446 104" stroke="#F4F7FF" stroke-opacity=".22"/><path d="M203 76L198 128M283 80L281 126" stroke="#08090b" stroke-width="1.2"/><path d="M150 130H322" stroke="#08090b" stroke-width="4"/><rect x="262" y="86" width="12" height="3" rx="1.5" fill="#0a0b0d"/><path d="M426 102L455 108" stroke="#6FE3FF" stroke-width="8" stroke-linecap="round" opacity=".18"/><path d="M426 102L455 108" stroke="#EAF6FF" stroke-width="2.6" stroke-linecap="round"/><path d="M20 104L42 99" stroke="#FF3B1F" stroke-width="3" stroke-linecap="round"/><path d="M440 126H455" stroke="#08090b" stroke-width="3"/><g transform="translate(107 136)"><circle r="34" fill="#0b0c0e"/><circle r="33" stroke="#2a2d33" stroke-width="2"/><circle r="24" fill="#16181c" stroke="#8d939c" stroke-width="1.5"/><path d="M-14 -16A21 21 0 0 1 8 -20" stroke="#FF5B14" stroke-width="5" stroke-linecap="round"/><g stroke="#b9bec6" stroke-width="2.4" stroke-linecap="round"><path d="M0 -22V-9" transform="rotate(0)"/><path d="M0 -22V-9" transform="rotate(36)"/><path d="M0 -22V-9" transform="rotate(72)"/><path d="M0 -22V-9" transform="rotate(108)"/><path d="M0 -22V-9" transform="rotate(144)"/><path d="M0 -22V-9" transform="rotate(180)"/><path d="M0 -22V-9" transform="rotate(216)"/><path d="M0 -22V-9" transform="rotate(252)"/><path d="M0 -22V-9" transform="rotate(288)"/><path d="M0 -22V-9" transform="rotate(324)"/></g><circle r="6" fill="#2a2d33" stroke="#b9bec6"/></g><g transform="translate(365 136)"><circle r="34" fill="#0b0c0e"/><circle r="33" stroke="#2a2d33" stroke-width="2"/><circle r="24" fill="#16181c" stroke="#8d939c" stroke-width="1.5"/><path d="M-14 -16A21 21 0 0 1 8 -20" stroke="#FF5B14" stroke-width="5" stroke-linecap="round"/><g stroke="#b9bec6" stroke-width="2.4" stroke-linecap="round"><path d="M0 -22V-9" transform="rotate(0)"/><path d="M0 -22V-9" transform="rotate(36)"/><path d="M0 -22V-9" transform="rotate(72)"/><path d="M0 -22V-9" transform="rotate(108)"/><path d="M0 -22V-9" transform="rotate(144)"/><path d="M0 -22V-9" transform="rotate(180)"/><path d="M0 -22V-9" transform="rotate(216)"/><path d="M0 -22V-9" transform="rotate(252)"/><path d="M0 -22V-9" transform="rotate(288)"/><path d="M0 -22V-9" transform="rotate(324)"/></g><circle r="6" fill="#2a2d33" stroke="#b9bec6"/></g></svg></div>`;
+const mock=(c,url)=>`<div class="mock v${c.v}" style="--c:${c.c};--c2:${c.c2}"><div class="bar"><i></i><i></i><i></i><em>${url||c.dom||c.id+'.ru'}</em></div>${c.img?`<img class="shot" src="${c.img}" alt="${c.alt}" loading="lazy">`:''}${c.art==='lumen'?LART:''}<div class="in"${c.img||c.art?' hidden':''}><div><div class="ttl">${c.head}</div><div class="ln" style="width:80%"></div><div class="ln" style="width:55%"></div><span class="bt"></span></div><div class="art"></div></div></div>`;
+const csCard=c=>`<a class="cs" href="#case-${c.id}" data-cursor="view">${mock(c)}<div class="meta"><h3>${c.name}</h3><span class="lab">${c.type.toUpperCase()}</span></div></a>`;
+const yours=`<a class="cs yours" href="#contact"><div class="slot"><span class="lab">МЕСТО СВОБОДНО</span><h3>Здесь будет ваш проект</h3><span class="btn g s">Обсудить</span></div><div class="meta"><h3 class="mu">Следующий проект</h3><span class="lab">ЛЕНДИНГ · САЙТ · БОТ</span></div></a>`;
+$('#caseRow').innerHTML=CASES.map(csCard).join('')+yours;
+$('#wgrid').innerHTML=CASES.map(csCard).join('')+yours;
+$('#steps').innerHTML=STEPS.map(s=>`<div><span class="lab">${s.w.toUpperCase()}</span><b>${s.t}</b><span class="mu">${s.d.split('.')[0]}.</span></div>`).join('');
+$('#routeDots').innerHTML=[10,250,500,750,990].map((x,i)=>`<circle cx="${x}" cy="${[30,10,50,10,30][i]}" r="5" fill="#07080A" stroke="#6FE3FF" class="rd" opacity=".3"/>`).join('');
+$('#tl').innerHTML=STEPS.map(s=>`<div class="it"><span class="lab">${s.w.toUpperCase()}</span><div><h2 class="h3">${s.t}</h2><span class="gate">Гейт: ${s.gate}</span></div><div><p style="font-size:18px">${s.d}</p><ul class="ck">${s.res.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+$('#faq').innerHTML=FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+function renderCase(c){
+ $('#caseBody').innerHTML=`<div class="wrap chero"><span class="lab crumb"><a href="#home">ГЛАВНАЯ</a>/<a href="#work">ПРОЕКТЫ</a>/<span>${c.name.toUpperCase()}</span></span><h1 data-split>${c.name}</h1><div class="rv">${mock(c)}</div>
+ <div class="cmeta rv"><div><span class="lab">НИША</span><b>${c.niche}</b></div><div><span class="lab">ТИП</span><b>${c.type}</b></div><div><span class="lab">СТАТУС</span><b>${c.weeks}</b></div><div><span class="lab">СТЕК</span><b>${c.stack}</b></div></div>
+ <p class="lab" style="margin-top:16px">Демо-проект: клуб вымышленный, адрес, телефон и бронирование на сайте ненастоящие.</p></div>
+ <div class="wrap"><div class="row2"><div><span class="lab">ЗАДАЧА</span></div><div><p class="big" style="font-size:clamp(26px,2.6vw,38px);line-height:1.2" data-split>${c.task}</p></div></div>
+ <div class="row2"><div><span class="lab">РЕШЕНИЕ</span></div><div><ul class="ck rv" style="font-size:19px;margin:0">${c.sol.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ <div class="row2"><div><span class="lab">ЦЕЛИ</span></div><div><ul class="ck rv" style="font-size:19px;margin:0">${c.goals.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+ ${c.shots?`<div class="shots4 rv">`:''}${(c.shots||[]).map(x=>`<figure><img src="${x[0]}" alt="${x[1]}" loading="lazy"><figcaption class="lab">${x[1].toUpperCase()}</figcaption></figure>`).join('')}${c.shots?'</div>':'<div style="height:72px"></div>'}
+ <div style="display:flex;gap:12px;flex-wrap:wrap;padding-bottom:80px">${c.url?`<a href="${c.url}" class="btn g mag">Открыть сайт</a>`:''}<a href="#contact" class="btn p mag" data-case="${c.name}">Хочу так же</a><a href="#work" class="btn g mag">Все проекты</a></div></div>
+ <a href="#contact" class="next" data-cursor="view"><span class="lab">СЛЕДУЮЩИЙ ПРОЕКТ</span><h2 style="margin-top:16px">Может быть вашим</h2></a>`;
+ $('[data-case]',$('#caseBody')).addEventListener('click',e=>ss.set('fromCase',e.currentTarget.dataset.case));
+ bindFX($('#caseBody'));
+}
+
+/* ---------------- CALCULATOR ---------------- */
+const st=Object.assign({type:'land',lvl:1,opt:[],spd:'std',step:0},store.get('yadro-calc2')||{});
+const optHTML=(name,arr,multi,cur,em)=>arr.map((o,i)=>{const v=o.id??i;return`<label class="opt"><input type="${multi?'checkbox':'radio'}" name="${name}" value="${v}" ${(multi?cur.includes(v):String(cur)===String(v))?'checked':''}><span><b>${o.t}</b><small>${o.d}</small>${em?`<em>${em(o,i)}</em>`:''}</span></label>`}).join('');
+$('#oType').innerHTML=optHTML('type',SVC,0,st.type,o=>`${rub(o.lo)} – ${rub(o.hi)} · ${o.w}`);
+$('#oLvl').innerHTML=optHTML('lvl',LV,0,st.lvl,(o,i)=>i?`+${Math.round((Math.pow(K,i)-1)*100)}% к простому`:'БАЗОВАЯ ЦЕНА');
+$('#oOpt').innerHTML=optHTML('opt',CALC.opt,1,st.opt,o=>`+ ${rub(o.p)}`);
+$('#oSpd').innerHTML=optHTML('spd',CALC.spd,0,st.spd);
+let shown=0;
+function calc(){
+ const t=SVC.find(x=>x.id===st.type)||SVC[0],sp=CALC.spd.find(x=>x.id===st.spd),m=Math.pow(K,st.lvl),lv=LV[st.lvl];
+ const rows=[[`${t.t}, уровень «${lv.t}»`,`${rub(t.lo*m)} – ${rub(t.hi*m)}`]];let add=0;
+ st.opt.forEach(id=>{const o=CALC.opt.find(x=>x.id===id);if(o){rows.push([o.t,rub(o.p)]);add+=o.p}});
+ let lo=t.lo*m+add,hi=t.hi*m+add;if(sp.k!==1){rows.push(['Срочность','×'+sp.k]);lo*=sp.k;hi*=sp.k}
+ lo=Math.round(lo/100)*100;hi=Math.round(hi/100)*100;
+ const d=Math.max(1,Math.round(t.days*(1+.35*st.lvl)*sp.f)),d2=d+Math.max(1,Math.round(d*.4));
+ $('#rList').innerHTML=rows.map(r=>`<li><span>${r[0]}</span><span>${r[1]}</span></li>`).join('');
+ $('#rW').textContent=`Срок: ${d}–${d2} дней`;
+ const from=shown,to=lo,t0=performance.now();shown=lo;
+ const tick=n=>{const k=RM?1:Math.min(1,(n-t0)/600),e=1-Math.pow(1-k,3),v=from+(to-from)*e;$('#rSum').textContent=`${rub(v)} – ${rub(hi*(v/to||1))}`;if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ st.sum=`${rub(lo)} – ${rub(hi)}, ${d}–${d2} дней`;
+ store.set('yadro-calc2',st);
+}
+const setStep=i=>{st.step=Math.max(0,Math.min(3,i));$$('#ctabs button').forEach((b,j)=>{b.setAttribute('aria-selected',j===st.step);b.classList.toggle('done',j<st.step)});$$('.pane').forEach((p,j)=>p.classList.toggle('on',j===st.step));$('#cBack').style.visibility=st.step?'visible':'hidden';$('#cFwd').textContent=st.step===3?'Получить смету':'Далее';store.set('yadro-calc2',st)};
+$('#ctabs').onclick=e=>{if(e.target.dataset.s)setStep(+e.target.dataset.s)};
+$('#cBack').onclick=()=>setStep(st.step-1);
+$('#cFwd').onclick=()=>{if(st.step===3){ss.set('fromCalc','1');location.hash='contact'}else setStep(st.step+1)};
+$('#rGo').onclick=()=>ss.set('fromCalc','1');
+$('#p-pricing').addEventListener('change',e=>{const t=e.target;if(t.name==='type')st.type=t.value;if(t.name==='lvl')st.lvl=+t.value;if(t.name==='spd')st.spd=t.value;if(t.name==='opt')st.opt=$$('input[name=opt]:checked').map(x=>x.value);calc()});
+setStep(st.step);calc();
+
+/* ---------------- FORM ---------------- */
+const form=$('#form');let fmode=0;
+$('#ftabs').onclick=e=>{if(e.target.dataset.f===undefined)return;fmode=+e.target.dataset.f;$$('#ftabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===fmode));$('#brief').classList.toggle('on',fmode===1)};
+function prefill(){const m=$('#fm');const fc=ss.get('fromCase'),fk=ss.get('fromCalc');if(fc){m.value=`Хочу проект как «${fc}».`;ss.set('fromCase','')}else if(fk){const t=SVC.find(x=>x.id===st.type);m.value=`Расчёт калькулятора: ${t.t}, уровень «${LV[st.lvl].t}», опции: ${st.opt.map(id=>CALC.opt.find(o=>o.id===id).t).join(', ')||'нет'}. Оценка: ${st.sum}`;ss.set('fromCalc','')}}
+const check=f=>{const i=$('input,textarea',f);if(!i||!i.required)return true;let msg='';if(!i.value.trim())msg=i.id==='fn'?'Напишите, как к вам обращаться':'Оставьте телефон или ник в Telegram, чтобы мы ответили';f.classList.toggle('bad',!!msg);$('.er',f).textContent=msg;return!msg};
+$$('.fld',form).forEach(f=>{const i=$('input,textarea',f);i&&i.addEventListener('blur',()=>check(f));i&&i.addEventListener('input',()=>{if(f.classList.contains('bad'))check(f)})});
+form.addEventListener('submit',e=>{e.preventDefault();const ok=$$('.fld',form).map(check).every(Boolean);if(!ok){$('.bad input',form)?.focus();return}if(!$('#fpd').checked){$('#fpd').focus();$('.cb').style.color='#ff8f7a';return}$('.cb').style.color='';$('#okN').textContent=$('#fn').value.trim();form.style.display='none';$('#ftabs').style.display='none';$('#ok').classList.add('on');$('#ok').focus()});
+$('#okNew').onclick=()=>{form.reset();form.style.display='';$('#ftabs').style.display='';$('#ok').classList.remove('on')};
+$('#okCopy').onclick=async e=>{const d=new FormData(form);const txt=[...d.entries()].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');try{await navigator.clipboard.writeText(txt);e.target.textContent='Скопировано'}catch(_){e.target.textContent='Не удалось скопировать'}};
+
+/* ---------------- UI FX ---------------- */
+const cur=$('#cur'),cd=$('#cur i'),cr=$('#cur b');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx}px,${my}px)`},{passive:true});
+(function ring(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(ring)})();
+function bindFX(root){
+ $$('a,button,summary,label.opt,input[type=range]',root).forEach(el=>{if(el.dataset.fx)return;el.dataset.fx=1;el.addEventListener('pointerenter',()=>{cur.classList.add(el.dataset.cursor==='view'?'view':'on');cr.textContent=el.dataset.cursor==='view'?'СМОТРЕТЬ':''});el.addEventListener('pointerleave',()=>{cur.classList.remove('on','view');cr.textContent=''})});
+ if(FINE&&!RM)$$('.mag',root).forEach(b=>{if(b.dataset.mg)return;b.dataset.mg=1;b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+}
+document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}},{passive:true});
+new MutationObserver(()=>bindFX(document)).observe($('#wgrid'),{childList:true});
+bindFX(document);
+$('#burger').onclick=()=>{const o=document.body.classList.toggle('menu-open');$('#burger').setAttribute('aria-expanded',o)};
+$('#skip').onclick=()=>$('#main').focus();
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+// header hide + progress
+let lastY=0;const hd=$('#hd'),prog=$('#prog');
+function onScroll(){const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?y/h:0})`;hd.classList.toggle('sol',y>40);hd.classList.toggle('up',y>lastY&&y>300&&!document.body.classList.contains('menu-open'));lastY=y}
+addEventListener('scroll',onScroll,{passive:true});
+// clock
+const clk=()=>{const t=new Date().toLocaleTimeString('ru-RU',{timeZone:'Europe/Moscow'});$('#hudClock').textContent='МСК '+t;$('#ftClock').textContent='МОСКВА '+t.slice(0,5)};clk();setInterval(clk,1000);
+// command palette
+const CMD=[['Главная','home'],['Услуги','services'],['Готовые проекты','work'],...CASES.map(c=>['Кейс: '+c.name,'case-'+c.id]),['Процесс и гарантии','process'],['Калькулятор стоимости','pricing'],['О студии','about'],['Контакты и бриф','contact']];
+let csel=0,cfil=CMD;
+const cmd=$('#cmd'),cmdI=$('#cmdI');
+const drawCmd=()=>{cfil=CMD.filter(c=>c[0].toLowerCase().includes(cmdI.value.toLowerCase()));csel=Math.min(csel,Math.max(0,cfil.length-1));$('#cmdL').innerHTML=cfil.map((c,i)=>`<li><a href="#${c[1]}" class="${i===csel?'sel':''}"><span>${c[0]}</span><span class="lab">↵</span></a></li>`).join('')||'<li class="mu" style="padding:14px">Ничего не найдено</li>'};
+const openCmd=()=>{cmd.classList.add('on');cmdI.value='';csel=0;drawCmd();cmdI.focus()};const closeCmd=()=>{cmd.classList.remove('on')};
+$('#cmdBtn').onclick=openCmd;
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();cmd.classList.contains('on')?closeCmd():openCmd()}if(e.key==='Escape'){closeCmd();document.body.classList.remove('menu-open')}});
+cmdI.addEventListener('input',()=>{csel=0;drawCmd()});
+cmdI.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();csel=(csel+1)%Math.max(1,cfil.length);drawCmd()}if(e.key==='ArrowUp'){e.preventDefault();csel=(csel-1+cfil.length)%Math.max(1,cfil.length);drawCmd()}if(e.key==='Enter'&&cfil[csel]){location.hash=cfil[csel][1];closeCmd()}});
+cmd.addEventListener('click',e=>{if(e.target===cmd||e.target.closest('a'))closeCmd()});
+
+/* ---------------- FOOTER CONTOURS ---------------- */
+const fc=$('#ftc'),fx=fc.getContext('2d'),ft=$('#ft');let fw,fh,fmx=-999,fmy=-999,fvis=false;
+const fsize=()=>{const d=Math.min(devicePixelRatio,2);fw=ft.offsetWidth;fh=ft.offsetHeight;fc.width=fw*d;fc.height=fh*d;fx.setTransform(d,0,0,d,0,0)};fsize();
+ft.addEventListener('pointermove',e=>{const r=ft.getBoundingClientRect();fmx=e.clientX-r.left;fmy=e.clientY-r.top});ft.addEventListener('pointerleave',()=>{fmx=fmy=-999});
+new IntersectionObserver(e=>fvis=e[0].isIntersecting).observe(ft);
+function drawFt(t){if(!fvis)return;fx.clearRect(0,0,fw,fh);const L=46,R=Math.max(160,fw*.15);for(let i=0;i<L;i++){const by=fh*.18+i*(fh*.8/L);fx.beginPath();for(let x=0;x<=fw;x+=12){const n=Math.sin(x*.004+i*.35+t*.0002)*10+Math.sin(x*.011-i*.2+t*.0003)*5;const d=Math.hypot(x-fmx,by-fmy),b=d<R?Math.pow(1-d/R,2)*-46:0;const y=by+n+b;x?fx.lineTo(x,y):fx.moveTo(x,y)}const near=Math.abs(by-fmy)<R*.6&&fmx>0;fx.strokeStyle=near?'rgba(111,227,255,.32)':'rgba(255,255,255,.06)';fx.lineWidth=1;fx.stroke()}}
+
+/* ---------------- WEBGL CORE ---------------- */
+let gl=null;
+try{if(window.THREE&&!navigator.connection?.saveData){const t=document.createElement('canvas');if(t.getContext('webgl2')||t.getContext('webgl'))gl=initGL()}}catch(err){console.warn(err);gl=null}
+if(!gl)document.documentElement.classList.add('no-gl');
+function coreKick(){gl&&gl.kick()}
+
+function initGL(){
+ const T=THREE,canvas=$('#gl');
+ const R=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+ let dpr=Math.min(devicePixelRatio,MOB?1.5:2);R.setPixelRatio(dpr);R.setSize(innerWidth,innerHeight,false);
+ R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.autoClear=false;R.setClearColor(0x000000,0);
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(36,innerWidth/innerHeight,.1,100);cam.position.set(0,0,9);
+ // studio environment
+ const es=new T.Scene();es.background=new T.Color(0x040506);
+ const pl=(w,h,x,y,z,c,i)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(i),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m)};
+ pl(8,2,0,6,2,0xffffff,2.4);pl(1.5,7,-6,0,2,0x6fe3ff,1.5);pl(2,6,6,1,-1,0xffe3c8,1.3);pl(9,1,0,-5,3,0x2f6bff,.8);pl(3,3,0,0,-8,0xffffff,.4);
+ const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(es,.04).texture;
+ scene.add(new T.AmbientLight(0xffffff,.15));const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(3,5,4);scene.add(key);const rim=new T.DirectionalLight(0x6fe3ff,1.4);rim.position.set(-4,1,-3);scene.add(rim);
+
+ // ---- core ----
+ const core=new T.Group();scene.add(core);
+ const prof=[[0,-1.7],[.62,-1.15],[.92,-.38],[.92,.38],[.62,1.15],[0,1.7]];
+ const rAt=y=>{y=Math.abs(y);for(let i=2;i<prof.length;i++){const a=prof[i-1],b=prof[i];if(y<=b[1]){const k=(y-a[1])/(b[1]-a[1]);return a[0]+(b[0]-a[0])*k}}return 0};
+ const shellGeo=new T.LatheGeometry(prof.map(p=>new T.Vector2(p[0],p[1])),8);
+ const shellMat=new T.MeshPhysicalMaterial({color:0x0d1117,metalness:.35,roughness:.1,clearcoat:1,clearcoatRoughness:.04,transparent:true,opacity:.5,flatShading:true,envMapIntensity:1.6,side:T.DoubleSide,depthWrite:false});
+ const shell=new T.Mesh(shellGeo,shellMat);shell.renderOrder=2;core.add(shell);
+ const edgeMat=new T.LineBasicMaterial({color:0xaef3ff,transparent:true,opacity:.55});
+ const edges=new T.LineSegments(new T.EdgesGeometry(shellGeo,15),edgeMat);core.add(edges);
+ const metal=new T.MeshStandardMaterial({color:0x161b22,metalness:.92,roughness:.32,transparent:true});
+ const glowM=[0,1,2,3].map(()=>new T.LineBasicMaterial({color:0x6fe3ff,transparent:true,opacity:.8}));
+ const ys=[.78,.26,-.26,-.78],layers=[];
+ ys.forEach((y,i)=>{
+  const g=new T.Group(),r=rAt(y)*.76;g.position.y=y;
+  const pg=new T.CylinderGeometry(r,r,.045,8),plate=new T.Mesh(pg,metal);g.add(plate);
+  g.add(new T.LineSegments(new T.EdgesGeometry(pg),glowM[i]));
+  const segs=[];
+  if(i===3){for(let k=-3;k<=3;k++){const o=k*r/4,h=Math.sqrt(Math.max(0,r*r*.8-o*o));segs.push(o,.03,-h,o,.03,h,-h,.03,o,h,.03,o)}}
+  if(i===2){let x=-r*.6,z=-r*.4;for(let k=0;k<26;k++){const nx=k%2?x:(Math.random()-.5)*r*1.2,nz=k%2?(Math.random()-.5)*r*1.2:z;segs.push(x,.03,z,nx,.03,nz);x=nx;z=nz}}
+  if(segs.length){const sg=new T.BufferGeometry();sg.setAttribute('position',new T.Float32BufferAttribute(segs,3));g.add(new T.LineSegments(sg,new T.LineBasicMaterial({color:0x6fe3ff,transparent:true,opacity:.45})))}
+  let inst=null;
+  if(i===1){inst=new T.InstancedMesh(new T.BoxGeometry(.07,1,.07),new T.MeshStandardMaterial({color:0x6fe3ff,emissive:0x2a8fa8,metalness:.4,roughness:.3,transparent:true}),24);g.add(inst)}
+  if(i===0){inst=new T.InstancedMesh(new T.BoxGeometry(.03,.05,.2),new T.MeshStandardMaterial({color:0xcfd6df,metalness:1,roughness:.25,transparent:true}),36);const d=new T.Object3D();for(let k=0;k<36;k++){const a=k/36*Math.PI*2;d.position.set(Math.cos(a)*r*.82,.06,Math.sin(a)*r*.82);d.rotation.set(0,-a,.5);d.updateMatrix();inst.setMatrixAt(k,d.matrix)}g.add(inst)}
+  core.add(g);layers.push({g,y,r,inst});
+ });
+ const dummy=new T.Object3D();
+ // ---- surface particles ----
+ const N=MOB?5000:12000;
+ const pos=shellGeo.attributes.position,idx=shellGeo.index;
+ const tris=[],areas=[];let tot=0;const A=new T.Vector3(),B=new T.Vector3(),C=new T.Vector3();
+ for(let i=0;i<idx.count;i+=3){A.fromBufferAttribute(pos,idx.getX(i));B.fromBufferAttribute(pos,idx.getX(i+1));C.fromBufferAttribute(pos,idx.getX(i+2));const ar=B.clone().sub(A).cross(C.clone().sub(A)).length()/2;tot+=ar;tris.push([A.clone(),B.clone(),C.clone()]);areas.push(tot)}
+ const home=new Float32Array(N*3),P=new Float32Array(N*3),V=new Float32Array(N*3),rnd=new Float32Array(N),hy=new Float32Array(N);
+ for(let i=0;i<N;i++){const r=Math.random()*tot;let lo=0,hi=areas.length-1;while(lo<hi){const m=(lo+hi)>>1;areas[m]<r?lo=m+1:hi=m}const[a,b,c]=tris[lo];let u=Math.random(),v=Math.random();if(u+v>1){u=1-u;v=1-v}const p=a.clone().addScaledVector(b.clone().sub(a),u).addScaledVector(c.clone().sub(a),v).multiplyScalar(1.01);home.set([p.x,p.y,p.z],i*3);P.set([p.x,p.y,p.z],i*3);rnd[i]=Math.random();hy[i]=p.y}
+ const ptG=new T.BufferGeometry();ptG.setAttribute('position',new T.BufferAttribute(P,3));ptG.setAttribute('r',new T.BufferAttribute(rnd,1));ptG.setAttribute('hy',new T.BufferAttribute(hy,1));
+ const ptM=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{uT:{value:0},uScan:{value:RM?9:-2},uA:{value:.55},uPx:{value:2.2*dpr}},
+  vertexShader:`attribute float r;attribute float hy;uniform float uT,uScan,uA,uPx;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;float on=step(hy,uScan);float ed=(1.-smoothstep(0.,.18,abs(hy-uScan)))*step(uScan,1.8);vA=on*(uA*(.25+.75*fract(r*13.+uT*.15*(.5+r)))+ed*1.4);gl_PointSize=uPx*(1.+ed*1.6)*(6./-mv.z);}`,
+  fragmentShader:`varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.1,d)*vA;gl_FragColor=vec4(mix(vec3(.44,.89,1.),vec3(1.),.35),a);}`});
+ const pts=new T.Points(ptG,ptM);core.add(pts);
+ // ---- floor grid with shockwave ----
+ const gs=[],S=14,n=36,sub=48;for(let k=-n/2;k<=n/2;k++){const o=k*S/n*2;for(let j=0;j<sub;j++){const a=-S+j*2*S/sub,b=-S+(j+1)*2*S/sub;gs.push(o,0,a,o,0,b,a,0,o,b,0,o)}}
+ const gG=new T.BufferGeometry();gG.setAttribute('position',new T.Float32BufferAttribute(gs,3));
+ const gM=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:{value:0},uW:{value:-99},uC:{value:new T.Vector2()},uO:{value:1}},
+  vertexShader:`uniform float uT,uW;uniform vec2 uC;varying float vA;varying float vW;void main(){vec3 p=position;float d=distance(p.xz,uC);float age=uT-uW;float w=exp(-pow(d-age*7.,2.)*1.5)*exp(-age*1.4);p.y+=w*.45;vW=w;vA=1.-smoothstep(3.,13.,length(p.xz));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+  fragmentShader:`uniform float uO;varying float vA;varying float vW;void main(){gl_FragColor=vec4(mix(vec3(1.),vec3(.44,.89,1.),clamp(vW*3.,0.,1.)),(.07+vW*.9)*vA*uO);}`});
+ const grid=new T.LineSegments(gG,gM);grid.position.y=-2.35;scene.add(grid);
+ // ---- dust ----
+ const DN=MOB?900:2200,dp=new Float32Array(DN*3);for(let i=0;i<DN;i++)dp.set([(Math.random()-.5)*22,(Math.random()-.5)*12,(Math.random()-.5)*10-2],i*3);
+ const dG=new T.BufferGeometry();dG.setAttribute('position',new T.BufferAttribute(dp,3));
+ const dM=new T.PointsMaterial({color:0x9fdcff,size:.018,transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending});
+ const dust=new T.Points(dG,dM);scene.add(dust);
+
+ // ---- service icons (scissor) ----
+ const icoMat=new T.MeshPhysicalMaterial({color:0x10151c,metalness:.6,roughness:.18,clearcoat:1,envMapIntensity:1.6,flatShading:true});
+ const icoLine=new T.LineBasicMaterial({color:0x6fe3ff,transparent:true,opacity:.85});
+ const edged=(geo,mat=icoMat)=>{const m=new T.Mesh(geo,mat);m.add(new T.LineSegments(new T.EdgesGeometry(geo),icoLine));return m};
+ const icons=[0,1,2,3,4].map(i=>{const s=new T.Scene();s.environment=scene.environment;s.add(new T.AmbientLight(0xffffff,.3));const l=new T.DirectionalLight(0xffffff,1.2);l.position.set(2,3,3);s.add(l);
+  const c=new T.PerspectiveCamera(30,1.6,.1,50);c.position.set(0,1.4,5.2);c.lookAt(0,0,0);const root=new T.Group();s.add(root);const o={s,c,root,h:0,parts:[]};
+  if(i===0){const a=edged(new T.BoxGeometry(1.8,.08,1.2));a.position.y=-.1;const hinge=new T.Group();hinge.position.set(0,-.06,-.6);const b=edged(new T.BoxGeometry(1.8,.08,1.2));b.position.set(0,0,.6);hinge.add(b);root.add(a,hinge);const ruler=edged(new T.BoxGeometry(1.4,.05,.12));ruler.position.set(0,.02,.45);root.add(ruler);o.parts=[hinge,ruler]}
+  if(i===1){const scr=edged(new T.BoxGeometry(1.9,1.15,.07));scr.position.set(-.15,.25,0);const pan=edged(new T.BoxGeometry(1,.8,.06));pan.position.set(.3,.05,.12);const bt=new T.Mesh(new T.SphereGeometry(.09,16,12),new T.MeshBasicMaterial({color:0x2f6bff}));bt.position.set(.3,-.15,.2);root.add(scr,pan,bt);o.parts=[pan,bt]}
+  if(i===2){for(let k=0;k<3;k++){const cd=edged(new T.BoxGeometry(.9,1.25,.05));const tg=new T.Mesh(new T.BoxGeometry(.4,.12,.06),new T.MeshBasicMaterial({color:0x6fe3ff}));tg.position.set(-.15,-.45,.03);cd.add(tg);cd.position.z=k*.08;root.add(cd);o.parts.push(cd)}}
+  if(i===3){const pr=edged(new T.CylinderGeometry(.75,.75,.7,3));pr.rotation.x=Math.PI/2;pr.rotation.z=Math.PI/2;root.add(pr);const beam=new T.Mesh(new T.BoxGeometry(1.4,.025,.025),new T.MeshBasicMaterial({color:0xffffff}));beam.position.set(-1.25,0,0);root.add(beam);const cols=[0xff6b6b,0xffd36b,0x6fe3ff,0x2f6bff];const spec=new T.Group();cols.forEach((c,k)=>{const r=new T.Mesh(new T.BoxGeometry(1.5,.02,.02),new T.MeshBasicMaterial({color:c,transparent:true,opacity:0}));r.position.set(1.15,0,0);r.rotation.z=(k-1.5)*.09;r.geometry.translate(0,0,0);spec.add(r)});spec.position.x=.1;root.add(spec);o.parts=[pr,spec,beam]}
+  if(i===4){const v=[1.1,0,0,-.8,0,.75,-.55,-.08,0, 1.1,0,0,-.55,-.08,0,-.8,0,-.75, 1.1,0,0,-.75,.32,0,-.55,-.08,0];const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals();const pm2=icoMat.clone();pm2.side=T.DoubleSide;const pl2=edged(g,pm2);const fly=new T.Group();fly.add(pl2);root.add(fly);const tr=new T.Mesh(new T.BoxGeometry(1.4,.02,.02),new T.MeshBasicMaterial({color:0x6fe3ff,transparent:true,opacity:0}));tr.position.set(-1.5,-.05,0);fly.add(tr);const bub=edged(new T.BoxGeometry(.9,.55,.05));bub.position.set(-.6,.75,-.4);root.add(bub);o.parts=[fly,tr]}
+  root.rotation.y=-.5;return o});
+ const slots=()=>$$('.on .ico');
+ document.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.svc');$$('.svc').forEach(s=>s.dataset.h=s===c?1:0)});
+
+ // ---- state ----
+ const mouse=new T.Vector2(9,9),ray=new T.Raycaster(),plane=new T.Plane(),hit=new T.Vector3(),loc=new T.Vector3();
+ let pmx=0,pmy=0;
+ addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);pmx=mouse.x;pmy=mouse.y},{passive:true});
+ const now=()=>performance.now()/1000;
+ $('#hero').addEventListener('click',e=>{if(e.target.closest('a,button'))return;ray.setFromCamera(new T.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);const pf=new T.Plane(new T.Vector3(0,1,0),2.35);if(ray.ray.intersectPlane(pf,hit)){gM.uniforms.uC.value.set(hit.x,hit.z)}else gM.uniforms.uC.value.set(core.position.x,0);gM.uniforms.uW.value=now();impulse=1});
+ let impulse=0;
+ const cs={x:2.3,y:0,s:1,o:1,ex:0,br:0,ac:-1},tg={...cs};let flash=0,lastState='';
+ const tags=[0,1,2,3].map(i=>$('#tag'+i)),lyrEls=$$('#lyr div');
+ function target(){
+  const els=curPage?$$('[data-core]',curPage):[];let st='dim',el=null;const vh=innerHeight;
+  for(const e of els){const r=e.getBoundingClientRect();if(r.top<vh*.55&&r.bottom>vh*.45){st=e.dataset.core;el=e;break}}
+  if(st!==lastState){if(st==='cta'&&lastState==='layers')flash=1;lastState=st}
+  Object.assign(tg,{ex:0,br:0,ac:-1});
+  if(st==='hero')Object.assign(tg,MOB?{x:0,y:.7,s:.78,o:.5}:{x:2.35,y:-.05,s:1,o:1});
+  else if(st==='layers'){const r=el.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));const ex=Math.min(1,Math.max(0,(p-.04)/.26));Object.assign(tg,MOB?{x:0,y:1.05,s:.62,o:1}:{x:1.9,y:0,s:.92,o:1});tg.ex=ex*ex*(3-2*ex);tg.ac=p<.3?-1:Math.min(3,Math.floor((p-.3)/.7*4));}
+  else if(st==='cta')Object.assign(tg,{x:0,y:MOB?.4:0,s:MOB?.7:.95,o:.85});
+  else if(st==='broken')Object.assign(tg,{x:0,y:MOB?.6:0,s:.85,o:.8,br:1});
+  else Object.assign(tg,{x:MOB?1.2:3.6,y:.3,s:.75,o:.13});
+ }
+ const L=(a,b,k)=>a+(b-a)*k;
+ let t0=now(),last=t0,fps=60,fr=0,ft0=t0,scan=RM?9:-2,introDone=RM,quality=1;
+ const intro=$('#intro'),introN=$('#introN'),introScan=$('#introScan');
+ const playIntro=!RM&&!ss.get('yadro-intro');
+ if(!playIntro){scan=9;intro.style.display='none';introDone=true}else document.body.classList.add('pre');
+ let vis=true;document.addEventListener('visibilitychange',()=>vis=!document.hidden);
+ function resize(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();fsize()}
+ addEventListener('resize',resize);
+ const v3=new T.Vector3();
+ function frame(){
+  requestAnimationFrame(frame);
+  const t=now(),dt=Math.min(.05,t-last);last=t;
+  fr++;if(t-ft0>=.5){fps=Math.round(fr/(t-ft0));fr=0;ft0=t;$('#hudFps').textContent=`CORE v1.0 · ${fps} FPS`;$('#mFps').textContent=fps;$('#mTri').textContent=R.info.render.triangles.toLocaleString('ru-RU');
+   if(t-t0>2.5&&t-t0<6&&fps<38&&quality===1){quality=.5;R.setPixelRatio(1);ptG.setDrawRange(0,N/2);$('#mPts').textContent=(N/2).toLocaleString('ru-RU')}}
+  drawFt(t*1000);
+  if(!vis)return;
+  // intro
+  if(!introDone){const k=Math.min(1,(t-t0)/2.1);scan=-1.9+k*3.8;introN.textContent=String(Math.round(k*100)).padStart(3,'0');introScan.style.top=(100-k*100)+'%';if(k>=1){introDone=true;ss.set('yadro-intro','1');intro.classList.add('go');setTimeout(()=>intro.remove(),900);scan=9;flash=1;document.body.classList.remove('pre');$$('#hero .in').forEach(e=>e.classList.remove('in'));setTimeout(()=>prep($('#hero')),60)}}
+  ptM.uniforms.uScan.value=scan;ptM.uniforms.uT.value=t;gM.uniforms.uT.value=t;
+  target();
+  const k=1-Math.pow(.002,dt);
+  for(const key of ['x','y','s','o','ex','br'])cs[key]=L(cs[key],tg[key],key==='ex'?1-Math.pow(.0005,dt):k);
+  core.position.set(cs.x,cs.y,0);core.scale.setScalar(cs.s);
+  core.rotation.y+=dt*(.105+Math.min(.6,Math.abs(scrollV)*.002));scrollV*=.9;
+  core.rotation.x=L(core.rotation.x,-pmy*.14,k);core.rotation.z=L(core.rotation.z,pmx*.06,k);
+  // hover proximity
+  ray.setFromCamera(mouse,cam);cam.getWorldDirection(v3);plane.setFromNormalAndCoplanarPoint(v3.negate(),core.position);let near=0;
+  if(ray.ray.intersectPlane(plane,hit)){loc.copy(hit);core.worldToLocal(loc);near=Math.max(0,1-Math.hypot(loc.x,loc.y*.6)/1.4)}
+  const intro01=introDone?1:Math.max(0,(scan+1.7)/3.4);
+  const ex=cs.ex,o=cs.o*(introDone?1:Math.pow(intro01,3));
+  shellMat.opacity=o*(.5-near*.32)*(1-ex*.78);edgeMat.opacity=o*(.55-ex*.35+flash*.45);
+  shell.scale.set(1+ex*.18,1+ex*.42,1+ex*.18);edges.scale.copy(shell.scale);
+  ptM.uniforms.uA.value=(.45+near*.6)*(1-ex*.55)*cs.o;pts.scale.copy(shell.scale);
+  metal.opacity=o;gM.uniforms.uO.value=Math.min(1,cs.o*1.6)*(introDone?1:intro01);dM.opacity=.5*Math.max(.3,cs.o);
+  layers.forEach((l,i)=>{
+   const brk=cs.br;
+   l.g.position.y=l.y*(1+ex*1.5)+Math.sin(t*1.3+i)*.02*ex;
+   l.g.rotation.y=ex*(i-1.5)*.35+brk*Math.sin(t*.7+i)*.6;
+   l.g.position.x=brk*(i%2?.25:-.3);l.g.position.z=brk*(i-1.5)*.15;l.g.rotation.z=brk*(i%2?.18:-.14);
+   const act=tg.ac===i?1:0;
+   glowM[i].opacity=o*(.55+.25*Math.sin(t*2+i*1.6)+act*.45)*(brk?(Math.random()<.08?.1:1):1);
+   if(i===0&&l.inst){l.inst.rotation.y=t*.6}
+   if(i===1&&l.inst){for(let k2=0;k2<24;k2++){const a=k2/24*Math.PI*2,h=.12+.32*(.5+.5*Math.sin(t*1.6+k2*.9));dummy.position.set(Math.cos(a)*l.r*.6,.03+h/2,Math.sin(a)*l.r*.6);dummy.scale.set(1,h,1);dummy.rotation.set(0,0,0);dummy.updateMatrix();l.inst.setMatrixAt(k2,dummy.matrix)}l.inst.instanceMatrix.needsUpdate=true}
+   if(l.inst)l.inst.material.opacity=o;
+  });
+  flash=Math.max(0,flash-dt*3);
+  // particles physics
+  const R2=.75,rep=(.012+near*.05)*(1-ex),imp=impulse;impulse*=.9;
+  for(let i=0;i<N;i++){const j=i*3;let px=P[j],py=P[j+1],pz=P[j+2];let ax=(home[j]-px)*.055,ay=(home[j+1]-py)*.055,az=(home[j+2]-pz)*.055;
+   const dx=px-loc.x,dy=py-loc.y,dz=pz-loc.z,d=Math.sqrt(dx*dx+dy*dy+dz*dz);
+   if(d<R2&&d>.0001){const f=(1-d/R2);const s=f*f*rep*4/d;ax+=dx*s;ay+=dy*s;az+=dz*s}
+   if(imp>.02){const hl=Math.hypot(home[j],home[j+2])||1;const s=imp*.02*rnd[i];ax+=home[j]/hl*s;az+=home[j+2]/hl*s;ay+=(rnd[i]-.5)*s}
+   V[j]=(V[j]+ax)*.86;V[j+1]=(V[j+1]+ay)*.86;V[j+2]=(V[j+2]+az)*.86;P[j]=px+V[j];P[j+1]=py+V[j+1];P[j+2]=pz+V[j+2]}
+  ptG.attributes.position.needsUpdate=true;
+  // camera
+  cam.position.x=L(cam.position.x,pmx*.35,k*.5);cam.position.y=L(cam.position.y,pmy*.22,k*.5);cam.lookAt(0,0,0);
+  dust.rotation.y=t*.01;dust.position.y=Math.sin(t*.1)*.2;
+  // layer tags
+  const showTags=lastState==='layers'&&!MOB;
+  tags.forEach((g,i)=>{if(!showTags){g.style.opacity=0;return}const l=layers[i];v3.set(0,0,0);l.g.getWorldPosition(v3);const px=core.position.x+l.r*cs.s*1.25;v3.x=px;v3.project(cam);g.style.transform=`translate(${(v3.x*.5+.5)*innerWidth}px,${(-v3.y*.5+.5)*innerHeight-8}px)`;g.style.opacity=Math.max(0,(ex-.5)*2)*(tg.ac===i?1:.45);g.style.color=tg.ac===i?'#6FE3FF':''});
+  lyrEls.forEach((e,i)=>e.classList.toggle('on',tg.ac===-1||tg.ac===i));
+  // render
+  R.setScissorTest(false);R.setViewport(0,0,innerWidth,innerHeight);R.clear();R.render(scene,cam);
+  const sl=slots();if(sl.length){R.setScissorTest(true);sl.forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const ic=icons[+el.dataset.icon.slice(-1)];const card=el.closest('.svc');ic.h=L(ic.h,card&&card.dataset.h==='1'?1:0,k*.7);const h=ic.h,yb=innerHeight-r.bottom;
+   R.setViewport(r.left,yb,r.width,r.height);R.setScissor(r.left,yb,r.width,r.height);ic.c.aspect=r.width/r.height;ic.c.updateProjectionMatrix();
+   ic.root.rotation.y=-.5+Math.sin(t*.4)*.12+h*.35;ic.root.position.y=Math.sin(t*1.1)*.04;
+   const p=ic.parts,i=icons.indexOf(ic);
+   if(i===0){p[0].rotation.x=-h*1.1;p[1].position.x=Math.sin(t*2)*h*.25}
+   if(i===1){p[0].position.x=.3+h*.55;p[1].position.x=.3+h*.55;p[1].material.color.setHex(h>.5?0x6fe3ff:0x2f6bff)}
+   if(i===2)p.forEach((c,j)=>{c.rotation.z=(j-1)*h*.38;c.position.x=(j-1)*h*.32});
+   if(i===4){p[0].position.x=h*.45;p[0].position.y=Math.sin(t*2.2)*.06+h*.12;p[0].rotation.z=h*.25;p[1].material.opacity=h*.8}
+   if(i===3){p[0].rotation.y=h*.52;p[1].children.forEach(c=>c.material.opacity=h);p[2].scale.x=.3+h*.7}
+   R.clearDepth();R.render(ic.s,ic.c)})}
+ }
+ let scrollV=0,sy=scrollY;addEventListener('scroll',()=>{scrollV+=scrollY-sy;sy=scrollY},{passive:true});
+ $('#mPts').textContent=N.toLocaleString('ru-RU');
+  requestAnimationFrame(frame);
+ return{kick(){flash=.6}};
+}
+if(!gl){$('#intro')?.remove();$('#mPts').textContent='0';(function lp(t){drawFt(t);requestAnimationFrame(lp)})(0);let f=0,t1=performance.now();(function fc(){f++;const n=performance.now();if(n-t1>500){$('#mFps').textContent=Math.round(f*1000/(n-t1));f=0;t1=n}requestAnimationFrame(fc)})()}
+
+/* ---------------- METRICS ---------------- */
+addEventListener('load',()=>{const n=performance.getEntriesByType('navigation')[0];$('#mDom').innerHTML=(n?Math.round(n.domContentLoadedEventEnd):'—')+'<small>мс</small>'});
+
+/* ---------------- HOME SCROLL BITS ---------------- */
+const rDraw=$('#routeDraw'),rSec=$('#routeSec');
+function homeScroll(){if(!curPage||curPage.id!=='p-home')return;const r=rSec.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.8-r.top)/(r.height*.7)));rDraw.style.strokeDashoffset=1-p;$$('.rd').forEach((c,i)=>c.setAttribute('opacity',p>=i/4-.02?1:.3));$$('#steps div').forEach((d,i)=>d.classList.toggle('on',p>=i/4-.02))}
+addEventListener('scroll',homeScroll,{passive:true});
+route();onScroll();homeScroll();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Люмен — детейлинг-студия</title>
+<meta name="claude:search" content="Многостраничный сайт детейлинг-студии премиум-класса в тёмной стилистике студийного бокса. Посетитель водит курсором-лампой по 3D-кузову, видит голограммы на лаке и полирует их скроллом, считает стоимость в калькуляторе, смотрит кейсы, услуги и статьи. Похоже на флагманский сайт автобренда или иммерсивный лендинг.">
+<meta name="description" content="Полировка, керамика, плёнка PPF, оклейка и химчистка салона. Замеры толщины лака до и после, работа под инспекционным светом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0A0B0D;--gr:#15171B;--ln:#23262C;--ink:#ECEDEF;--mu:#8E939C;--ac:#FF5B14;--lt:#F4F7FF;--d:'Unbounded',system-ui,sans-serif;--b:'Onest',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;--e:cubic-bezier(.16,1,.3,1);--pad:clamp(16px,4vw,48px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--d);font-weight:500;letter-spacing:-.035em;line-height:1.02;margin:0}
+h1{font-size:clamp(40px,7.4vw,118px)}h2{font-size:clamp(32px,5vw,76px)}h3{font-size:clamp(20px,2vw,28px);letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:62ch}
+.mono{font-family:var(--m);font-size:13px;letter-spacing:.01em;color:var(--mu)}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;border:1px solid var(--ln);border-radius:2px;background:var(--gr);color:var(--ink);font:500 15px var(--b);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;isolation:isolate;transition:border-color .4s,color .4s,transform .4s var(--e)}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(244,247,255,.55) 48%,var(--lt) 50%,rgba(244,247,255,.55) 52%,transparent);transform:translateX(-110%);z-index:-1;transition:transform .9s var(--e)}
+.btn::after{content:"";position:absolute;inset:0;background:var(--ac);transform:scaleX(0);transform-origin:left;z-index:-2;transition:transform .7s var(--e) .08s}
+.btn:hover::before{transform:translateX(110%)}.btn:hover{border-color:var(--ac)}
+.btn.ac{background:var(--ac);border-color:var(--ac);color:#140700}.btn.ac::after{background:var(--lt)}
+.btn:hover::after{transform:scaleX(1)}.btn:not(.ac):hover{color:#140700}
+.btn:active{transform:scale(.97)}
+.btn .ar{transition:transform .5s var(--e)}.btn:hover .ar{transform:translateX(4px)}
+:focus-visible{outline:2px solid var(--lt);outline-offset:3px}
+.skip{position:fixed;left:12px;top:-60px;z-index:200;background:var(--lt);color:#000;padding:10px 16px;text-decoration:none}.skip:focus{top:12px}
+html.js .rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--e),transform 1.1s var(--e);transition-delay:calc(var(--i,0)*60ms)}
+html.js .rv.in{opacity:1;transform:none}
+.sp .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+html.js .sp .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.2s var(--e) calc(var(--i)*45ms)}
+html.js .sp.in .w>span{transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv,html.js .sp .w>span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<style>
+#ld{position:fixed;inset:0;z-index:300;background:#000;display:grid;place-items:center}
+#ld .c{font:500 15px var(--m);color:var(--mu);text-align:center}
+#ld b{display:block;font:400 clamp(56px,9vw,120px)/1 var(--m);color:var(--ink);letter-spacing:-.04em;margin-bottom:14px}
+#ld .st{position:absolute;left:0;right:0;height:2px;background:var(--lt);box-shadow:0 0 24px 4px rgba(244,247,255,.7);transform:scaleX(0);transform-origin:left}
+</style>
+<div id="ld" aria-hidden="true">
+  <div class="c"><b id="lc">000</b>прогрев ламп</div>
+  <i class="st" style="top:12%"></i><i class="st" style="top:24%"></i><i class="st" style="top:36%"></i><i class="st" style="top:48%"></i><i class="st" style="top:60%"></i>
+</div>
+<script>
+document.documentElement.classList.add('js');
+window.LP={t:6,v:0,fin:false};
+(function tk(){var L=window.LP;L.v+=(L.t-L.v)*.09;if(L.t-L.v<.4)L.v=L.t;var e=document.getElementById('lc');if(e)e.textContent=String(Math.round(L.v)).padStart(3,'0');if(!L.fin)requestAnimationFrame(tk)})();
+</script>
+
+<style>
+#sw{position:fixed;inset:0;z-index:150;pointer-events:none;background:#0d0e11;clip-path:inset(0 100% 0 0)}
+#sw::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:var(--lt);box-shadow:0 0 40px 10px rgba(244,247,255,.55),0 0 120px 30px rgba(244,247,255,.18)}
+#sw .mono{position:absolute;left:var(--pad);bottom:28px}
+#lamp{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;pointer-events:none;z-index:120;background:radial-gradient(circle,rgba(244,247,255,.16),rgba(244,247,255,.05) 38%,transparent 68%);mix-blend-mode:screen;opacity:0;transition:opacity .5s,width .5s var(--e),height .5s var(--e),margin .5s var(--e)}
+#lamp.on{opacity:1}#lamp.sm{width:90px;height:90px;margin:-45px 0 0 -45px}
+#tag{position:fixed;left:0;top:0;z-index:121;pointer-events:none;font:500 12px var(--m);background:var(--lt);color:#000;padding:6px 10px;border-radius:2px;opacity:0;transform:translate(18px,18px) scale(.8);transition:opacity .3s,transform .4s var(--e)}
+#tag.on{opacity:1;transform:translate(18px,18px)}
+</style>
+<div id="sw" aria-hidden="true"><span class="mono" id="swt">Люмен</span></div>
+<div id="lamp" aria-hidden="true"></div><div id="tag" aria-hidden="true"></div>
+
+<style>
+#hd{position:fixed;top:0;left:0;right:0;z-index:100;transition:transform .6s var(--e),background .4s}
+#hd.hide{transform:translateY(-100%)}#hd.bg{background:rgba(10,11,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+#hd .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 17px var(--d);letter-spacing:.02em;text-decoration:none}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9aa3b5 40%,#1a1c20 72%);box-shadow:0 0 14px rgba(244,247,255,.35)}
+#nv{display:flex;gap:4px;margin-left:auto}
+#nv a{position:relative;padding:10px 12px;text-decoration:none;font-size:15px;color:var(--mu);transition:color .3s}
+#nv a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--lt);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+#nv a:hover,#nv a[aria-current]{color:var(--ink)}#nv a:hover::after,#nv a[aria-current]::after{transform:scaleX(1)}
+#hd .btn{min-height:42px;padding:0 18px}
+#bg{display:none;width:44px;height:44px;margin-left:auto;background:none;border:1px solid var(--ln);border-radius:2px;color:var(--ink);cursor:pointer}
+#mm{position:fixed;inset:0;z-index:99;background:var(--bg);padding:100px var(--pad) 40px;display:none;flex-direction:column;gap:6px}
+#mm a{font:500 clamp(28px,8vw,44px)/1.2 var(--d);letter-spacing:-.03em;text-decoration:none}
+#mm.open{display:flex}
+@media(max-width:1020px){#nv,#hd .cta{display:none}#bg{display:block}}
+</style>
+<header id="hd"><div class="wrap">
+  <a class="logo" href="#home" aria-label="Люмен, на главную"><i></i>ЛЮМЕН</a>
+  <nav id="nv" aria-label="Основная навигация">
+    <a href="#services">Услуги</a><a href="#works">Работы</a><a href="#lab">Лаборатория</a><a href="#studio">Студия</a><a href="#journal">Журнал</a><a href="#calc">Расчёт</a>
+  </nav>
+  <a class="btn ac cta mag" href="#contact">Записаться</a>
+  <button id="bg" aria-expanded="false" aria-controls="mm" aria-label="Меню">≡</button>
+</div></header>
+<nav id="mm" aria-label="Меню"><a href="#home">Главная</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#calc">Расчёт</a><a href="#lab">Лаборатория</a><a href="#studio">Студия</a><a href="#journal">Журнал</a><a href="#plans">Абонементы</a><a href="#b2b">Для бизнеса</a><a href="#contact">Записаться</a></nav>
+
+<main id="main">
+
+<!-- ============ HOME ============ -->
+<style>
+.page{display:none}.page.on{display:block}
+#stage{height:380vh;position:relative}
+#stage .sk{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl,#poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+#poster{display:grid;place-items:center;background:radial-gradient(ellipse 60% 40% at 55% 62%,#1b1e24,var(--bg) 70%);transition:opacity 1.2s}
+#poster svg{width:min(78vw,900px);margin-top:12vh}
+.gl-on #poster{opacity:0;pointer-events:none}
+.pn{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(28px,7vh,80px);pointer-events:none}
+.pn>*{pointer-events:auto}
+.pn h1,.pn h2{max-width:12ch;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+.pn p{color:#c9ccd2;font-size:clamp(16px,1.3vw,19px);max-width:44ch;margin-top:22px}
+.pn .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+#pB,#pC{opacity:0}
+#pB{top:clamp(90px,16vh,160px);bottom:auto}
+.rd{display:grid;grid-template-columns:repeat(3,minmax(0,170px));gap:1px;background:var(--ln);border:1px solid var(--ln);margin-top:28px;width:max-content;max-width:100%}
+.rd div{background:rgba(10,11,13,.78);padding:14px 16px;backdrop-filter:blur(6px)}
+.rd b{display:block;font:400 clamp(24px,2.6vw,36px)/1 var(--m);color:var(--ink);margin-top:6px}
+.plate{position:absolute;right:var(--pad);top:96px;text-align:right;line-height:1.7}
+.hint{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:42px;background:linear-gradient(var(--lt),transparent);animation:hn 2.2s var(--e) infinite}
+@keyframes hn{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .9s steps(6) infinite}
+.sk::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 70% at 50% 50%,transparent 55%,rgba(0,0,0,.55))}
+@keyframes gr{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+#bar{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--lt);box-shadow:0 0 50px 14px rgba(244,247,255,.35);opacity:0;mix-blend-mode:screen;pointer-events:none}
+.smp{font:400 12px var(--m);color:var(--mu);margin-top:8px}
+@media(max-width:700px){.hint{display:none}.rd{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}.plate{top:84px}.pn h1{font-size:clamp(36px,10vw,56px)}}
+</style>
+<section class="page" data-r="home" aria-label="Главная">
+  <div id="stage">
+    <div class="sk" data-c="lamp">
+      <div id="poster" aria-hidden="true"><svg viewBox="0 0 470 175" fill="none"><path d="M5 140V98q5-20 35-22 75-8 120-32 45-18 100-10 50 12 85 42 50 10 105 22 20 8 17 30l-7 12h-34a46 46 0 0 0-92 0H136a46 46 0 0 0-92 0Z" fill="#15171B" stroke="#2c3038"/><circle cx="90" cy="140" r="38" fill="#0c0d10" stroke="#2c3038"/><circle cx="380" cy="140" r="38" fill="#0c0d10" stroke="#2c3038"/></svg></div>
+      <canvas id="gl" aria-label="3D-модель автомобиля под инспекционной лампой" role="img"></canvas>
+      <div id="bar"></div><div class="grain" aria-hidden="true"></div>
+      <div class="plate mono" aria-hidden="true">Бокс 02 · <span id="clk">--:--</span> · Москва<br>Лампа 5600K · <span id="lmpst">активна</span></div>
+      <div class="pn" id="pA">
+        <h1 class="sp">Мы видим вашу краску насквозь</h1>
+        <p id="heroP">Детейлинг-студия: полировка, керамика, плёнки и салон. Проведите курсором по кузову: так выглядит лак под инспекционной лампой.</p>
+        <div class="row"><a class="btn ac mag" href="#calc">Рассчитать стоимость <span class="ar">→</span></a><a class="btn mag" href="#works">Смотреть работы</a></div>
+      </div>
+      <div class="pn" id="pB">
+        <p class="mono">P-01 · восстановительная полировка</p>
+        <h2>Скролл работает как полировальная машинка</h2>
+        <p>Видите кольца вокруг блика? Это голограммы от неправильной мойки. Под нашей лампой они исчезают слой за слоем, а лак теряет всего несколько микрон.</p>
+        <div class="rd" aria-live="off">
+          <div><span class="mono">Блеск, GU</span><b id="rGU">58</b></div>
+          <div><span class="mono">Лак, мкм</span><b id="rUM">124</b></div>
+          <div><span class="mono">Голограммы</span><b id="rHG">100%</b></div>
+        </div>
+        <div class="smp">пример замеров одного кейса</div>
+      </div>
+      <div class="pn" id="pC">
+        <h2>Зеркало, в котором видно лампы</h2>
+        <p>Так выглядит результат: отражение без ряби и колец. Дальше покрытие или плёнка, чтобы так и осталось.</p>
+        <div class="row"><a class="btn ac mag" href="#calc">Рассчитать стоимость <span class="ar">→</span></a><a class="btn mag" href="#svc-ceramic">Про керамику</a></div>
+      </div>
+      <div class="hint mono" id="hint" aria-hidden="true">листайте<i></i></div>
+    </div>
+  </div>
+<style>
+.tick{border-block:1px solid var(--ln);overflow:hidden;padding:22px 0;white-space:nowrap;background:var(--bg)}
+.tick div{display:inline-flex;gap:56px;padding-right:56px;animation:tk 46s linear infinite;font:500 clamp(22px,2.6vw,38px)/1 var(--d);letter-spacing:-.03em}
+.tick span{display:inline-flex;align-items:center;gap:56px}.tick span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--ac)}
+.tick:hover div{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-100%)}}
+.mf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.mf div{background:var(--bg);padding:clamp(24px,2.6vw,40px);min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;position:relative;overflow:hidden;transition:background .6s}
+.mf div::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--lt);box-shadow:0 0 30px 6px rgba(244,247,255,.25);transform:translateX(-10px);transition:transform 1.2s var(--e)}
+.mf div:hover{background:#101114}.mf div:hover::before{transform:translateX(calc(100vw/3))}
+.mf h3{font-size:clamp(24px,2.4vw,36px);letter-spacing:-.03em}.mf p{color:#b9bcc3;font-size:15px;margin:0}
+@media(max-width:900px){.mf{grid-template-columns:1fr}.mf div{min-height:0}}
+.qt{font:500 clamp(28px,4.4vw,64px)/1.08 var(--d);letter-spacing:-.04em;max-width:22ch}
+.qt em{font-style:normal;color:var(--mu)}
+</style>
+  <div class="tick" aria-hidden="true"><div><span>Свет не врёт</span><span>Микроны вместо обещаний</span><span>Отдаём машину только после лампы</span><span>Никаких щёток. Никогда</span><span>Цифры до и после в каждом отчёте</span><span>Ваша машина, а не поток</span></div><div><span>Свет не врёт</span><span>Микроны вместо обещаний</span><span>Отдаём машину только после лампы</span><span>Никаких щёток. Никогда</span><span>Цифры до и после в каждом отчёте</span><span>Ваша машина, а не поток</span></div></div>
+  <section class="sec" id="rules">
+    <div class="wrap">
+      <div class="hd2"><h2 class="sp">Шесть правил нашего бокса</h2><p class="rv">Мы не обещаем «высокое качество». Мы обещаем вещи, которые вы можете проверить сами, стоя рядом с машиной.</p></div>
+      <div class="mf rv" id="mfG"></div>
+    </div>
+  </section>
+
+<style>
+.sec{padding:clamp(90px,14vh,180px) 0;position:relative}
+.sec.ln{border-top:1px solid var(--ln)}
+.hd2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:40px;align-items:end;margin-bottom:clamp(40px,7vh,80px)}
+.hd2 p{color:#c4c7cd;margin:0}
+@media(max-width:860px){.hd2{grid-template-columns:1fr}}
+#layers .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.stk{position:relative;height:clamp(420px,62vh,620px);perspective:1500px}
+.stk .in3{position:absolute;inset:0;transform-style:preserve-3d}
+.lay{position:absolute;left:50%;top:50%;width:min(420px,64vw);height:230px;margin:-115px 0 0 calc(min(420px,64vw)/-2);transform:rotateX(58deg) rotateZ(-34deg) translateZ(calc((var(--k) - 2.5) * var(--g,.15) * 86px));border:1px solid rgba(255,255,255,.08);transition:filter .4s}
+.lay span{position:absolute;left:14px;bottom:10px;white-space:nowrap;font:500 13px var(--m);color:var(--ink);opacity:calc(var(--g,.15) * 1.6 - .3)}
+.lay span em{color:var(--mu);font-style:normal}
+.l0{background:linear-gradient(135deg,#6b6f76,#3a3d43 40%,#7d8189)}
+.l1{background:linear-gradient(135deg,#2b3440,#1b2129)}
+.l2{background:linear-gradient(135deg,#a7a9ad,#86888d)}
+.l3{background:radial-gradient(circle at 30% 40%,#2a2d33,#0b0c0e 60%),#0b0c0e}
+.l4{background:linear-gradient(115deg,rgba(255,255,255,.05),rgba(255,255,255,.22) 45%,rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));border-color:rgba(255,255,255,.3)}
+.l5{background:linear-gradient(115deg,rgba(255,91,20,.06),rgba(255,140,80,.35) 48%,rgba(255,91,20,.05));border-color:rgba(255,91,20,.6)}
+.lay:hover{filter:brightness(1.4)}
+.fl{list-style:none;padding:0;margin:28px 0 0;border-top:1px solid var(--ln)}
+.fl li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--ln)}
+.fl li b{font:400 15px var(--m)}
+@media(max-width:860px){#layers .grid{grid-template-columns:1fr}}
+.l2 span,.l2 span em{color:#15171B}
+</style>
+  <section class="sec" id="layers">
+    <div class="wrap grid">
+      <div>
+        <p class="mono rv">Разрез лакокрасочного покрытия</p>
+        <h2 class="sp">Шесть слоёв тоньше листа бумаги</h2>
+        <p class="rv" style="margin-top:24px">Весь заводской «пирог» на кузове занимает около 100–160 мкм. Полировка работает только в верхнем, прозрачном слое лака. Поэтому мы замеряем толщину до начала работы и знаем, сколько можно снять.</p>
+        <ul class="fl rv"><li>Лак за всю жизнь машины <b>хватает на 3–4 полировки</b></li><li>Плёнка PPF толще самого лака <b>~200 мкм</b></li></ul>
+      </div>
+      <div class="stk" aria-label="Разнесённые слои: металл, катафорез, грунт, база, лак, защита" role="img"><div class="in3" id="stk">
+        <div class="lay l0" style="--k:0"><span>Металл <em>сталь или алюминий</em></span></div>
+        <div class="lay l1" style="--k:1"><span>Катафорез <em>~20 мкм</em></span></div>
+        <div class="lay l2" style="--k:2"><span>Грунт <em>30–40 мкм</em></span></div>
+        <div class="lay l3" style="--k:3"><span>База, цвет <em>12–20 мкм</em></span></div>
+        <div class="lay l4" style="--k:4"><span>Лак <em>35–50 мкм</em></span></div>
+        <div class="lay l5" style="--k:5"><span>Керамика или PPF <em>1–2 / ~200 мкм</em></span></div>
+      </div></div>
+    </div>
+  </section>
+
+<style>
+.ix{border-top:1px solid var(--ln)}
+.ix a{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:24px;align-items:center;padding:26px 0;border-bottom:1px solid var(--ln);text-decoration:none;position:relative;overflow:hidden}
+.ix a::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(244,247,255,.07) 45%,rgba(244,247,255,.16) 50%,rgba(244,247,255,.07) 55%,transparent);transform:translateX(-100%);transition:transform 1s var(--e)}
+.ix a:hover::before{transform:translateX(100%)}
+.ix h3{font-size:clamp(24px,3.4vw,52px);transition:transform .7s var(--e),color .4s}
+.ix a:hover h3{transform:translateX(14px)}
+.ix .ds{grid-column:2;max-height:0;overflow:hidden;color:var(--mu);transition:max-height .7s var(--e),margin .7s var(--e)}
+.ix a:hover .ds,.ix a:focus-visible .ds{max-height:80px;margin-top:-8px}
+.ix .pr{font:400 14px var(--m);color:var(--mu);text-align:right}
+.ix .cd{font:500 13px var(--m);color:var(--ac)}
+@media(max-width:700px){.ix a{grid-template-columns:56px minmax(0,1fr)}.ix .pr{grid-column:2;text-align:left}.ix .ds{max-height:none}}
+</style>
+  <section class="sec ln" id="svcs">
+    <div class="wrap">
+      <div class="hd2"><h2 class="sp">Что мы делаем с машиной</h2><p class="rv">Семь направлений, у каждого свой бокс, свой свет и свой мастер. Наведите на строку, чтобы увидеть суть.</p></div>
+      <div class="ix" id="ixH"></div>
+      <p class="smp">Цены «от» указаны для примера и заменяются прайсом студии.</p>
+    </div>
+  </section>
+
+<style>
+#hydro .grid,#loupeS .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.cv{position:relative;aspect-ratio:16/10;background:#0b0c0e;border:1px solid var(--ln);overflow:hidden;touch-action:pan-y}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%}
+.tg{display:inline-flex;border:1px solid var(--ln);border-radius:2px;margin-top:22px}
+.tg button{min-height:46px;padding:0 18px;background:none;border:0;color:var(--mu);font:500 14px var(--b);cursor:pointer;transition:background .4s,color .4s}
+.tg button[aria-pressed=true]{background:var(--lt);color:#000}
+.cv .cap{position:absolute;left:14px;bottom:12px;font:400 12px var(--m);color:var(--mu);pointer-events:none}
+@media(max-width:860px){#hydro .grid,#loupeS .grid{grid-template-columns:1fr}}
+</style>
+  <section class="sec ln" id="hydro">
+    <div class="wrap grid">
+      <div>
+        <p class="mono rv">C-02 · гидрофобный эффект</p>
+        <h2 class="sp">Капли, которые убегают от вас</h2>
+        <p class="rv" style="margin-top:24px">Поводите по капоту. С керамикой вода собирается в плотные шарики и скатывается сама, унося грязь. Без покрытия она растекается пятнами и высыхает разводами.</p>
+        <div class="tg rv" role="group" aria-label="Покрытие"><button id="hOn" aria-pressed="true">С керамикой</button><button id="hOff" aria-pressed="false">Без покрытия</button></div>
+      </div>
+      <div class="cv rv" data-c="drop"><canvas id="hood" aria-label="Интерактивный капот с каплями воды" role="img"></canvas><span class="cap">капот · угол 12°</span></div>
+    </div>
+  </section>
+
+  <section class="sec ln" id="loupeS">
+    <div class="wrap grid">
+      <div>
+        <p class="mono rv">Контроль под лампой</p>
+        <h2 class="sp">Лупа, которой проверяют мастера</h2>
+        <p class="rv" style="margin-top:24px">Снаружи круга лак после работы: ровный блик и глубокий чёрный. Внутри то, что было до: кольцевые голограммы и риски вокруг источника света.</p>
+        <p class="smp rv">иллюстрация, построенная по типичной картине дефектов</p>
+      </div>
+      <div class="cv rv" data-c="loupe"><canvas id="loupe" aria-label="Сравнение лака до и после полировки под увеличением" role="img"></canvas><span class="cap">×4 · 5600K</span></div>
+    </div>
+  </section>
+
+<style>
+.qc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.qc>div{background:var(--bg);padding:26px}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ch button{min-height:44px;padding:0 16px;border:1px solid var(--ln);border-radius:2px;background:var(--gr);color:var(--ink);font:500 14px var(--b);cursor:pointer;transition:all .35s var(--e)}
+.ch button:hover{border-color:var(--mu)}
+.ch button[aria-pressed=true]{background:var(--lt);color:#000;border-color:var(--lt)}
+.qr{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-top:36px}
+.qr b{font:400 clamp(36px,5vw,72px)/1 var(--m);letter-spacing:-.04em}
+@media(max-width:860px){.qc{grid-template-columns:1fr}}
+</style>
+  <section class="sec ln" id="tease">
+    <div class="wrap">
+      <div class="hd2"><h2 class="sp">Три ответа и примерная цена</h2><p class="rv">Полный расчёт с зонами и сроками в калькуляторе. Ответы перенесутся туда.</p></div>
+      <div class="qc rv">
+        <div><span class="mono">Кузов</span><div class="ch" id="tq0"></div></div>
+        <div><span class="mono">Возраст лака</span><div class="ch" id="tq1"></div></div>
+        <div><span class="mono">Чего хотите</span><div class="ch" id="tq2"></div></div>
+      </div>
+      <div class="qr rv"><div><span class="mono">Ориентир</span><br><b id="tqP">от 32 000 ₽</b><div class="mono" id="tqD" style="margin-top:8px">2 дня в боксе</div></div><button class="btn ac mag" id="tqGo">Детальный расчёт <span class="ar">→</span></button></div>
+    </div>
+  </section>
+
+<style>
+.tl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--ln)}
+.tl div{padding:22px 18px 0 0;position:relative}
+.tl div::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--mu);transition:all .5s}
+.tl div.in::before{background:var(--lt);border-color:var(--lt);box-shadow:0 0 14px var(--lt)}
+.tl h3{font-size:17px;margin:10px 0 8px}.tl p{font-size:14px;color:var(--mu)}
+@media(max-width:960px){.tl{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.tl{grid-template-columns:1fr}}
+</style>
+  <section class="sec ln" id="day">
+    <div class="wrap">
+      <div class="hd2"><h2 class="sp">Один день машины в студии</h2><p class="rv">Так проходит восстановительная полировка с керамикой. Каждый этап фиксируем на фото и в отчёте.</p></div>
+      <div class="tl" id="tl"></div>
+    </div>
+  </section>
+
+<style>
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.strip a{flex:0 0 min(480px,82vw);scroll-snap-align:start;text-decoration:none}
+.ph{position:relative;aspect-ratio:16/10;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 470 175'%3E%3Cpath d='M5 140V98q5-20 35-22 75-8 120-32 45-18 100-10 50 12 85 42 50 10 105 22 20 8 17 30l-7 12h-34a46 46 0 0 0-92 0H136a46 46 0 0 0-92 0Z' fill='%2315171B' stroke='%232c3038'/%3E%3Ccircle cx='90' cy='140' r='38' fill='%230c0d10' stroke='%232c3038'/%3E%3Ccircle cx='380' cy='140' r='38' fill='%230c0d10' stroke='%232c3038'/%3E%3C/svg%3E") center 62%/70% no-repeat,radial-gradient(ellipse at 50% 70%,#1b1e24,#0b0c0e 70%);overflow:hidden;border:1px solid var(--ln)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--e),opacity .8s}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(244,247,255,.18) 48%,transparent 60%);transform:translateX(-100%);transition:transform 1.1s var(--e)}
+a:hover .ph img{transform:scale(1.05)}a:hover .ph::after{transform:translateX(100%)}
+.cm{display:flex;justify-content:space-between;gap:16px;padding-top:14px}
+.cm h3{font-size:18px}.nav2{display:flex;gap:8px}
+.nav2 button{width:48px;height:48px;border:1px solid var(--ln);background:var(--gr);color:var(--ink);border-radius:2px;cursor:pointer;font-size:18px}
+</style>
+  <section class="sec ln" id="wk">
+    <div class="wrap">
+      <div class="hd2"><h2 class="sp">Машины, которые уехали отсюда</h2><div class="rv"><div class="nav2"><button id="wkP" aria-label="Назад">←</button><button id="wkN" aria-label="Вперёд">→</button></div></div></div>
+      <div class="strip" id="wkS" tabindex="0" aria-label="Кейсы"></div>
+      <p class="smp">Кейсы и замеры демонстрационные; изображения отрисованы на нашей 3D-модели и заменяются фотографиями студии.</p>
+    </div>
+  </section>
+
+<style>
+#fin{min-height:100vh;display:grid;align-items:center;background:radial-gradient(ellipse 40% 50% at 50% 0%,rgba(244,247,255,.12),transparent 70%)}
+#fin::before{content:"";position:absolute;left:50%;top:0;width:min(520px,70vw);height:3px;transform:translateX(-50%);background:var(--lt);box-shadow:0 0 50px 12px rgba(244,247,255,.5)}
+#fin .wrap{text-align:center}
+#fin h2{max-width:14ch;margin:0 auto}
+#fin p{margin:24px auto 36px;color:#c4c7cd}
+</style>
+  <section class="sec" id="fin">
+    <div class="wrap">
+      <h2 class="sp">Привозите машину. Свет уже включён</h2>
+      <p class="mono rv" style="margin-top:22px">Свет не врёт. Мы тоже.</p>
+      <p class="rv">Осмотр под лампой и замер толщины лака бесплатно, около 20 минут. После этого назовём точную цену.</p>
+      <div class="rv" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn ac mag" href="#contact">Записаться на осмотр <span class="ar">→</span></a><a class="btn mag" href="#calc">Сначала посчитать</a></div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ SHARED PAGE STYLES ============ -->
+<style>
+.ph1{padding-top:clamp(130px,20vh,200px);padding-bottom:clamp(50px,8vh,90px)}
+.ph1 h1{max-width:14ch}.ph1 .lead{font-size:clamp(18px,1.6vw,22px);color:#c9ccd2;margin-top:28px;max-width:46ch}
+.crumb{display:flex;gap:10px;margin-bottom:26px}.crumb a{text-decoration:none}.crumb a:hover{color:var(--ink)}
+.hero2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,4vw,64px);align-items:end}
+@media(max-width:900px){.hero2{grid-template-columns:1fr}}
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th{font:500 12px var(--m);color:var(--mu);text-align:left;padding:12px 16px 12px 0;border-bottom:1px solid var(--ln)}
+.tbl td{padding:20px 16px 20px 0;border-bottom:1px solid var(--ln);vertical-align:top}
+.tbl td:last-child,.tbl th:last-child{text-align:right;font-family:var(--m)}
+.tbl tr{transition:background .3s}.tbl tbody tr:hover{background:rgba(244,247,255,.03)}
+.ol{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.ol li{counter-increment:s;background:var(--bg);padding:24px;min-height:150px}
+.ol li::before{content:counter(s,decimal-leading-zero);display:block;font:500 13px var(--m);color:var(--ac);margin-bottom:22px}
+@media(max-width:860px){.ol{grid-template-columns:1fr}}
+.faq details{border-bottom:1px solid var(--ln)}.faq{border-top:1px solid var(--ln)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 40px 24px 0;font:500 clamp(17px,1.5vw,21px) var(--b);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:4px;top:20px;font:300 26px var(--m);transition:transform .5s var(--e)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:#c4c7cd;padding-bottom:22px}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(16px,2vw,28px)}
+.cards a{text-decoration:none}
+.fltr{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
+.big{font:400 clamp(40px,6vw,96px)/1 var(--m);letter-spacing:-.05em}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.kv div{background:var(--bg);padding:22px}.kv b{display:block;font:400 clamp(24px,2.6vw,38px)/1.1 var(--m);margin-top:10px}
+@media(max-width:760px){.kv{grid-template-columns:1fr 1fr}}
+.nxt{display:block;text-decoration:none;border-top:1px solid var(--ln);padding:60px 0 80px}
+.nxt h2{transition:transform .8s var(--e)}.nxt:hover h2{transform:translateX(20px)}
+</style>
+
+<!-- SERVICES HUB -->
+<section class="page" data-r="services" aria-labelledby="sH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Услуги</span></p><h1 class="sp" id="sH">Услуги студии</h1><p class="lead rv">От детейлинг-мойки до полной оклейки. Перед любой работой осматриваем кузов под лампой и замеряем толщину лака.</p></div>
+  <div class="wrap" style="padding-bottom:120px"><div class="ix" id="ixS"></div><p class="smp">Цены «от» указаны для примера и заменяются прайсом студии.</p></div>
+</section>
+
+<!-- DYNAMIC: service / case / article -->
+<section class="page" data-r="dyn" id="dyn"></section>
+
+<!-- CALC -->
+<style>
+.cl{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,3vw,48px);align-items:start;padding-bottom:120px}
+.stp{border-top:1px solid var(--ln);padding:30px 0}
+.stp h3{display:flex;gap:16px;align-items:baseline}.stp h3 span{font:500 13px var(--m);color:var(--ac)}
+.cls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:18px}
+.cls button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;min-height:96px;border:1px solid var(--ln);background:var(--gr);color:var(--ink);border-radius:2px;cursor:pointer;font:500 13px var(--b);transition:all .4s var(--e)}
+.cls svg{width:100%;max-width:110px;fill:#2a2e35;transition:fill .4s}
+.cls button[aria-pressed=true]{border-color:var(--lt);background:#1d2026}.cls button[aria-pressed=true] svg{fill:var(--lt)}
+.res{position:sticky;top:96px;border:1px solid var(--ln);background:var(--gr);padding:28px}
+.res .big{font-size:clamp(30px,3.2vw,48px);margin:8px 0}
+.res ul{list-style:none;padding:0;margin:20px 0;border-top:1px solid var(--ln)}
+.res li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);font-size:14px}
+.res li span:last-child{font-family:var(--m);color:var(--mu);white-space:nowrap}
+.res .btn{width:100%;justify-content:center;margin-top:10px}
+@media(max-width:900px){.cl{grid-template-columns:1fr}.cls{grid-template-columns:repeat(3,minmax(0,1fr))}.res{position:static}}
+</style>
+<section class="page" data-r="calc" aria-labelledby="cH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Расчёт</span></p><h1 class="sp" id="cH">Ваша машина</h1><p class="lead rv">Четыре шага. Цена получится вилкой: точную назовём после осмотра под лампой.</p></div>
+  <div class="wrap cl">
+    <div>
+      <div class="stp"><h3><span>01</span>Кузов</h3><div class="cls" id="cC"></div></div>
+      <div class="stp"><h3><span>02</span>Состояние лака</h3><div class="ch" id="cS"></div></div>
+      <div class="stp"><h3><span>03</span>Услуги</h3><div class="ch" id="cV"></div></div>
+      <div class="stp" id="cZw" hidden><h3><span>04</span>Плёнка PPF: зона</h3><div class="ch" id="cZ"></div></div>
+    </div>
+    <aside class="res" aria-live="polite"><span class="mono">Ориентировочно</span><div class="big" id="cP">—</div><div class="mono" id="cD"></div><ul id="cL"></ul><a class="btn ac" href="#contact" id="cGo">Записаться с этим расчётом</a><button class="btn" id="cCp">Скопировать расчёт</button><p class="smp">Цены примерные, для демонстрации.</p></aside>
+  </div>
+</section>
+
+<!-- WORKS -->
+<section class="page" data-r="works" aria-labelledby="wH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Работы</span></p><h1 class="sp" id="wH">Работы</h1><p class="lead rv">Мы не показываем «до» в тени и «после» на солнце. Каждый кейс снят под одним светом и подкреплён замерами.</p></div>
+  <div class="wrap" style="padding-bottom:120px"><div class="fltr ch" id="wF"></div><div class="cards" id="wG"></div><p class="smp" style="margin-top:30px">Кейсы демонстрационные, изображения отрисованы на 3D-модели.</p></div>
+</section>
+
+<!-- LAB -->
+<style>
+.df{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.df article{background:var(--bg);padding:28px;min-height:260px}
+.df canvas{width:100%;height:110px;display:block;margin-bottom:18px;background:#0b0c0e}
+.df p{font-size:15px;color:#c4c7cd}.df b{color:var(--ink);font-weight:500}
+@media(max-width:900px){.df{grid-template-columns:1fr}}
+.bars{display:grid;gap:18px}
+.bars .r{display:grid;grid-template-columns:120px minmax(0,1fr) 110px;gap:16px;align-items:center}
+.bars .t{height:10px;background:var(--gr);position:relative;overflow:hidden}
+.bars .t i{position:absolute;inset:0;background:var(--lt);transform:scaleX(var(--w));transform-origin:left;transition:transform 1.4s var(--e)}
+html.js .bars:not(.in) .t i{transform:scaleX(0)}
+.bars .r:last-child .t i{background:var(--ac)}
+.bars span:last-child{font:400 13px var(--m);color:var(--mu);text-align:right}
+@media(max-width:600px){.bars .r{grid-template-columns:1fr;gap:6px}.bars span:last-child{text-align:left}}
+</style>
+<section class="page" data-r="lab" aria-labelledby="lH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Лаборатория</span></p><h1 class="sp" id="lH">Лаборатория</h1><p class="lead rv">Что происходит с краской, почему она тускнеет и что на самом деле делает каждое покрытие. Без маркетинга, с цифрами.</p></div>
+  <div class="wrap" style="padding-bottom:40px"><h2 class="sp" style="margin-bottom:40px">Дефекты, которые мы видим</h2><div class="df" id="dfG"></div></div>
+  <div class="sec"><div class="wrap two"><div><h2 class="sp">Сколько живёт защита</h2><p class="rv" style="margin-top:20px;color:#c4c7cd">При регулярной правильной мойке. Сколы останавливает только плёнка.</p></div><div class="bars rv" id="br1"></div></div></div>
+  <div class="sec ln"><div class="wrap two"><div><h2 class="sp">Как мы принимаем машину</h2></div><ol class="ol rv" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="chk"></ol></div></div>
+</section>
+
+<!-- STUDIO -->
+<section class="page" data-r="studio" aria-labelledby="stH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Студия</span></p><h1 class="sp" id="stH">Три бокса и много света</h1><p class="lead rv">Каждый бокс настроен под свою работу, поэтому пыль от полировки не попадает на свежую керамику, а плёнку клеят в чистой зоне.</p></div>
+  <div class="wrap" style="padding-bottom:60px"><table class="tbl stack rv"><thead><tr><th>Бокс</th><th>Для чего</th><th>Оборудование</th><th>Свет</th></tr></thead><tbody id="bxT"></tbody></table><p class="smp">Состав боксов приведён для примера.</p></div>
+  <div class="sec ln"><div class="wrap two"><div><h2 class="sp">Команда</h2><p class="rv" style="margin-top:20px;color:#c4c7cd">Фото и имена мастеров появятся после съёмки в студии.</p></div><div class="kv rv" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="tm"></div></div></div>
+  <div class="sec ln"><div class="wrap two"><div><h2 class="sp">Как добраться</h2></div><div class="rv"><p class="big" style="font-size:clamp(28px,3vw,44px)">Москва</p><p style="color:#c4c7cd">Точный адрес, схема проезда и фото въезда появятся здесь. Ежедневно с 9:00 до 21:00, осмотр по записи.</p><a class="btn ac mag" href="#contact">Записаться на осмотр <span class="ar">→</span></a></div></div></div>
+</section>
+
+<!-- JOURNAL -->
+<section class="page" data-r="journal" aria-labelledby="jH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Журнал</span></p><h1 class="sp" id="jH">Журнал</h1><p class="lead rv">Короткие разборы для тех, кто хочет понимать, что происходит с их машиной.</p></div>
+  <div class="wrap" style="padding-bottom:120px"><div class="ix" id="jL"></div></div>
+</section>
+
+<!-- PLANS -->
+<style>
+.pl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.pl>div{background:var(--bg);padding:32px;display:flex;flex-direction:column;gap:16px}
+.pl>div.hl{background:var(--gr);box-shadow:inset 0 2px 0 var(--ac)}
+.pl ul{padding-left:18px;margin:0;color:#c4c7cd;flex:1}.pl li{margin-bottom:8px}
+@media(max-width:900px){.pl{grid-template-columns:1fr}}
+</style>
+<section class="page" data-r="plans" aria-labelledby="pH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Абонементы</span></p><h1 class="sp" id="pH">Абонементы на уход</h1><p class="lead rv">Покрытие служит столько, сколько за ним следят. Абонемент держит его в форме без мыслей о графике.</p></div>
+  <div class="wrap" style="padding-bottom:120px"><div class="pl rv" id="plG"></div><p class="smp">Цены примерные.</p></div>
+</section>
+
+<!-- B2B -->
+<section class="page" data-r="b2b" aria-labelledby="bH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Для бизнеса</span></p><h1 class="sp" id="bH">Для дилеров и автопарков</h1><p class="lead rv">Предпродажная подготовка потоком, защита новых машин перед выдачей, обслуживание представительского парка.</p></div>
+  <div class="wrap" style="padding-bottom:120px"><ol class="ol rv"><li><h3>Слот под вас</h3><p>Резервируем бокс на дни поставок, машины не ждут в очереди.</p></li><li><h3>Отчёт по каждой машине</h3><p>Замеры, фото до и после, перечень работ в одном файле.</p></li><li><h3>Забор и доставка</h3><p>Перегоняем машины сами, со страховкой на время работ.</p></li></ol><div style="margin-top:40px"><a class="btn ac mag" href="#contact">Запросить предложение <span class="ar">→</span></a></div></div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.fm label{display:flex;flex-direction:column;gap:8px;font:500 13px var(--m);color:var(--mu)}
+.fm .f{grid-column:1/-1}
+.fm input,.fm select,.fm textarea{font:16px var(--b);color:var(--ink);background:var(--gr);border:1px solid var(--ln);border-radius:2px;padding:14px;min-height:52px;transition:border-color .3s}
+.fm input:focus,.fm select:focus,.fm textarea:focus{border-color:var(--lt);outline:none}
+.fm .ck{flex-direction:row;align-items:flex-start;gap:12px;font:14px var(--b);color:#c4c7cd}
+.fm .ck input{min-height:0;width:20px;height:20px;margin:2px 0 0;accent-color:var(--ac)}
+.fm .er{color:#ff8a5c;font:13px var(--b);min-height:18px}
+.ok{border:1px solid var(--ln);background:var(--gr);padding:36px}
+.chn{display:grid;gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.chn div{background:var(--bg);padding:22px}
+@media(max-width:700px){.fm{grid-template-columns:1fr}}
+</style>
+<section class="page" data-r="contact" aria-labelledby="ctH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Запись</span></p><h1 class="sp" id="ctH">Запись на осмотр</h1><p class="lead rv">Оставьте контакты, мастер перезвонит в течение 15 минут в рабочее время и подберёт день. Осмотр под лампой и замер лака бесплатно и ни к чему не обязывают.</p></div>
+  <div class="wrap two" style="padding-bottom:120px">
+    <div class="chn rv"><div><span class="mono">Телефон</span><p style="margin:6px 0 0">номер студии</p></div><div><span class="mono">Telegram / WhatsApp</span><p style="margin:6px 0 0">ссылки на мессенджеры</p></div><div><span class="mono">Часы</span><p style="margin:6px 0 0">Ежедневно 9:00–21:00</p></div></div>
+    <div class="rv">
+      <form class="fm" id="fm" novalidate>
+        <label>Имя<input name="n" autocomplete="name" required></label>
+        <label>Телефон<input name="p" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7"></label>
+        <label>Машина<input name="c" placeholder="Марка, модель, год"></label>
+        <label>Услуга<select name="s" id="fS"></select></label>
+        <label class="f">Удобный день<input name="d" type="date"></label>
+        <label class="f">Комментарий<textarea name="m" rows="3" id="fM"></textarea></label>
+        <label class="ck f"><input type="checkbox" name="a" required>Даю <a href="#consent">согласие на обработку персональных данных</a> и подтверждаю, что ознакомлен с&nbsp;<a href="#privacy">политикой</a></label>
+        <div class="er f" id="fE" role="alert"></div>
+        <div class="f"><button class="btn ac mag" type="submit">Отправить заявку <span class="ar">→</span></button></div>
+      </form>
+      <div class="ok" id="fOk" hidden tabindex="-1"><h3>Заявка собрана</h3><p style="margin-top:14px;color:#c4c7cd">Это демо-версия сайта: данные никуда не отправлены. В рабочей версии заявка попадёт в YCLIENTS и Telegram-бот студии.</p><button class="btn" id="fAg">Заполнить ещё раз</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY -->
+<style>
+.doc{max-width:860px;padding-bottom:120px}
+.doc h2{font-size:clamp(22px,2.4vw,32px);margin:56px 0 18px;letter-spacing:-.02em}
+.doc p,.doc li{color:#c9ccd2;font-size:16px;max-width:none}
+.doc ul,.doc ol{padding-left:20px;margin:0 0 1em}.doc li{margin-bottom:6px}
+.fill{background:rgba(255,91,20,.14);color:var(--ink);padding:0 4px;border-radius:2px}
+.doc .tbl td{font-size:15px;color:#c9ccd2}.doc .tbl td:last-child{font-family:var(--b);text-align:left}.doc .tbl th:last-child{text-align:left}
+</style>
+<section class="page" data-r="privacy" aria-labelledby="prH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Документы</span></p><h1 class="sp" id="prH" style="max-width:20ch;font-size:clamp(34px,5vw,72px)">Политика в отношении обработки персональных данных</h1><p class="lead rv">Редакция от <span class="fill">дата утверждения</span>. Документ опубликован во исполнение п. 2 ч. 1 и ч. 2 ст. 18.1 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p></div>
+  <div class="wrap doc">
+    <h2>1. Общие положения</h2>
+    <p>1.1. Политика определяет порядок и условия обработки персональных данных посетителей сайта <span class="fill">адрес сайта</span> и клиентов детейлинг-студии, а также меры по их защите.</p>
+    <p>1.2. Оператор персональных данных: <span class="fill">полное наименование ИП или ООО</span>, ИНН <span class="fill">ИНН</span>, ОГРН/ОГРНИП <span class="fill">ОГРН</span>, адрес: <span class="fill">юридический адрес</span>, электронная почта для обращений: <span class="fill">e-mail</span>, телефон: <span class="fill">телефон</span> (далее — Оператор).</p>
+    <p>1.3. Оператор внесён в реестр операторов, осуществляющих обработку персональных данных, регистрационный номер <span class="fill">номер в реестре Роскомнадзора</span>.</p>
+    <p>1.4. Политика действует в отношении всех персональных данных, которые Оператор получает через сайт, по телефону, в мессенджерах и при личном посещении студии.</p>
+    <p>1.5. Политика находится в открытом доступе на каждой странице сайта, где собираются персональные данные.</p>
+
+    <h2>2. Основные понятия</h2>
+    <p>В Политике используются понятия в значении, установленном ст. 3 Закона № 152-ФЗ: персональные данные, обработка, автоматизированная обработка, распространение, предоставление, блокирование, уничтожение, обезличивание персональных данных, информационная система персональных данных. Субъект персональных данных — физическое лицо, к которому относятся персональные данные.</p>
+
+    <h2>3. Цели, категории данных, основания и сроки</h2>
+    <table class="tbl stack"><thead><tr><th>Цель</th><th>Данные</th><th>Основание</th><th>Срок хранения</th></tr></thead><tbody>
+      <tr><td>Запись на осмотр и услуги, обратная связь по заявке</td><td>Имя, номер телефона, марка и модель автомобиля, желаемая дата, текст комментария</td><td>Согласие субъекта (п. 1 ч. 1 ст. 6)</td><td>До достижения цели, но не более 1 года с даты заявки либо до отзыва согласия</td></tr>
+      <tr><td>Заключение и исполнение договора оказания услуг</td><td>ФИО, телефон, данные автомобиля (марка, модель, госномер, VIN), сведения о выполненных работах</td><td>Договор, стороной которого является субъект (п. 5 ч. 1 ст. 6)</td><td>Срок действия договора и 5 лет после его исполнения</td></tr>
+      <tr><td>Исполнение требований налогового и бухгалтерского законодательства</td><td>ФИО, сведения о платежах</td><td>Требования закона (п. 2 ч. 1 ст. 6)</td><td>Сроки, установленные законодательством РФ</td></tr>
+      <tr><td>Анализ посещаемости сайта и улучшение его работы</td><td>Файлы cookie, IP-адрес, сведения о браузере и устройстве, действия на сайте</td><td>Согласие субъекта, выраженное в настройках cookie</td><td>До отзыва согласия, но не более 1 года</td></tr>
+    </tbody></table>
+    <p>Оператор не обрабатывает специальные категории персональных данных и биометрические персональные данные.</p>
+
+    <h2>4. Порядок и условия обработки</h2>
+    <p>4.1. Обработка ведётся с использованием средств автоматизации и без них и включает сбор, запись, систематизацию, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передачу (предоставление, доступ), блокирование, удаление и уничтожение.</p>
+    <p>4.2. При сборе персональных данных граждан РФ запись, систематизация, накопление, хранение, уточнение и извлечение осуществляются с использованием баз данных, находящихся на территории Российской Федерации (ч. 5 ст. 18 Закона № 152-ФЗ).</p>
+    <p>4.3. Оператор поручает обработку следующим лицам на основании договоров с обязательством соблюдать конфиденциальность и требования Закона № 152-ФЗ: <span class="fill">сервис онлайн-записи, например YCLIENTS</span>; <span class="fill">хостинг-провайдер с серверами в РФ</span>; ООО «Яндекс» (сервис Яндекс Метрика), только при согласии на аналитические cookie.</p>
+    <p>4.4. Трансграничная передача персональных данных не осуществляется.</p>
+    <p>4.5. Оператор не распространяет персональные данные и не публикует фотографии автомобилей клиентов с различимыми госномерами без отдельного согласия на распространение (ст. 10.1 Закона № 152-ФЗ).</p>
+
+    <h2>5. Файлы cookie</h2>
+    <p>5.1. Необходимые cookie обеспечивают работу сайта (например, запоминают ваш выбор в настройках cookie) и не требуют согласия.</p>
+    <p>5.2. Аналитические cookie (Яндекс Метрика) подключаются только после того, как вы нажмёте «Принять» в уведомлении о cookie. Отказаться можно в любой момент через ссылку «Настройки cookie» внизу сайта или в настройках браузера.</p>
+
+    <h2>6. Права субъекта персональных данных</h2>
+    <p>В соответствии со ст. 14–17 Закона № 152-ФЗ вы вправе:</p>
+    <ul><li>получать сведения об обработке ваших персональных данных;</li><li>требовать уточнения, блокирования или уничтожения данных, если они неполные, устаревшие, неточные, незаконно полученные или не нужны для заявленной цели;</li><li>отозвать согласие на обработку;</li><li>обжаловать действия Оператора в Роскомнадзоре или в суде.</li></ul>
+
+    <h2>7. Как направить запрос или отозвать согласие</h2>
+    <p>7.1. Запрос направляется на <span class="fill">e-mail</span> или почтой по адресу <span class="fill">почтовый адрес</span> и должен содержать сведения, позволяющие идентифицировать вас и подтвердить ваше участие в отношениях с Оператором (например, номер телефона, указанный в заявке), а также вашу подпись.</p>
+    <p>7.2. Оператор отвечает на запрос в течение 10 рабочих дней с даты получения. Срок может быть продлён не более чем на 5 рабочих дней с направлением мотивированного уведомления.</p>
+    <p>7.3. При отзыве согласия Оператор прекращает обработку и уничтожает данные в срок не более 30 дней, если иное основание для обработки не предусмотрено законом или договором.</p>
+
+    <h2>8. Меры по защите персональных данных</h2>
+    <ul><li>назначено лицо, ответственное за организацию обработки персональных данных: <span class="fill">ФИО, должность</span>;</li><li>утверждены локальные акты по вопросам обработки и защиты персональных данных;</li><li>доступ к данным имеют только сотрудники, которым он нужен для работы, ознакомленные с требованиями законодательства;</li><li>передача данных с сайта ведётся по защищённому протоколу HTTPS;</li><li>применяются средства защиты информации, резервное копирование и учёт машинных носителей;</li><li>проводится внутренний контроль соответствия обработки требованиям Закона № 152-ФЗ.</li></ul>
+
+    <h2>9. Уничтожение персональных данных</h2>
+    <p>По достижении целей обработки, истечении сроков хранения или при отзыве согласия данные уничтожаются, а факт уничтожения подтверждается актом или выгрузкой из журнала регистрации событий в информационной системе.</p>
+
+    <h2>10. Заключительные положения</h2>
+    <p>Оператор вправе вносить изменения в Политику. Новая редакция вступает в силу с момента публикации на сайте. Вопросы по Политике направляйте на <span class="fill">e-mail</span>.</p>
+    <p><a href="#consent">Согласие на обработку персональных данных</a></p>
+  </div>
+</section>
+
+<!-- CONSENT -->
+<section class="page" data-r="consent" aria-labelledby="coH">
+  <div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<span>Документы</span></p><h1 class="sp" id="coH" style="max-width:20ch;font-size:clamp(34px,5vw,72px)">Согласие на обработку персональных данных</h1></div>
+  <div class="wrap doc">
+    <p>Я, субъект персональных данных, отмечая поле «Даю согласие на обработку персональных данных» в форме на сайте <span class="fill">адрес сайта</span>, свободно, своей волей и в своём интересе даю конкретное, предметное, информированное, сознательное и однозначное согласие <span class="fill">полное наименование оператора</span>, ИНН <span class="fill">ИНН</span>, ОГРН/ОГРНИП <span class="fill">ОГРН</span>, адрес: <span class="fill">адрес</span> (далее — Оператор) на обработку моих персональных данных на следующих условиях.</p>
+    <p><b>Перечень данных:</b> имя; номер телефона; марка, модель и год выпуска автомобиля; желаемая дата визита; сведения, которые я указал в комментарии.</p>
+    <p><b>Цель:</b> обработка моей заявки, связь со мной для записи на осмотр или услугу, напоминание о визите.</p>
+    <p><b>Действия:</b> сбор, запись, систематизация, накопление, хранение, уточнение (обновление, изменение), извлечение, использование, передача (предоставление, доступ) лицам, которым Оператор поручил обработку (сервис онлайн-записи и хостинг-провайдер с серверами в РФ), блокирование, удаление, уничтожение.</p>
+    <p><b>Способы:</b> с использованием средств автоматизации и без них.</p>
+    <p><b>Срок действия:</b> до достижения цели обработки, но не более 1 года с даты отправки заявки.</p>
+    <p><b>Отзыв согласия:</b> согласие можно отозвать в любой момент, направив заявление на <span class="fill">e-mail</span> или по адресу Оператора. В этом случае Оператор прекратит обработку и уничтожит данные в срок не более 30 дней, если иное основание для обработки не предусмотрено законом.</p>
+    <p>Я ознакомлен с <a href="#privacy">Политикой в отношении обработки персональных данных</a>.</p>
+  </div>
+</section>
+
+<!-- 404 -->
+<style>
+.nf{min-height:100vh;display:grid;align-items:center;position:relative;overflow:hidden}
+.nf svg{position:absolute;inset:0;width:100%;height:100%;opacity:.5}
+.nf .big{font-size:clamp(90px,18vw,260px)}
+</style>
+<section class="page" data-r="404" aria-labelledby="nfH">
+  <div class="nf"><svg aria-hidden="true" viewBox="0 0 1200 800" preserveAspectRatio="none"><path d="M-50 640C300 600 500 420 760 380S1150 300 1260 180" stroke="#1d2026" stroke-width="70" fill="none" stroke-dasharray="14 10"/><path d="M-50 760C320 720 520 540 790 500S1160 420 1260 300" stroke="#1d2026" stroke-width="70" fill="none" stroke-dasharray="14 10"/></svg>
+  <div class="wrap" style="position:relative"><p class="big">404</p><h1 class="sp" style="font-size:clamp(30px,4vw,60px)">Машина заехала не в тот бокс</h1><p style="margin:24px 0 32px;color:#c4c7cd">Такой страницы нет. Следы шин ведут обратно.</p><a class="btn ac mag" href="#home">Выехать на главную <span class="ar">→</span></a></div></div>
+</section>
+
+</main>
+
+<style>
+footer{border-top:1px solid var(--ln);padding:70px 0 0;overflow:hidden}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px}
+.fg a{display:block;text-decoration:none;color:var(--mu);padding:4px 0}.fg a:hover{color:var(--ink)}
+.gw{position:relative;margin-top:60px;font:700 clamp(70px,20vw,330px)/.8 var(--d);letter-spacing:-.06em;text-align:center;user-select:none}
+.gw .rf{display:block;transform:scaleY(-1);opacity:.14;-webkit-mask-image:linear-gradient(transparent 55%,#000);mask-image:linear-gradient(transparent 55%,#000);margin-top:-.02em}
+.gw .tp{background:linear-gradient(100deg,#3a3d44 0%,#ECEDEF 45%,#3a3d44 55%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gw 9s linear infinite}
+@keyframes gw{from{background-position:120% 0}to{background-position:-120% 0}}
+@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+</style>
+<footer>
+  <div class="wrap fg">
+    <div><span class="mono">Услуги</span><a href="#svc-polishing">Полировка</a><a href="#svc-ceramic">Керамика</a><a href="#svc-ppf">Плёнка PPF</a><a href="#svc-wrap">Оклейка</a><a href="#svc-interior">Салон</a></div>
+    <div><span class="mono">Студия</span><a href="#works">Работы</a><a href="#lab">Лаборатория</a><a href="#studio">Боксы и команда</a><a href="#journal">Журнал</a><a href="#plans">Абонементы</a><a href="#b2b">Для бизнеса</a></div>
+    <div><span class="mono">Связь</span><a href="#contact">Записаться</a><a href="#calc">Рассчитать</a><p class="mono" style="margin-top:10px">Москва · 9:00–21:00</p></div>
+    <div><span class="mono">Документы</span><a href="#privacy">Политика обработки ПДн</a><a href="#consent">Согласие на обработку ПДн</a><a href="#" id="ckSet">Настройки cookie</a><p class="smp" style="margin-top:14px">Название, цены, замеры и кейсы демонстрационные и заменяются данными студии.</p></div>
+  </div>
+  <p class="wrap mono" style="margin-top:50px;font-size:15px;color:var(--ink)">Свет не врёт.</p>
+  <div class="gw" aria-hidden="true"><span class="tp">ЛЮМЕН</span><span class="rf">ЛЮМЕН</span></div>
+</footer>
+
+<style>
+#foam{position:fixed;inset:0;z-index:180;pointer-events:none;overflow:hidden;display:none}
+#foam i{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#e9edf5 45%,rgba(220,228,240,.85));box-shadow:inset -4px -6px 10px rgba(150,165,190,.4)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);opacity:0;z-index:190;background:var(--lt);color:#000;font:500 14px var(--b);padding:12px 18px;border-radius:2px;transition:transform .6s var(--e)}
+#toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+<div id="foam" aria-hidden="true"></div>
+<div id="toast" role="status"></div>
+<style>
+#ck{position:fixed;left:16px;bottom:16px;z-index:170;max-width:440px;background:var(--gr);border:1px solid var(--ln);padding:22px;display:none}
+#ck.on{display:block}#ck p{font-size:14px;color:#c4c7cd;margin:0 0 16px}#ck .row{display:flex;gap:8px;flex-wrap:wrap}#ck .btn{min-height:44px;padding:0 16px;font-size:14px}
+@media(max-width:600px){#ck{left:8px;right:8px;bottom:8px;max-width:none}}
+</style>
+<div id="ck" role="dialog" aria-label="Cookie"><p>Мы используем необходимые cookie для работы сайта. Аналитические cookie (Яндекс Метрика) подключим только с вашего согласия. Подробнее в <a href="#privacy">политике</a>.</p><div class="row"><button class="btn ac" id="ckA">Принять все</button><button class="btn" id="ckN">Только необходимые</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH=matchMedia('(hover: none)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const sm=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
+const rub=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hasG=typeof gsap!=='undefined';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+/* ---------------- DATA ---------------- */
+const SVC=[
+{id:'polishing',hk:'Голограммы не уходят от воска. Они уходят под лампой.',c:'P-01',t:'Полировка',from:18000,d:'Убираем голограммы, риски и матовость. Замер лака до и после.',lead:'Снимаем ровно столько лака, сколько нужно, и отдаём вам замеры до и после.',ang:.85,col:'#0b0c0e',
+ st:['Мойка, удаление битума и металлических вкраплений','Замер толщины лака по каждой детали','Тестовый участок: подбираем пасту и пад','Полировка в 1–3 этапа под лампами 5600K','Обезжиривание и контроль под инспекционным светом','Повторный замер и отчёт с цифрами'],
+ pk:[['Финишная','1 этап, убирает лёгкую матовость','1 день',18000],['Восстановительная','2 этапа, уходит большинство голограмм и рисок','2 дня',32000],['Абразивная','3 этапа, глубокие риски и окисление','3 дня',48000]],
+ fq:[['Сколько лака снимается?','Обычно 2–5 мкм за восстановительную полировку. Мы замеряем толщину до и после и вписываем цифры в отчёт.'],['Можно ли полировать после покраски?','Да, когда лак полностью отвердел, обычно через 2–4 недели. Мастер проверит его на тестовом участке.'],['Уйдут ли все царапины?','Уйдут те, что не прошли лак насквозь. Риски, которые цепляются ногтем, часто требуют локального ремонта.']]},
+{id:'ceramic',hk:'Мойка за пятнадцать минут вместо часа. Вода уходит сама.',c:'C-02',t:'Керамика',from:28000,d:'Твёрдый прозрачный слой: вода скатывается, мойка вдвое быстрее.',lead:'Твёрдый прозрачный слой поверх лака: вода скатывается, грязь держится хуже, мыть проще.',ang:.4,col:'#4a0d14',
+ st:['Подготовительная полировка','Обезжиривание каждой панели','Нанесение состава по панелям','Выдержка и снятие излишков','Сушка ИК-лампами','Контроль и инструкция по уходу'],
+ pk:[['1 слой','до 12 месяцев','1 день',28000],['2 слоя','до 24 месяцев','2 дня',42000],['3 слоя, диски и стёкла','до 36 месяцев','2–3 дня',58000]],
+ fq:[['Когда можно мыть машину?','Бесконтактную мойку через 7 дней, контактную через 14.'],['Нужна ли полировка перед керамикой?','Да. Покрытие консервирует всё, что под ним, включая голограммы.'],['Защищает ли керамика от сколов?','Нет. От камней защищает только плёнка, керамика работает против химии и мелкой грязи.']]},
+{id:'ppf',hk:'Пусть камень бьёт в плёнку, а не в вашу краску.',c:'F-03',t:'Плёнка PPF',from:65000,d:'Полиуретан ~200 мкм принимает удар камня на себя.',lead:'Прозрачный полиуретан толщиной около 200 мкм принимает удар камня на себя. Мелкие царапины на нём затягиваются от тепла.',ang:1.5,col:'#0d1f3c',
+ st:['Мойка и деконтаминация','Подготовка кромок, снятие эмблем','Раскрой лекал под модель','Монтаж с заворотом на кромки','Прогрев и контроль пузырей','Выдержка 24 часа в боксе'],
+ pk:[['Ударная зона','капот, крылья, бампер, фары, зеркала','2 дня',65000],['Расширенная','плюс пороги, стойки, зоны под ручками','3 дня',120000],['Полная оклейка','весь кузов, глянец или мат','5–7 дней',290000]],
+ fq:[['Будет ли видна плёнка?','На глянце почти незаметна, на кромках делаем заворот, чтобы не было видно края.'],['Сколько служит?','Обычно 5–10 лет, зависит от плёнки и условий эксплуатации.'],['Можно ли нанести керамику поверх?','Да, есть составы специально для плёнки, с ними проще мыть.']]},
+{id:'wrap',hk:'Новый цвет за неделю. Заводской лак ждёт под ним.',c:'W-04',t:'Оклейка цветом',from:230000,d:'Новый цвет без покраски, заводской лак под плёнкой цел.',lead:'Новый цвет без покраски. Заводской лак остаётся под плёнкой нетронутым.',ang:-.5,col:'#3a3d42',
+ st:['Выбор цвета и фактуры на образцах','Мойка и подготовка кромок','Разбор навесных элементов','Монтаж плёнки по панелям','Прогрев и заворот кромок','Сборка и контроль под лампой'],
+ pk:[['Детали','крыша, зеркала, спойлер','1 день',25000],['Антихром','молдинги, решётка, эмблемы','1 день',30000],['Полная оклейка','весь кузов','6–8 дней',230000]],
+ fq:[['Повредит ли плёнка краску при снятии?','На заводском лаке, как правило, нет. На перекрашенных деталях заранее проверяем адгезию.'],['Нужно ли что-то оформлять?','При полной смене цвета возможно. Уточните текущие требования в ГИБДД до оклейки.']]},
+{id:'interior',hk:'Салон, в который хочется сесть, а не просто доехать.',c:'I-05',t:'Салон и кожа',from:14000,d:'Химчистка, уход за кожей, реставрация потёртостей.',lead:'Разбираем то, что нужно разобрать, и чистим без пересушивания кожи и пластика.',ang:2.3,col:'#20242b',
+ st:['Осмотр и тест средств на скрытом участке','Сухая чистка и пылесос','Химчистка тканей экстрактором','Мягкая чистка кожи','Кондиционер и защитный состав','Сушка в боксе и озонирование'],
+ pk:[['Химчистка салона','сиденья, потолок, ковры, пластик','1 день',18000],['Кожа: чистка и защита','мягкая чистка, кондиционер, защита','1 день',14000],['Реставрация кожи','потёртости, трещины, покраска','2–3 дня',26000]],
+ fq:[['Сколько сохнет салон?','Ворс сушим в боксе, машину отдаём сухой в тот же день.'],['Уберёте запах?','Чаще всего да: находим и убираем источник, затем обрабатываем озоном.']]},
+{id:'prep',hk:'Покупатель решает за три секунды первого фото. Мы делаем эти три секунды.',c:'S-06',t:'Предпродажная',from:22000,d:'Машина, которую хочется купить с первого фото.',lead:'Машина, которую хочется купить с первого фото объявления.',ang:.1,col:'#a9adb3',
+ st:['Мойка кузова, дисков, проёмов','Лёгкая полировка','Химчистка салона','Мойка моторного отсека','Фотосъёмка в боксе'],
+ pk:[['Экспресс','мойка, лёгкая полировка, салон','1 день',22000],['Полная','полировка, салон, мотор, фото','2 дня',38000]],
+ fq:[['Делаете фото для объявления?','Да, в боксе со студийным светом, 20–30 кадров.']]},
+{id:'wash',hk:'Мы моем так, чтобы потом не пришлось полировать.',c:'M-07',t:'Мойка и уход',from:4500,d:'Двухфазная мойка без царапин, сушка воздухом.',lead:'Двухфазная мойка без царапин и сушка воздухом.',ang:1.1,col:'#0b0c0e',
+ st:['Бесконтактная пена','Ручная мойка методом двух вёдер','Диски и проёмы отдельными щётками','Сушка воздухом и микрофиброй','Top-coat по желанию'],
+ pk:[['Детейлинг-мойка','двухфазная, диски, проёмы','2 часа',4500],['Мойка и top-coat','обновляет гидрофобность покрытия','3 часа',7500]],
+ fq:[['Чем это лучше обычной мойки?','Щётки и грязные губки оставляют те самые голограммы. Мы моем методом двух вёдер и сушим воздухом.']]}];
+const CASES=[
+{t:'Чёрный металлик',k:'GT-купе',col:'#0b0c0e',s:'polishing',w:'Восстановительная полировка и керамика в 2 слоя',um:[124,119],gu:[58,92],d:3,tx:'Владелец купил машину с рук: кузов матовый, на солнце видны кольца от автоматической мойки. Сняли в среднем 5 мкм, в самом тонком месте оставили запас 98 мкм.'},
+{t:'Глубокий синий',k:'GT-купе',col:'#0d1f3c',s:'ppf',w:'Плёнка PPF на ударную зону',um:[131,131],gu:[86,88],d:2,tx:'Новая машина из салона. До выдачи владельцу закрыли капот, бампер, крылья и фары плёнкой с заворотом на кромки.'},
+{t:'Бордовый',k:'GT-купе',col:'#4a0d14',s:'ceramic',w:'Финишная полировка и керамика в 3 слоя',um:[118,116],gu:[71,94],d:3,tx:'Тёмно-красный быстро показывает любые разводы. После керамики вода скатывается при скорости около 40 км/ч.'},
+{t:'Сатиновый графит',k:'GT-купе',col:'#3a3d42',f:'satin',s:'wrap',w:'Полная оклейка сатиновой плёнкой',um:[121,121],gu:[80,'—'],d:7,tx:'Смена образа без покраски: снимаемый сатиновый графит поверх заводского белого.'},
+{t:'Серебро',k:'GT-купе',col:'#a9adb3',s:'prep',w:'Полная предпродажная подготовка',um:[109,106],gu:[49,85],d:2,tx:'Подготовка к продаже: полировка, салон, моторный отсек и съёмка в боксе для объявления.'},
+{t:'Белый перламутр',k:'GT-купе',col:'#d9dbd8',s:'ppf',w:'Полная оклейка PPF',um:[127,127],gu:[84,86],d:6,tx:'Полная защита кузова глянцевой плёнкой. Швы спрятаны в технологические зазоры.'}];
+const ART=[
+{t:'Как отличить голограммы от царапин',m:'4 мин',p:['Голограммы — это мелкие дугообразные следы, которые выстраиваются кольцами вокруг источника света. Их оставляют щётки автомоек, грязные губки и неправильная полировка. В пасмурный день их почти не видно, на солнце кузов выглядит «паутинистым».','Царапины прямые или рваные, не зависят от положения света и часто чувствуются ногтем. Если ноготь цепляется, риска, скорее всего, прошла лак и полировкой не уберётся полностью.','Простая проверка дома: посветите фонариком телефона на капот под углом. Кольца, которые двигаются вместе с фонарём, это голограммы. Они уходят за одну восстановительную полировку.']},
+{t:'Сколько живёт керамика на самом деле',m:'5 мин',p:['Цифры на упаковке рассчитаны на идеальные условия. В городе с реагентами и автоматическими мойками срок реально короче.','Главное, что продлевает жизнь покрытия: мягкая мойка без щёток, нейтральные шампуни и обновление верхнего слоя раз в несколько месяцев.','Понять, что покрытие устало, просто: вода перестаёт собираться в шарики и начинает растекаться пятнами. Это повод для обслуживания, а не для полной переделки.']},
+{t:'Плёнка или керамика для новой машины',m:'6 мин',p:['Это не конкуренты. Плёнка защищает от механики: камней, гравия, мелких царапин. Керамика защищает от химии и облегчает мойку, но удар камня не остановит.','Частая схема для новой машины: плёнка на ударную зону (капот, бампер, крылья, фары) и керамика на весь кузов, включая плёнку.','Если бюджет ограничен, начните с плёнки на передней части: сколы на капоте не полируются, а перекраска снижает стоимость машины.']}];
+const CLS=[{id:'hatch',n:'Хэтчбек',k:.9,p:'M10 62V44q4-14 30-16l20-14q30-6 60-2 20 12 40 20 26 4 30 18v12Z'},{id:'sedan',n:'Седан',k:1,p:'M6 62V46q4-8 28-10l24-18q32-8 64-2l24 18q38 4 48 16v12Z'},{id:'coupe',n:'Купе',k:1.05,p:'M6 62V50q8-8 34-10 30-10 50-22 30-8 50 6 20 14 48 20 8 6 6 18Z'},{id:'suv',n:'Внедорожник',k:1.25,p:'M8 62V30q2-14 22-16l100-2q20 2 32 18 28 4 30 16v16Z'},{id:'van',n:'Минивэн',k:1.4,p:'M8 62V22q2-14 22-14h110q18 2 32 22 20 6 20 18v14Z'}];
+const COND=[{n:'Новая, из салона',k:.8},{n:'1–3 года',k:1},{n:'Старше 3 лет',k:1.25},{n:'После покраски',k:1.1}];
+const PPFZ=[{n:'Ударная зона',p:65000,d:2},{n:'Расширенная',p:120000,d:3},{n:'Полная',p:290000,d:6}];
+const CALCV=[{id:'polishing',n:'Полировка',p:32000,d:2,c:1},{id:'ceramic',n:'Керамика',p:28000,d:1},{id:'ppf',n:'Плёнка PPF',p:0,d:0},{id:'wrap',n:'Оклейка цветом',p:230000,d:7},{id:'interior',n:'Химчистка салона',p:18000,d:1},{id:'prep',n:'Предпродажная',p:22000,d:1,c:1},{id:'wash',n:'Детейлинг-мойка',p:4500,d:0}];
+const DAY=[['8:30','Приёмка','Осмотр с владельцем под лампой, фото всех дефектов.'],['9:00','Мойка','Пена, два ведра, глина, удаление битума.'],['11:00','Замер','Толщиномер по каждой детали, карта толщин.'],['11:30','Тест-спот','Подбор пасты и пада на маленьком участке.'],['12:00','Полировка','Два этапа, затем контроль под лампой 5600K.'],['18:00','Керамика','Первый слой, выдержка, снятие излишков.'],['20:00','Сушка','ИК-лампы, утром второй слой и выдача.']];
+const DEF=[['Голограммы','Дугообразные следы вокруг источника света.','От щёток моек и грязных губок.','Восстановительная полировка.','rings'],['Риски','Отдельные прямые царапины.','Ключи, сумки, ветки, неаккуратная сушка.','Полировка, если не прошли лак.','lines'],['Химожоги','Матовые пятна с чёткой границей.','Реагенты, птичий помёт, смола на солнце.','Полировка по месту, затем защита.','blot'],['Кислотные капли','Мелкие кратеры-кольца по всему капоту.','Высохшие капли с минералами и кислотами.','Деконтаминация и полировка.','dots'],['Окисление','Лак тускнеет и белеет на горизонтальных деталях.','Ультрафиолет и отсутствие защиты.','Абразивная полировка, керамика.','haze'],['Сколы','Удар камня до грунта или металла.','Гравий на трассе.','Локальная подкраска. Профилактика: плёнка PPF.','chip']];
+const BARS=[['Воск',.04,'1–2 месяца'],['Силант',.1,'3–6 месяцев'],['Керамика',.4,'1–3 года'],['Плёнка PPF',1,'5–10 лет']];
+const RULES=[['Свет не врёт','Каждую машину осматриваем вместе с вами под лампой 5600K. Всё, что видим мы, видите и вы.'],['Микроны вместо обещаний','Толщину лака замеряем до и после. Цифры по каждой детали остаются у вас в отчёте.'],['Одна машина в боксе','Пока мы работаем с вашей машиной, рядом не моют и не шлифуют чужую. Пыль не летит на свежее покрытие.'],['Цена не растёт после осмотра','Назвали сумму у машины, значит, столько и будет. Нашли что-то ещё, сначала спросим.'],['Никаких щёток','Только пена, два ведра и микрофибра. Щётки оставляют ровно те голограммы, которые мы потом убираем.'],['Выдача тоже под лампой','Забираете машину не на парковке, а в боксе, при свете, с отчётом и инструкцией по уходу.']];
+const CHK=['Осмотр с владельцем под лампой','Фото всех дефектов до работ','Замер толщины лака по деталям','Отметка сколов и перекрашенных деталей','Согласование объёма и цены','Подпись акта приёмки','Фото и замеры после работ','Выдача с инструкцией по уходу'];
+const BOX=[['Бокс 01','Полировка','Эксцентрики 15 и 21 мм, ротор, толщиномер','Линейные LED 5600K, инспекционные лампы'],['Бокс 02','Покрытия','ИК-сушка, приточная вентиляция с фильтрами','Рассеянный свет, контроль температуры'],['Бокс 03','Плёнки','Чистая зона, плоттер для лекал','Ровный бестеневой свет']];
+const TEAM=[['Ведущий мастер полировки','работа с толщиномером, абразивная полировка'],['Мастер покрытий','керамика, уход, обслуживание'],['Мастер плёнок','PPF, оклейка цветом, лекала'],['Мастер салона','химчистка, кожа, реставрация']];
+const PLANS=[['Уход','Раз в месяц',['Детейлинг-мойка','Проверка покрытия под лампой','Чистка дисков'],6500],['Уход плюс','Два раза в месяц',['Всё из «Ухода»','Top-coat раз в 2 месяца','Сухая чистка салона'],12000,1],['Коллекция','Без ограничений',['Мойка по запросу','Обслуживание керамики и плёнки','Хранение и подготовка к выезду'],29000]];
+
+/* ---------------- helpers ---------------- */
+function split(el){if(el.dataset.sd)return;el.dataset.sd=1;const ws=[];el.textContent.trim().split(/[ \n\t]+/).forEach((w,i,A)=>{if(ws.length&&ws[ws.length-1].length<=2&&!/[.,!?]$/.test(ws[ws.length-1]))ws[ws.length-1]+='\u00a0'+w;else ws.push(w)});el.setAttribute('aria-label',el.textContent.trim());el.innerHTML=ws.map((w,i)=>`<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+function arm(root){$$('.sp',root).forEach(split);$$('.sp,.rv,.bars,.tl>div',root).forEach(e=>{e.classList.remove('in');io.observe(e)})}
+function ixRow(s){return `<a href="#svc-${s.id}" data-c="view"><span class="cd">${s.c}</span><span><h3>${s.t}</h3><span class="ds">${s.d}</span></span><span class="pr">от ${rub(s.from)}</span></a>`}
+$('#ixH').innerHTML=SVC.map(ixRow).join('');$('#ixS').innerHTML=SVC.map(ixRow).join('');
+$('#tl').innerHTML=DAY.map((d,i)=>`<div style="--i:${i}"><span class="mono">${d[0]}</span><h3>${d[1]}</h3><p>${d[2]}</p></div>`).join('');
+$('#br1').innerHTML=BARS.map(b=>`<div class="r"><span>${b[0]}</span><span class="t"><i style="--w:${b[1]}"></i></span><span>${b[2]}</span></div>`).join('');
+$('#mfG').innerHTML=RULES.map(r=>`<div><h3>${r[0]}</h3><p>${r[1]}</p></div>`).join('');
+$('#chk').innerHTML=CHK.map(c=>`<li>${c}</li>`).join('');
+$('#bxT').innerHTML=BOX.map(b=>`<tr>${b.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('#tm').innerHTML=TEAM.map(t=>`<div><span class="mono">роль</span><b style="font:500 19px var(--b)">${t[0]}</b><p style="color:var(--mu);font-size:14px;margin:10px 0 0">${t[1]}</p></div>`).join('');
+$('#plG').innerHTML=PLANS.map(p=>`<div class="${p[3+1]?'hl':''}"><span class="mono">${p[1]}</span><h3>${p[0]}</h3><ul>${p[2].map(x=>`<li>${x}</li>`).join('')}</ul><b class="big" style="font-size:36px">${rub(p[3])}<span class="mono"> / мес</span></b><a class="btn${p[4]?' ac':''}" href="#contact">Оформить</a></div>`).join('');
+$('#jL').innerHTML=ART.map((a,i)=>`<a href="#article-${i+1}" data-c="view"><span class="cd">${a.m}</span><span><h3>${a.t}</h3><span class="ds">${a.p[0].slice(0,110)}…</span></span><span class="pr">читать</span></a>`).join('');
+$('#fS').innerHTML='<option value="">Пока не знаю</option>'+SVC.map(s=>`<option value="${s.id}">${s.t}</option>`).join('');
+
+/* defects mini canvases */
+$('#dfG').innerHTML=DEF.map((d,i)=>`<article class="rv" style="--i:${i%3}"><canvas data-k="${d[4]}" aria-hidden="true"></canvas><h3>${d[0]}</h3><p style="margin-top:10px">${d[1]}</p><p><b>Причина.</b> ${d[2]}</p><p><b>Что делаем.</b> ${d[3]}</p></article>`).join('');
+function drawDef(){$$('#dfG canvas').forEach(c=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;const r=devicePixelRatio||1;c.width=w*r;c.height=h*r;const x=c.getContext('2d');x.scale(r,r);const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#16181c');g.addColorStop(1,'#0b0c0e');x.fillStyle=g;x.fillRect(0,0,w,h);const cx=w*.6,cy=h*.45,k=c.dataset.k;let R=(s=>()=>(s=(s*9301+49297)%233280)/233280)(k.length*77);
+x.fillStyle='rgba(244,247,255,.9)';x.beginPath();x.arc(cx,cy,3,0,7);x.fill();
+if(k=='rings'){for(let i=0;i<160;i++){const rr=8+R()*w*.45,a=R()*6.28;x.strokeStyle=`rgba(244,247,255,${.5*(1-rr/(w*.45))})`;x.beginPath();x.arc(cx,cy,rr,a,a+.25+R()*.3);x.stroke()}}
+if(k=='lines'){for(let i=0;i<9;i++){x.strokeStyle='rgba(244,247,255,.5)';x.beginPath();const sx=R()*w,sy=R()*h;x.moveTo(sx,sy);x.lineTo(sx+(R()-.5)*160,sy+(R()-.5)*60);x.stroke()}}
+if(k=='blot'){for(let i=0;i<3;i++){x.fillStyle='rgba(180,185,195,.16)';x.beginPath();x.ellipse(R()*w,R()*h,20+R()*30,12+R()*16,R()*3,0,7);x.fill()}}
+if(k=='dots'){for(let i=0;i<60;i++){x.strokeStyle='rgba(200,205,215,.35)';x.beginPath();x.arc(R()*w,R()*h,1+R()*3,0,7);x.stroke()}}
+if(k=='haze'){const hg=x.createLinearGradient(0,0,w,0);hg.addColorStop(0,'rgba(200,200,205,.05)');hg.addColorStop(1,'rgba(220,220,225,.28)');x.fillStyle=hg;x.fillRect(0,0,w,h)}
+if(k=='chip'){x.fillStyle='#8a8c90';x.beginPath();x.moveTo(cx-40,cy+20);for(let i=0;i<9;i++){const a=i/9*6.28;x.lineTo(cx-40+Math.cos(a)*(8+R()*6),cy+20+Math.sin(a)*(6+R()*5))}x.fill();x.fillStyle='#5b5e63';x.beginPath();x.arc(cx-40,cy+20,4,0,7);x.fill()}})}
+
+/* ---------------- CALC ---------------- */
+const CS={c:1,s:1,v:new Set(['polishing']),z:0};
+try{const sv=JSON.parse(sessionStorage.getItem('lm-calc')||'null');if(sv){CS.c=sv.c;CS.s=sv.s;CS.v=new Set(sv.v);CS.z=sv.z}}catch(e){}
+function calc(st){let sum=0,days=0;const L=[];const ck=CLS[st.c].k,sk=COND[st.s].k;st.v.forEach(id=>{const v=CALCV.find(x=>x.id==id);if(!v)return;let p,d;if(id=='ppf'){p=PPFZ[st.z].p;d=PPFZ[st.z].d;L.push([`Плёнка PPF: ${PPFZ[st.z].n.toLowerCase()}`,p*ck])}else{p=v.p*(v.c?sk:1);d=v.d;L.push([v.n,p*ck])}sum+=p*ck;days+=d});const r=x=>Math.round(x/1000)*1000;return{lo:r(sum*.9),hi:r(sum*1.15),days:Math.max(1,Math.ceil(days*.8)),L}}
+const dw=n=>n+' '+(n%10==1&&n%100!=11?'день':(n%10>=2&&n%10<=4&&(n%100<10||n%100>=20))?'дня':'дней');
+function chips(el,arr,isOn,on){el.innerHTML=arr.map((a,i)=>`<button type="button" data-i="${i}" aria-pressed="${isOn(i)}">${a}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;on(+b.dataset.i);}}
+function renderCalc(){
+ $('#cC').innerHTML=CLS.map((c,i)=>`<button type="button" data-i="${i}" aria-pressed="${CS.c==i}"><svg viewBox="0 0 200 80" aria-hidden="true"><path d="${c.p}"/><circle cx="48" cy="62" r="12"/><circle cx="152" cy="62" r="12"/></svg>${c.n}</button>`).join('');
+ $('#cC').onclick=e=>{const b=e.target.closest('button');if(b){CS.c=+b.dataset.i;renderCalc()}};
+ chips($('#cS'),COND.map(c=>c.n),i=>CS.s==i,i=>{CS.s=i;renderCalc()});
+ chips($('#cV'),CALCV.map(c=>c.n),i=>CS.v.has(CALCV[i].id),i=>{const id=CALCV[i].id;CS.v.has(id)?CS.v.delete(id):CS.v.add(id);renderCalc()});
+ $('#cZw').hidden=!CS.v.has('ppf');
+ chips($('#cZ'),PPFZ.map(z=>z.n),i=>CS.z==i,i=>{CS.z=i;renderCalc()});
+ const r=calc(CS);
+ $('#cP').textContent=r.L.length?`${rub(r.lo)} – ${rub(r.hi)}`:'Выберите услугу';
+ $('#cD').textContent=r.L.length?`${CLS[CS.c].n}, ${COND[CS.s].n.toLowerCase()} · около ${dw(r.days)}`:'';
+ $('#cL').innerHTML=r.L.map(l=>`<li><span>${l[0]}</span><span>${rub(l[1])}</span></li>`).join('');
+ try{sessionStorage.setItem('lm-calc',JSON.stringify({c:CS.c,s:CS.s,v:[...CS.v],z:CS.z}))}catch(e){}
+}
+function calcText(){const r=calc(CS);return `Расчёт: ${CLS[CS.c].n}, ${COND[CS.s].n.toLowerCase()}. ${r.L.map(l=>l[0]).join(', ')}. Ориентир ${rub(r.lo)} – ${rub(r.hi)}, около ${dw(r.days)}.`}
+$('#cCp').onclick=()=>{navigator.clipboard?.writeText(calcText()).then(()=>toast('Расчёт скопирован'),()=>toast('Не удалось скопировать'))};
+$('#cGo').onclick=()=>{pend.msg=calcText();pend.svc=[...CS.v][0]||''};
+/* teaser */
+const TQ={c:1,s:1,g:0};const GOALS=[['Блеск','polishing'],['Защита','ceramic'],['Плёнка','ppf']];
+function tq(){chips($('#tq0'),CLS.slice(0,4).map(c=>c.n),i=>TQ.c==i,i=>{TQ.c=i;tq()});chips($('#tq1'),COND.map(c=>c.n),i=>TQ.s==i,i=>{TQ.s=i;tq()});chips($('#tq2'),GOALS.map(g=>g[0]),i=>TQ.g==i,i=>{TQ.g=i;tq()});
+ const st={c:TQ.c,s:TQ.s,v:new Set([GOALS[TQ.g][1]]),z:0};const r=calc(st);$('#tqP').textContent='от '+rub(r.lo);$('#tqD').textContent=dw(r.days)+' в боксе'}
+tq();
+$('#tqGo').onclick=()=>{CS.c=TQ.c;CS.s=TQ.s;CS.v=new Set([GOALS[TQ.g][1]]);CS.z=0;go('calc')};
+
+/* ---------------- FORM ---------------- */
+const pend={msg:'',svc:''};
+$('#fm').addEventListener('submit',e=>{e.preventDefault();const f=e.target,er=$('#fE');const ph=(f.p.value.match(/\d/g)||[]).length;
+ if(!f.n.value.trim()){er.textContent='Как к вам обращаться?';f.n.focus();return}
+ if(ph<10){er.textContent='Проверьте номер: нужно не меньше 10 цифр.';f.p.focus();return}
+ if(!f.a.checked){er.textContent='Нужно согласие на обработку данных.';return}
+ er.textContent='';f.hidden=true;$('#fOk').hidden=false;$('#fOk').focus?.()});
+$('#fAg').onclick=()=>{$('#fm').reset();$('#fm').hidden=false;$('#fOk').hidden=true};
+
+/* ---------------- DYNAMIC PAGES ---------------- */
+const IMG={};let snap=null;
+function imgTag(key,cls=''){return `<img alt="" data-snap="${key}" ${IMG[key]?`src="${IMG[key]}"`:'style="opacity:0"'} class="${cls}">`}
+function fillSnaps(root=document){if(!snap)return;$$('img[data-snap]',root).forEach(im=>{const k=im.dataset.snap;if(!IMG[k]){const [col,ang,fin]=k.split('|');IMG[k]=snap(col,+ang,fin)}if(im.getAttribute('src')!==IMG[k]){im.src=IMG[k];im.style.opacity=1}})}
+function caseCard(c,i){return `<a href="#case-${i+1}" data-c="view"><div class="ph">${imgTag(c.col+'|0.75|'+(c.f||''))}</div><div class="cm"><div><h3>${c.t}</h3><p class="mono" style="margin:6px 0 0">${c.w}</p></div><span class="mono">${dw(c.d)}</span></div></a>`}
+$('#wkS').innerHTML=CASES.map(caseCard).join('');
+let wf=-1;function works(){const f=['Все',...SVC.filter(s=>CASES.some(c=>c.s==s.id)).map(s=>s.t)];chips($('#wF'),f,i=>wf==i-1,i=>{wf=i-1;works()});const id=wf<0?null:SVC.filter(s=>CASES.some(c=>c.s==s.id))[wf].id;$('#wG').innerHTML=CASES.map((c,i)=>(!id||c.s==id)?caseCard(c,i):'').join('');fillSnaps($('#wG'));arm($('#wG'))}
+works();
+$('#wkN').onclick=()=>$('#wkS').scrollBy({left:$('#wkS').clientWidth*.8,behavior:'smooth'});
+$('#wkP').onclick=()=>$('#wkS').scrollBy({left:-$('#wkS').clientWidth*.8,behavior:'smooth'});
+$('#wkS').addEventListener('keydown',e=>{if(e.key=='ArrowRight')$('#wkN').click();if(e.key=='ArrowLeft')$('#wkP').click()});
+
+const WRAPC=[['#0b0c0e','Чёрный'],['#d9dbd8','Белый'],['#3a3d42','Графит'],['#0d1f3c','Полночь'],['#1f4d3a','Британский зелёный'],['#4a0d14','Бордо'],['#c9b48a','Шампань'],['#ff5b14','Оранжевый']];
+const FIN=[['gloss','Глянец'],['satin','Сатин'],['matte','Мат'],['metal','Металлик']];
+function svcPage(s){const i=SVC.indexOf(s),nx=SVC[(i+1)%SVC.length];document.title=`${s.t} — Люмен`;
+ return `<div class="wrap ph1 hero2"><div><p class="mono crumb"><a href="#home">Главная</a>/<a href="#services">Услуги</a>/<span>${s.c}</span></p><h1 class="sp">${s.t}</h1><p class="lead rv">${s.lead}</p><div class="rv" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:30px"><a class="btn ac mag" href="#contact" data-svc="${s.id}">Записаться <span class="ar">→</span></a><a class="btn mag" href="#calc">Рассчитать</a></div></div><div class="ph rv">${imgTag(s.col+'|'+s.ang+'|')}</div></div>
+ ${s.id=='wrap'?`<section class="sec ln"><div class="wrap two"><div><h2 class="sp">Примерьте цвет</h2><p class="rv" style="margin-top:20px;color:#c4c7cd">Выберите плёнку и фактуру: модель перерисуется в реальном времени.</p><div class="ch rv" id="wcC" role="group" aria-label="Цвет">${WRAPC.map((c,j)=>`<button type="button" data-i="${j}" aria-pressed="${j==2}" aria-label="${c[1]}" title="${c[1]}" style="width:44px;padding:0;background:${c[0]}"></button>`).join('')}</div><div class="ch rv" id="wcF" role="group" aria-label="Фактура">${FIN.map((f,j)=>`<button type="button" data-i="${j}" aria-pressed="${j==1}">${f[1]}</button>`).join('')}</div><p class="mono rv" id="wcN" style="margin-top:16px">Графит · сатин</p></div><div class="ph rv" id="wcP" data-c="lamp">${imgTag('#3a3d42|0.75|satin')}</div></div></section>`:''}
+ <section class="sec ln"><div class="wrap"><p class="qt sp">${s.hk}</p></div></section>
+ <section class="sec ln"><div class="wrap"><h2 class="sp" style="margin-bottom:40px">Как проходит работа</h2><ol class="ol rv">${s.st.map(x=>`<li>${x}</li>`).join('')}</ol></div></section>
+ <section class="sec ln"><div class="wrap two"><div><h2 class="sp">Пакеты</h2><p class="smp rv">Цены примерные, для седана.</p></div><table class="tbl stack rv"><thead><tr><th>Пакет</th><th>Что входит</th><th>Срок</th><th>Цена</th></tr></thead><tbody>${s.pk.map(p=>`<tr><td><b style="font-weight:500">${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>от ${rub(p[3])}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="sec ln"><div class="wrap two"><h2 class="sp">Вопросы</h2><div class="faq rv">${s.fq.map(q=>`<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div></div></section>
+ <section class="sec ln"><div class="wrap two"><h2 class="sp">Приезжайте на осмотр</h2><div class="rv"><p style="font-size:20px">Двадцать минут под лампой расскажут о вашей краске больше, чем фото в мессенджере. Осмотр и замер бесплатно.</p><a class="btn ac mag" href="#contact" data-svc="${s.id}">Записаться на осмотр <span class="ar">→</span></a></div></div></section>
+ <a class="nxt wrap" href="#svc-${nx.id}" data-c="view"><span class="mono">Следующая услуга · ${nx.c}</span><h2>${nx.t} →</h2></a>`}
+function casePage(i){const c=CASES[i],nx=CASES[(i+1)%CASES.length],s=SVC.find(x=>x.id==c.s);document.title=`${c.t} — работы Люмен`;
+ return `<div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<a href="#works">Работы</a>/<span>${String(i+1).padStart(2,'0')}</span></p><h1 class="sp">${c.t}</h1><p class="lead rv">${c.w}</p></div>
+ <div class="wrap"><div class="ph rv" style="aspect-ratio:21/9">${imgTag(c.col+'|0.75|'+(c.f||''))}</div></div>
+ <section class="sec"><div class="wrap"><div class="kv rv"><div><span class="mono">Лак до, мкм</span><b>${c.um[0]}</b></div><div><span class="mono">Лак после, мкм</span><b>${c.um[1]}</b></div><div><span class="mono">Блеск до → после, GU</span><b>${c.gu[0]} → ${c.gu[1]}</b></div><div><span class="mono">В боксе</span><b>${dw(c.d)}</b></div></div><p class="smp">Демонстрационные данные.</p></div></section>
+ <section class="sec ln"><div class="wrap two"><h2 class="sp">История</h2><div class="rv"><p style="font-size:20px">${c.tx}</p><p style="color:#c4c7cd">Услуга: <a href="#svc-${s.id}">${s.t}</a>.</p></div></div></section>
+ <section class="sec ln"><div class="wrap cards">${[1.6,-.6,2.6].map(a=>`<div class="ph rv">${imgTag(c.col+'|'+a+'|'+(c.f||''))}</div>`).join('')}</div></section>
+ <a class="nxt wrap" href="#case-${CASES.indexOf(nx)+1}" data-c="view"><span class="mono">Следующий кейс</span><h2>${nx.t} →</h2></a>`}
+function artPage(i){const a=ART[i],nx=ART[(i+1)%ART.length];document.title=`${a.t} — журнал Люмен`;
+ return `<div class="wrap ph1"><p class="mono crumb"><a href="#home">Главная</a>/<a href="#journal">Журнал</a>/<span>${a.m}</span></p><h1 class="sp" style="max-width:18ch">${a.t}</h1></div><article class="wrap" style="padding-bottom:60px">${a.p.map((p,j)=>`<p class="rv" style="font-size:${j?19:22}px;max-width:64ch">${p}</p>`).join('')}<div class="rv" style="margin-top:40px"><a class="btn ac mag" href="#contact">Записаться на осмотр <span class="ar">→</span></a></div></article><a class="nxt wrap" href="#article-${ART.indexOf(nx)+1}" data-c="view"><span class="mono">Следующая статья</span><h2>${nx.t} →</h2></a>`}
+
+/* ---------------- ROUTER ---------------- */
+const TITLES={home:'Люмен — детейлинг-студия',services:'Услуги — Люмен',calc:'Расчёт стоимости — Люмен',works:'Работы — Люмен',lab:'Лаборатория — Люмен',studio:'Студия — Люмен',journal:'Журнал — Люмен',plans:'Абонементы — Люмен',b2b:'Для бизнеса — Люмен',contact:'Запись — Люмен',privacy:'Политика обработки персональных данных — Люмен',consent:'Согласие на обработку персональных данных — Люмен','404':'Страница не найдена — Люмен'};
+let cur=null,busy=false,lenis=null;
+function resolve(h){h=(h||'').replace('#','')||'home';let m;
+ if(TITLES[h])return{r:h};
+ if(m=h.match(/^svc-([a-z]+)$/)){const s=SVC.find(x=>x.id==m[1]);if(s)return{r:'dyn',html:()=>svcPage(s),key:h}}
+ if(m=h.match(/^case-(\d+)$/)){const i=+m[1]-1;if(CASES[i])return{r:'dyn',html:()=>casePage(i),key:h}}
+ if(m=h.match(/^article-(\d+)$/)){const i=+m[1]-1;if(ART[i])return{r:'dyn',html:()=>artPage(i),key:h}}
+ return{r:'404'}}
+function show(R){$$('.page').forEach(p=>p.classList.toggle('on',p.dataset.r==R.r));
+ if(R.r=='dyn'){$('#dyn').innerHTML=R.html();initDyn()}else document.title=TITLES[R.r];
+ if(R.r=='calc')renderCalc();
+ if(R.r=='contact'){if(pend.svc)$('#fS').value=pend.svc;if(pend.msg)$('#fM').value=pend.msg;pend.msg='';pend.svc=''}
+ if(R.r=='lab')requestAnimationFrame(drawDef);
+ const page=$('.page.on');arm(page);fillSnaps(page);
+ const key=R.key||R.r;$$('#nv a').forEach(a=>{const h=a.getAttribute('href').slice(1);a.toggleAttribute('aria-current',key==h||key.startsWith('svc-')&&h=='services'||key.startsWith('case-')&&h=='works'||key.startsWith('article-')&&h=='journal')});
+ lenis?lenis.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);
+ cur=R.r;STATE.home=R.r=='home';
+ const h1=$('h1',page);if(h1&&go.user){h1.setAttribute('tabindex','-1');h1.focus({preventScroll:true})}}
+function initDyn(){$$('#dyn [data-svc]').forEach(a=>a.addEventListener('click',()=>{pend.svc=a.dataset.svc}));
+ const cc=$('#wcC');if(cc){let ci=2,fi=1;const up=()=>{$$('button',cc).forEach((b,j)=>b.setAttribute('aria-pressed',j==ci));$$('#wcF button').forEach((b,j)=>b.setAttribute('aria-pressed',j==fi));$('#wcN').textContent=`${WRAPC[ci][1]} · ${FIN[fi][1].toLowerCase()}`;const im=$('#wcP img');if(snap){const k=WRAPC[ci][0]+'|0.75|'+FIN[fi][0];if(!IMG[k])IMG[k]=snap(WRAPC[ci][0],.75,FIN[fi][0]);const n=im.cloneNode();n.src=IMG[k];n.style.clipPath='inset(0 100% 0 0)';n.style.transition='clip-path .9s cubic-bezier(.16,1,.3,1)';im.after(n);requestAnimationFrame(()=>requestAnimationFrame(()=>n.style.clipPath='inset(0 0 0 0)'));setTimeout(()=>im.remove(),950)}};
+  cc.onclick=e=>{const b=e.target.closest('button');if(b){ci=+b.dataset.i;up()}};$('#wcF').onclick=e=>{const b=e.target.closest('button');if(b){fi=+b.dataset.i;up()}}}}
+function go(h){if(('#'+h)===location.hash||(h=='home'&&!location.hash))route();else location.hash=h}
+function route(){const R=resolve(location.hash);if(!cur||RM||!hasG){show(R);return}if(busy){show(R);return}busy=true;go.user=true;
+ const sw=$('#sw');$('#swt').textContent=(R.r=='dyn'?(R.key||''):R.r).toUpperCase();
+ gsap.timeline({onComplete:()=>{busy=false}})
+  .fromTo(sw,{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0% 0 0)',duration:.55,ease:'power2.inOut'})
+  .add(()=>show(R))
+  .to(sw,{clipPath:'inset(0 0 0 100%)',duration:.7,ease:'power2.inOut',delay:.05})}
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h=='#main')return;if(h==location.hash||(h=='#home'&&(!location.hash||location.hash=='#home'))){e.preventDefault();if(cur!=='home'||h!='#home')route();else lenis?lenis.scrollTo(0):scrollTo({top:0,behavior:'smooth'})}$('#mm').classList.remove('open');$('#bg').setAttribute('aria-expanded','false')});
+$('#bg').onclick=()=>{const o=$('#mm').classList.toggle('open');$('#bg').setAttribute('aria-expanded',o)};
+
+/* ---------------- LENIS + LOOP ---------------- */
+const STATE={home:true,mx:innerWidth/2,my:innerHeight/2,lx:innerWidth/2,ly:innerHeight/2,idle:0,last:performance.now(),moved:false};
+if(!RM&&typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.1,smoothWheel:true});}
+let lastY=0;
+function loop(t){
+ if(lenis)lenis.raf(t);
+ const y=scrollY,hd=$('#hd');hd.classList.toggle('bg',y>40);if(Math.abs(y-lastY)>6){hd.classList.toggle('hide',y>lastY&&y>300&&!$('#mm').classList.contains('open'));lastY=y}
+ STATE.lx+=(STATE.mx-STATE.lx)*.18;STATE.ly+=(STATE.my-STATE.ly)*.18;
+ lampEl.style.transform=`translate(${STATE.lx}px,${STATE.ly}px)`;tagEl.style.left=STATE.lx+'px';tagEl.style.top=STATE.ly+'px';
+ if(STATE.home)homeFx(t);
+ FX.forEach(f=>f(t));
+ if(!hasG)requestAnimationFrame(loop)}
+const FX=[];
+const lampEl=$('#lamp'),tagEl=$('#tag');
+addEventListener('pointermove',e=>{STATE.mx=e.clientX;STATE.my=e.clientY;STATE.idle=0;STATE.last=performance.now();STATE.moved=true;
+ if(e.pointerType=='mouse'){lampEl.classList.add('on');const c=e.target.closest?.('[data-c]');const k=c?.dataset.c;lampEl.classList.toggle('sm',!!c&&k!='lamp');tagEl.textContent=k=='view'?'Открыть':k=='loupe'?'До / после':k=='drop'?'Капли убегают':'';tagEl.classList.toggle('on',!!tagEl.textContent)}},{passive:true});
+document.documentElement.addEventListener('mouseleave',()=>lampEl.classList.remove('on'));
+/* magnetic */
+if(!TOUCH&&!RM)document.addEventListener('pointermove',e=>{$$('.page.on .mag,#hd .mag').forEach(b=>{const r=b.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy);b.style.translate=d<110?`${dx*.18}px ${dy*.25}px`:'0 0'})},{passive:true});
+
+/* home driver */
+const pA=$('#pA'),pB=$('#pB'),pC=$('#pC'),bar=$('#bar'),stg=$('#stage'),stk=$('#stk'),lay=$('#layers');
+const H={p:0,vis:true};
+function homeFx(){const r=stg.getBoundingClientRect(),span=r.height-innerHeight;const p=clamp(-r.top/span);H.p=p;H.vis=r.bottom>0;
+ const a=1-sm(.16,.26,p),b=sm(.3,.38,p)*(1-sm(.6,.66,p)),c=sm(.7,.78,p);
+ pA.style.opacity=a;pA.style.transform=`translateY(${-p*120}px)`;pA.style.visibility=a<.01?'hidden':'visible';
+ pB.style.opacity=b;pB.style.visibility=b<.01?'hidden':'visible';pC.style.opacity=c;pC.style.visibility=c<.01?'hidden':'visible';
+ $('#hint').style.opacity=1-sm(.02,.08,p);
+ const q=sm(.34,.82,p);$('#rGU').textContent=Math.round(58+34*q);$('#rUM').textContent=Math.round(124-5*q);$('#rHG').textContent=Math.round(100*(1-q))+'%';
+ bar.style.opacity=p>.33&&p<.84?.9:0;bar.style.transform=`translateX(${(-.05+1.1*q)*innerWidth}px)`;
+ const lr=lay.getBoundingClientRect();stk.style.setProperty('--g',(.15+.85*sm(innerHeight*.9,innerHeight*.1,lr.top+lr.height*.25)).toFixed(3))}
+
+/* clock */
+function clk(){try{$('#clk').textContent=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',hour:'2-digit',minute:'2-digit'}).format(new Date())}catch(e){}}clk();setInterval(clk,15000);
+if(TOUCH)$('#heroP').textContent='Детейлинг-студия: полировка, керамика, плёнки и салон. Проведите пальцем по кузову: так выглядит лак под инспекционной лампой.';
+
+/* ---------------- HYDRO CANVAS ---------------- */
+(function(){const c=$('#hood'),x=c.getContext('2d');let W=0,Hh=0,D=[],coat=true,vis=false,mx=-999,my=-999;
+ const rs=()=>{const r=devicePixelRatio>1?2:1;W=c.clientWidth;Hh=c.clientHeight;c.width=W*r;c.height=Hh*r;x.setTransform(r,0,0,r,0,0);D=Array.from({length:Math.round(W*Hh/2400)},()=>nd(Math.random()*Hh))};
+ const nd=y=>({x:Math.random()*W,y,vx:0,vy:0,r:2+Math.random()*Math.random()*7,s:Math.random()*6.28});
+ new ResizeObserver(rs).observe(c);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});c.addEventListener('pointerleave',()=>{mx=my=-999});
+ const set=v=>{coat=v;$('#hOn').setAttribute('aria-pressed',v);$('#hOff').setAttribute('aria-pressed',!v)};$('#hOn').onclick=()=>set(true);$('#hOff').onclick=()=>set(false);
+ FX.push(t=>{if(!vis||!W)return;const g=x.createLinearGradient(0,0,W,Hh);g.addColorStop(0,'#17191d');g.addColorStop(1,'#060708');x.fillStyle=g;x.fillRect(0,0,W,Hh);
+  const sx=W*(.35+.05*Math.sin(t/2600));x.save();x.translate(sx,0);x.rotate(.25);const sg=x.createLinearGradient(-60,0,60,0);sg.addColorStop(0,'transparent');sg.addColorStop(.5,'rgba(244,247,255,.16)');sg.addColorStop(1,'transparent');x.fillStyle=sg;x.fillRect(-60,-Hh,120,Hh*3);x.restore();
+  for(const d of D){const dx=d.x-mx,dy=d.y-my,dd=Math.hypot(dx,dy);if(dd<110&&dd>0){const f=(110-dd)/110*(coat?1.4:.25);d.vx+=dx/dd*f;d.vy+=dy/dd*f}
+   if(coat){d.vy+=.012*d.r/4;d.vx*=.9;d.vy*=.92}else{d.vx*=.8;d.vy*=.8;d.vy+=.002}
+   d.x+=d.vx;d.y+=d.vy;if(d.y>Hh+12||d.x<-20||d.x>W+20){Object.assign(d,nd(-10))}
+   if(coat){x.fillStyle='rgba(0,0,0,.35)';x.beginPath();x.arc(d.x+d.r*.25,d.y+d.r*.35,d.r,0,7);x.fill();const rg=x.createRadialGradient(d.x-d.r*.3,d.y-d.r*.35,0,d.x,d.y,d.r);rg.addColorStop(0,'rgba(255,255,255,.95)');rg.addColorStop(.25,'rgba(200,210,225,.35)');rg.addColorStop(1,'rgba(120,130,150,.15)');x.fillStyle=rg;x.beginPath();x.arc(d.x,d.y,d.r,0,7);x.fill()}
+   else{x.fillStyle='rgba(190,200,215,.10)';x.beginPath();x.ellipse(d.x,d.y,d.r*2.6,d.r*1.6,d.s,0,7);x.fill();x.strokeStyle='rgba(220,226,235,.12)';x.stroke()}}})})();
+
+/* ---------------- LOUPE ---------------- */
+(function(){const c=$('#loupe'),x=c.getContext('2d');let W=0,Hh=0,A=null,B=null,mx=-1,my=-1,tx=-1,ty=-1,vis=false;
+ function base(ctx,blur,swirl){const g=ctx.createLinearGradient(0,0,W,Hh);g.addColorStop(0,'#131417');g.addColorStop(1,'#050506');ctx.fillStyle=g;ctx.fillRect(0,0,W,Hh);
+  const hx=W*.62,hy=Hh*.42;ctx.save();ctx.filter=`blur(${blur}px)`;ctx.translate(hx,hy);ctx.rotate(-.35);ctx.fillStyle='rgba(244,247,255,.85)';ctx.fillRect(-W,-6,W*2,12);ctx.fillStyle='rgba(244,247,255,.25)';ctx.fillRect(-W,-26,W*2,52);ctx.restore();ctx.filter='none';
+  const rg=ctx.createRadialGradient(hx,hy,0,hx,hy,W*.18);rg.addColorStop(0,'rgba(255,255,255,.9)');rg.addColorStop(.15,'rgba(244,247,255,.35)');rg.addColorStop(1,'transparent');ctx.fillStyle=rg;ctx.fillRect(0,0,W,Hh);
+  if(swirl){let s=7;const R=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<1400;i++){const rr=6+Math.pow(R(),.7)*W*.55,a=R()*6.28,al=.55*(1-rr/(W*.55));ctx.strokeStyle=`rgba(244,247,255,${al})`;ctx.lineWidth=.6+R()*.6;ctx.beginPath();ctx.arc(hx,hy,rr,a,a+.08+R()*.22);ctx.stroke()}
+   for(let i=0;i<40;i++){ctx.strokeStyle=`rgba(244,247,255,${.1+R()*.25})`;ctx.lineWidth=.7;ctx.beginPath();const sx=R()*W,sy=R()*Hh;ctx.moveTo(sx,sy);ctx.lineTo(sx+(R()-.5)*W*.3,sy+(R()-.5)*Hh*.2);ctx.stroke()}
+   ctx.fillStyle='rgba(180,180,185,.06)';ctx.fillRect(0,0,W,Hh)}}
+ const mk=(b,s)=>{const o=document.createElement('canvas');o.width=W;o.height=Hh;base(o.getContext('2d'),b,s);return o};
+ const rs=()=>{const r=devicePixelRatio>1?2:1;W=c.clientWidth*r;Hh=c.clientHeight*r;c.width=W;c.height=Hh;A=mk(0,false);B=mk(1.2,true);if(tx<0){tx=W*.55;ty=Hh*.45}};
+ new ResizeObserver(rs).observe(c);new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),k=W/r.width;tx=(e.clientX-r.left)*k;ty=(e.clientY-r.top)*k});
+ FX.push(t=>{if(!vis||!A)return;if(!STATE.moved||TOUCH){tx=W*(.5+.25*Math.sin(t/1700));ty=Hh*(.45+.18*Math.cos(t/2300))}mx+=(tx-mx)*.15;my+=(ty-my)*.15;
+  x.drawImage(A,0,0);const R=Math.min(W,Hh)*.24;x.save();x.beginPath();x.arc(mx,my,R,0,7);x.clip();x.translate(mx,my);x.scale(2,2);x.translate(-mx,-my);x.drawImage(B,0,0);x.restore();
+  x.strokeStyle='rgba(244,247,255,.8)';x.lineWidth=2;x.beginPath();x.arc(mx,my,R,0,7);x.stroke();x.strokeStyle='rgba(244,247,255,.2)';x.lineWidth=10;x.beginPath();x.arc(mx,my,R+6,0,7);x.stroke()})})();
+
+/* ---------------- COOKIE ---------------- */
+function analytics(){/* сюда подключается счётчик Яндекс Метрики после согласия */}
+{let ck=null;try{ck=localStorage.getItem('lm-ck')}catch(e){}
+ const box=$('#ck');const save=v=>{try{localStorage.setItem('lm-ck',v)}catch(e){}box.classList.remove('on');if(v=='all')analytics()};
+ if(ck=='all')analytics();else if(!ck)setTimeout(()=>box.classList.add('on'),3200);
+ $('#ckA').onclick=()=>save('all');$('#ckN').onclick=()=>save('min');$('#ckSet').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();box.classList.add('on')})}
+/* ---------------- FOAM EASTER EGG ---------------- */
+function foam(){if(!hasG||RM){toast('Пенная мойка: вообразите её');return}const f=$('#foam');f.innerHTML='';f.style.display='block';const n=TOUCH?70:140;
+ for(let i=0;i<n;i++){const b=document.createElement('i'),s=20+Math.random()*90;b.style.cssText=`width:${s}px;height:${s}px;left:${Math.random()*100}%;top:${-20-Math.random()*40}%`;f.appendChild(b)}
+ toast('Пенная мойка запущена');
+ gsap.timeline({onComplete:()=>{f.style.display='none';f.innerHTML='';toast('Чисто. Ни одной голограммы')}})
+  .to('#foam i',{top:()=>(20+Math.random()*90)+'%',duration:1.4,ease:'power2.out',stagger:.006})
+  .to('#foam i',{scale:1.3,duration:.6,ease:'sine.inOut'},'-=.2')
+  .to('#foam i',{top:'120%',duration:1.2,ease:'power2.in',stagger:.004},'+=.4')}
+const KC=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];let kp=0;
+addEventListener('keydown',e=>{kp=(e.key==KC[kp]||e.key.toLowerCase()==KC[kp])?kp+1:(e.key==KC[0]?1:0);if(kp==KC.length){kp=0;foam()}});
+let taps=[];$('.logo').addEventListener('click',()=>{const n=performance.now();taps=taps.filter(t=>n-t<2000);taps.push(n);if(taps.length>=5){taps=[];foam()}});
+console.log('%c\n  ЛЮМЕН  \n','font:700 28px Unbounded,sans-serif;color:#0A0B0D;background:#F4F7FF;padding:6px 12px');
+console.log('Проверено лампой. Пять кликов по логотипу или ↑↑↓↓←→←→BA запускают мойку. Двойной клик по машине включает фары.');
+
+/* ---------------- 3D ---------------- */
+let d3=false;function done3d(ok){if(d3)return;d3=true;window.LP.t=100;const fin=()=>{if(window.LP.v<99.5){requestAnimationFrame(fin);return}window.LP.fin=true;finishLoader()};fin()}
+function finishLoader(){const ld=$('#ld');let quick=false;try{quick=Date.now()-(+localStorage.getItem('lm-seen')||0)<864e5;localStorage.setItem('lm-seen',Date.now())}catch(e){}
+ const reveal=()=>{if(location.hash)route();};
+ if(!hasG||RM){ld.remove();return}
+ gsap.timeline({onComplete:()=>ld.remove()}).to('#ld .st',{scaleX:1,duration:quick?.3:.7,ease:'expo.out',stagger:quick?.03:.08}).to('#ld .c',{opacity:0,duration:.3},0).to('#ld',{opacity:0,duration:quick?.35:.8,ease:'power2.inOut'},'-=.2')}
+setTimeout(()=>{if(!window.LP.fin)done3d(false)},7000);
+document.fonts?.ready.then(()=>{window.LP.t=Math.max(window.LP.t,28)});
+show(resolve(location.hash));
+if(hasG){gsap.ticker.add((time)=>loop(time*1000));gsap.ticker.lagSmoothing(0)}else requestAnimationFrame(loop);
+
+import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js').then(T=>{window.LP.t=62;init3D(T);}).catch(e=>{console.warn('3D недоступно',e);done3d(false)});
+
+function init3D(T){
+ const cv=$('#gl'),sk=$('#stage .sk');let R;
+ try{R=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){done3d(false);return}
+ R.setPixelRatio(Math.min(devicePixelRatio,TOUCH?1.5:2));R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;R.outputColorSpace=T.SRGBColorSpace;
+ const S=new T.Scene();S.background=new T.Color('#0A0B0D');S.fog=new T.Fog('#0A0B0D',9,22);
+ const cam=new T.PerspectiveCamera(32,1,.1,60);
+ /* env: studio strips */
+ const pm=new T.PMREMGenerator(R);const E=new T.Scene();E.background=new T.Color('#050506');
+ const em=c=>new T.MeshBasicMaterial({color:c,side:T.DoubleSide});
+ for(let i=-2;i<=2;i++){const m=new T.Mesh(new T.BoxGeometry(14,.12,.5),em(new T.Color(4,4.1,4.3)));m.position.set(0,6,i*2.2);E.add(m)}
+ [[-7,2.5,0],[7,2.5,0]].forEach(p=>{const m=new T.Mesh(new T.PlaneGeometry(6,2.2),em(new T.Color(1.4,1.45,1.5)));m.position.set(...p);m.lookAt(0,1,0);E.add(m)});
+ const top=new T.Mesh(new T.PlaneGeometry(8,4),em(new T.Color(2.2,2.25,2.35)));top.position.set(0,7,0);top.rotation.x=Math.PI/2;E.add(top);
+ [[-3,1.2,-7],[3,1.2,-7],[0,1.2,7]].forEach(p=>{const m=new T.Mesh(new T.PlaneGeometry(1.2,3),em(new T.Color(.9,.92,1)));m.position.set(...p);m.lookAt(0,1,0);E.add(m)});
+ const wall=new T.Mesh(new T.CylinderGeometry(14,14,10,48,1,true),em(new T.Color(.035,.037,.042)));wall.position.y=3;E.add(wall);
+ const fl=new T.Mesh(new T.PlaneGeometry(40,40),em('#0a0a0b'));fl.rotation.x=-Math.PI/2;fl.position.y=-.5;E.add(fl);
+ const env=pm.fromScene(E,.035).texture;S.environment=env;
+ /* uniforms */
+ const U={uLamp:{value:new T.Vector3(1,1,1)},uPolish:{value:0},uOn:{value:1},uDust:{value:0},uHead:{value:1},uFlake:{value:.7}};
+ const body=new T.MeshPhysicalMaterial({color:'#0b0c0e',metalness:.55,roughness:.34,clearcoat:1,clearcoatRoughness:.16,envMapIntensity:1.15});
+ body.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
+  s.vertexShader='varying vec3 vW;varying vec3 vL;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.0)).xyz;vL=transformed;');
+  s.fragmentShader=`varying vec3 vW;varying vec3 vL;uniform vec3 uLamp;uniform float uPolish;uniform float uOn;uniform float uDust;uniform float uHead;uniform float uFlake;
+float h3(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float n3(vec3 x){vec3 i=floor(x);vec3 f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1.,0.,0.)),f.x),mix(h3(i+vec3(0.,1.,0.)),h3(i+vec3(1.,1.,0.)),f.x),f.y),mix(mix(h3(i+vec3(0.,0.,1.)),h3(i+vec3(1.,0.,1.)),f.x),mix(h3(i+vec3(0.,1.,1.)),h3(i+vec3(1.,1.,1.)),f.x),f.y),f.z);}
+`+s.fragmentShader.replace('#include <dithering_fragment>',`
+vec3 col=gl_FragColor.rgb;float az=abs(vL.z);float side=smoothstep(.62,.74,az);
+float s1=1.-smoothstep(.0035,.008,abs(vL.x-.93));float s2=1.-smoothstep(.0035,.008,abs(vL.x+1.0));
+float seam=max(s1,s2)*side*step(.26,vL.y)*step(vL.y,.985);
+seam=max(seam,(1.-smoothstep(.0035,.008,abs(vL.x-1.1)))*step(.8,vL.y)*step(az,.8));
+seam=max(seam,(1.-smoothstep(.0035,.008,abs(az-.8)))*step(1.1,vL.x)*step(.72,vL.y));
+seam=max(seam,(1.-smoothstep(.0035,.008,abs(vL.x+1.86)))*step(.9,vL.y)*step(az,.82));
+col*=1.-.85*seam;
+float ao=mix(.42,1.,smoothstep(.12,.55,vL.y));float dA=min(length(vL.xy-vec2(1.45,.3)),length(vL.xy-vec2(-1.45,.3)));ao*=mix(.35,1.,smoothstep(.5,.7,dA));col*=ao;
+float fl=step(.988,h3(floor(vW*700.)))*(.35+.65*n3(vW*3.));col+=vec3(fl)*.22*uFlake;
+float dh=step(abs(vL.x+.45),.12)*step(abs(vL.y-.86),.011)*side;col=mix(col,vec3(.008),dh);
+float sk=(1.-smoothstep(.22,.25,vL.y))*side;col=mix(col,vec3(.014),sk*.9);
+float gr=step(2.1,vL.x)*step(.2,vL.y)*step(vL.y,.45)*step(az,.64);
+float hx=step(.45,fract(vL.z*36.))*step(.45,fract(vL.y*36.));col=mix(col,vec3(.01)+hx*.035,gr);
+float df=step(vL.x,-2.08)*step(vL.y,.42)*step(az,.82);col=mix(col,vec3(.01)+step(.82,fract(vL.z*8.))*.06,df);
+float lens=step(1.96,vL.x)*step(abs(vL.y-(.67-(vL.x-1.96)*.5)),.045)*step(.3,az)*step(az,.9);
+col=mix(col,vec3(.015,.018,.022)+col*.5,lens*.85);
+float drl=step(1.98,vL.x)*(1.-smoothstep(.006,.012,abs(vL.y-(.695-(vL.x-1.98)*.5))))*step(.34,az)*step(az,.9);
+float tl=step(vL.x,-2.17)*(1.-smoothstep(.009,.016,abs(vL.y-.87)))*step(az,.88);
+col+=vec3(1.,1.02,1.08)*drl*uHead+vec3(1.,.07,.05)*tl*1.8;
+gl_FragColor.rgb=col;
+float dl=distance(vW,uLamp);float fall=exp(-dl*dl*2.0)*uOn;float nz=n3(vW*26.);
+float rings=pow(.5+.5*sin(dl*220.+nz*5.),46.);
+float scr=smoothstep(.62,.92,n3(vW*vec3(2.5,55.,2.5)+3.));
+float sw=(rings*(.3+.7*nz)+scr*.4)*fall*(1.-uPolish)*1.5;
+float core=exp(-dl*dl*26.)*uOn*(.2+.9*uPolish);
+gl_FragColor.rgb+=vec3(.93,.96,1.)*(sw+core*.55+fall*.04);
+float dn=n3(vW*9.)*.6+n3(vW*40.)*.4;
+gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.42,.40,.37)*dn,clamp(uDust,0.,1.)*.7*(1.-exp(-dl*dl*5.)*uOn));
+#include <dithering_fragment>`)};
+ const glass=new T.MeshPhysicalMaterial({color:'#030405',metalness:.2,roughness:.03,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:1.5});
+ const trim=new T.MeshStandardMaterial({color:'#0c0d0f',roughness:.55,metalness:.2});
+ const chrome=new T.MeshStandardMaterial({color:'#c9ced6',metalness:1,roughness:.12,side:T.DoubleSide});
+ const rimM=new T.MeshStandardMaterial({color:'#9aa0a8',metalness:1,roughness:.28});
+ const rimD=new T.MeshStandardMaterial({color:'#3b3e44',metalness:1,roughness:.4,side:T.DoubleSide});
+ const tc=document.createElement('canvas');tc.width=2048;tc.height=256;{const x=tc.getContext('2d');x.fillStyle='#161617';x.fillRect(0,0,2048,256);
+  x.fillStyle='#0c0c0d';for(let i=0;i<2048;i+=22){x.save();x.translate(i,128);x.transform(1,0,.5,1,0,0);x.fillRect(0,-38,5,30);x.fillRect(-10,8,5,30);x.restore()}
+  [104,128,152].forEach(v=>{x.fillRect(0,v-3,2048,6)});
+  x.fillStyle='#262628';x.font='600 26px sans-serif';for(const vv of[44,212])for(let k=0;k<2;k++){x.save();x.translate(k*1024+240,vv);x.fillText('245/35 ZR20  95Y  XL',0,8);x.fillText('M+S  TWI',560,8);x.restore()}
+  x.strokeStyle='rgba(255,255,255,.03)';for(let v=0;v<256;v+=4){x.beginPath();x.moveTo(0,v);x.lineTo(2048,v);x.stroke()}}
+ const tTex=new T.CanvasTexture(tc);tTex.colorSpace=T.SRGBColorSpace;tTex.anisotropy=8;
+ const tire=new T.MeshStandardMaterial({map:tTex,roughness:.9,side:T.DoubleSide});
+ const cal=new T.MeshStandardMaterial({color:'#FF5B14',roughness:.35,metalness:.2});
+ const liner=new T.MeshStandardMaterial({color:'#060607',roughness:.95,side:T.DoubleSide});
+ const dc=document.createElement('canvas');dc.width=dc.height=256;{const x=dc.getContext('2d');x.fillStyle='#6f7379';x.fillRect(0,0,256,256);x.fillStyle='#2c2e32';x.beginPath();x.arc(128,128,54,0,7);x.fill();x.strokeStyle='rgba(255,255,255,.08)';for(let r=60;r<128;r+=3){x.beginPath();x.arc(128,128,r,0,7);x.stroke()}x.fillStyle='#1a1b1e';for(let i=0;i<36;i++){const a=i/36*6.283,rr=78+(i%3)*14;x.beginPath();x.arc(128+Math.cos(a)*rr,128+Math.sin(a)*rr,3.2,0,7);x.fill()}}
+ const dTex=new T.CanvasTexture(dc);dTex.colorSpace=T.SRGBColorSpace;
+ const discM=new T.MeshStandardMaterial({map:dTex,metalness:.8,roughness:.45}),discS=new T.MeshStandardMaterial({color:'#55585e',metalness:.8,roughness:.5});
+ const car=new T.Group();S.add(car);
+ /* parametric body */
+ const crv=K=>{const L=K.length,m=j=>{const a=K[Math.max(0,j-1)],b=K[Math.min(L-1,j+1)];return (b[1]-a[1])/(b[0]-a[0])};return x=>{if(x<=K[0][0])return K[0][1];if(x>=K[L-1][0])return K[L-1][1];let i=0;while(x>K[i+1][0])i++;const x0=K[i][0],y0=K[i][1],x1=K[i+1][0],y1=K[i+1][1],h=x1-x0,t=(x-x0)/h,t2=t*t,t3=t2*t;return (2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*m(i)+(-2*t3+3*t2)*y1+(t3-t2)*h*m(i+1)}};
+ const sp=(v,e)=>Math.sign(v)*Math.pow(Math.abs(v),e);
+ const X0=-2.36,X1=2.36,WX=1.45,AR=.52;
+ const TOP=crv([[-2.36,.8],[-2.3,.93],[-2.14,.99],[-1.8,1.0],[-1.2,1.01],[0,1.0],[.9,.96],[1.5,.88],[2.0,.78],[2.25,.66],[2.36,.52]]);
+ const BOT=crv([[-2.36,.38],[-2.22,.24],[-1.95,.15],[1.95,.15],[2.24,.2],[2.36,.3]]);
+ const WID=crv([[-2.36,.8],[-2.12,.93],[-1.7,.99],[-1.45,1.01],[-1.12,.97],[-.5,.94],[.6,.95],[1.2,.97],[1.45,.985],[1.8,.95],[2.18,.86],[2.36,.76]]);
+ const ROOF=crv([[-1.98,.98],[-1.65,1.1],[-1.1,1.29],[-.5,1.42],[.05,1.46],[.45,1.42],[.85,1.22],[1.28,.94]]);
+ const arch=x=>{let y=-9;for(const c of [-WX,WX]){const d=x-c;if(Math.abs(d)<AR)y=Math.max(y,.3+Math.sqrt(AR*AR-d*d))}return y};
+ const endK=(x,a,b,r)=>{const d=Math.min(x-a,b-x);return d>=r?1:Math.sqrt(Math.max(0,1-Math.pow(1-d/r,2)))};
+ function loft(n,m,a,b,sec,cls){const P=[],I=[[],[]];for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;for(let j=0;j<m;j++)P.push(...sec(x,j/m))}
+  const C=i=>{let sx=0,sy=0,sz=0;for(let j=0;j<m;j++){const k=(i*m+j)*3;sx+=P[k];sy+=P[k+1];sz+=P[k+2]}return[sx/m,sy/m,sz/m]};
+  const c0=P.length/3;P.push(...C(0));const c1=c0+1;P.push(...C(n));
+  for(let i=0;i<n;i++)for(let j=0;j<m;j++){const A=i*m+j,B=i*m+(j+1)%m,Cc=(i+1)*m+j,D=(i+1)*m+(j+1)%m;I[cls?cls(a+(b-a)*(i+.5)/n,(j+.5)/m):0].push(A,Cc,B,B,Cc,D)}
+  for(let j=0;j<m;j++){I[0].push(c0,j,(j+1)%m);I[0].push(c1,n*m+(j+1)%m,n*m+j)}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex([...I[0],...I[1]]);g.addGroup(0,I[0].length,0);g.addGroup(I[0].length,I[1].length,1);g.computeVertexNormals();return g}
+ const NS=TOUCH?150:230,MS=TOUCH?60:84;
+ const bodySec=(x,t)=>{const th=t*Math.PI*2,cx=sp(Math.cos(th),.32),cy=sp(Math.sin(th),.42);
+  const top=TOP(x),b0=BOT(x),ym=b0+(top-b0)*.56,k=endK(x,X0,X1,.24);
+  let y=cy>=0?ym+cy*(top-ym):ym+cy*(ym-b0);
+  const f=cy>0?1-.2*cy*cy:1-.12*Math.pow(-cy,1.6);
+  y=ym+(y-ym)*(.45+.55*k);y=Math.max(y,arch(x));
+  return [x,y,cx*WID(x)*f*k]};
+ const bm=new T.Mesh(loft(NS,MS,X0,X1,bodySec),body);car.add(bm);
+ const CX0=-1.98,CX1=1.28;
+ const cabSec=(x,t)=>{const th=t*Math.PI*2,cx=sp(Math.cos(th),.4),cy=sp(Math.sin(th),.5);const yb=TOP(x)-.05,yr=Math.max(yb+.01,ROOF(x)),h=(cy+1)/2,k=endK(x,CX0,CX1,.35);
+  const w=WID(x),hw=(w*.84)*(1-h)+(w*.6)*h;return [x,yb+h*(yr-yb)*(.3+.7*k),cx*hw*(.55+.45*k)]};
+ const cabCls=(x,t)=>{const th=t*Math.PI*2,cx=sp(Math.cos(th),.4),cy=sp(Math.sin(th),.5),ac=Math.abs(cx);
+  if(cy<-.6)return 0;if(x>.62)return ac>.86?0:1;
+  if(ac>.55){if(cy>.74||x<-1.28||(x>-.24&&x<-.14))return 0;return 1}
+  return x<-.9?1:0};
+ const cm=new T.Mesh(loft(NS,MS,CX0,CX1,cabSec,cabCls),[body,glass]);car.add(cm);
+ /* small parts, baked in car space */
+ const add=(g,m)=>{const o=new T.Mesh(g,m);car.add(o);return o};
+ [1,-1].forEach(s=>{const zz=s*(WID(.66)*.86+.17);const mg=new T.SphereGeometry(1,28,18);mg.scale(.13,.075,.1);mg.translate(.64,1.0,zz);add(mg,body);
+  const st=new T.BoxGeometry(.07,.025,.14);st.translate(.68,.965,s*(WID(.66)*.86+.07));add(st,trim);
+  const ex=new T.CylinderGeometry(.048,.052,.14,24,1,true);ex.rotateZ(Math.PI/2);ex.translate(-2.3,.27,s*.42);add(ex,chrome);
+  const ei=new T.CircleGeometry(.04,20);ei.rotateY(-Math.PI/2);ei.translate(-2.33,.27,s*.42);add(ei,trim)});
+ {const f=new T.BoxGeometry(.18,.045,.025);f.translate(-.8,ROOF(-.8)+.015,0);add(f,body)}
+ {const sp2=new T.BoxGeometry(.32,.022,1.46);sp2.translate(2.2,.16,0);add(sp2,trim)}
+ {const ub=new T.BoxGeometry(3.9,.04,1.6);ub.translate(0,.17,0);add(ub,trim)}
+ [-WX,WX].forEach(x=>{const l=new T.CylinderGeometry(.515,.515,2.02,40,1,true,Math.PI/2,Math.PI);l.rotateX(Math.PI/2);l.translate(x,.3,0);add(l,liner)});
+ /* wheels */
+ const tireG=new T.LatheGeometry([[.3,-.115],[.36,-.122],[.42,-.12],[.448,-.108],[.462,-.085],[.466,-.04],[.467,0],[.466,.04],[.462,.085],[.448,.108],[.42,.12],[.36,.122],[.3,.115]].map(p=>new T.Vector2(p[0],p[1])),96);tireG.rotateX(Math.PI/2);
+ const spS=new T.Shape();spS.moveTo(.075,-.03);spS.lineTo(.29,-.016);spS.lineTo(.29,.016);spS.lineTo(.075,.03);spS.closePath();
+ const spG=new T.ExtrudeGeometry(spS,{depth:.025,bevelEnabled:true,bevelThickness:.008,bevelSize:.006,bevelSegments:2,curveSegments:4});
+ const barG=new T.CylinderGeometry(.296,.296,.2,56,1,true);barG.rotateX(Math.PI/2);
+ const lipG=new T.TorusGeometry(.292,.011,10,72);
+ const hubG=new T.CylinderGeometry(.075,.08,.05,28);hubG.rotateX(Math.PI/2);
+ const nutG=new T.CylinderGeometry(.013,.013,.03,8);nutG.rotateX(Math.PI/2);
+ const discG=new T.CylinderGeometry(.245,.245,.026,56);discG.rotateX(Math.PI/2);
+ const calG=new T.TorusGeometry(.205,.042,12,24,1.15);
+ function wheel(x,z){const g=new T.Group();g.add(new T.Mesh(tireG,tire));g.add(new T.Mesh(barG,rimD));
+  const l=new T.Mesh(lipG,rimM);l.position.z=.095;g.add(l);
+  for(let i=0;i<5;i++)for(const o of[-.13,.13]){const s=new T.Mesh(spG,rimM);s.rotation.z=i/5*Math.PI*2+o;s.position.z=.055;g.add(s)}
+  const h=new T.Mesh(hubG,rimM);h.position.z=.075;g.add(h);
+  for(let i=0;i<5;i++){const n=new T.Mesh(nutG,chrome),a=i/5*Math.PI*2+.6;n.position.set(Math.cos(a)*.045,Math.sin(a)*.045,.1);g.add(n)}
+  const d=new T.Mesh(discG,[discS,discM,discM]);d.position.z=-.03;g.add(d);
+  const c=new T.Mesh(calG,cal);c.rotation.z=x>0?.35:1.7;g.add(c);
+  g.position.set(x,.3,z);if(z<0)g.rotation.y=Math.PI;car.add(g)}
+ wheel(WX,.86);wheel(WX,-.86);wheel(-WX,.86);wheel(-WX,-.86);
+ /* reflective floor */
+ const FY=-.16;const refl=car.clone();refl.scale.y=-1;refl.position.y=2*FY;S.add(refl);
+ const fc=document.createElement('canvas');fc.width=fc.height=512;{const x=fc.getContext('2d');const g=x.createRadialGradient(256,256,30,256,256,256);g.addColorStop(0,'rgba(10,11,13,.74)');g.addColorStop(.5,'rgba(10,11,13,.9)');g.addColorStop(1,'rgba(10,11,13,1)');x.fillStyle=g;x.fillRect(0,0,512,512)}
+ const fT=new T.CanvasTexture(fc);fT.colorSpace=T.SRGBColorSpace;
+ const floor=new T.Mesh(new T.PlaneGeometry(30,30),new T.MeshBasicMaterial({map:fT,transparent:true}));floor.rotation.x=-Math.PI/2;floor.position.y=FY;floor.renderOrder=1;S.add(floor);
+ const shc=document.createElement('canvas');shc.width=shc.height=256;const sx=shc.getContext('2d');const sg=sx.createRadialGradient(128,128,10,128,128,128);sg.addColorStop(0,'rgba(0,0,0,.9)');sg.addColorStop(.6,'rgba(0,0,0,.45)');sg.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=sg;sx.fillRect(0,0,256,256);
+ const sh=new T.Mesh(new T.PlaneGeometry(5.8,2.8),new T.MeshBasicMaterial({map:new T.CanvasTexture(shc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=FY+.004;sh.renderOrder=2;S.add(sh);
+ /* visible ceiling strips */
+ for(let i=-2;i<=2;i++){const m=new T.Mesh(new T.BoxGeometry(9,.04,.12),new T.MeshBasicMaterial({color:'#F4F7FF'}));m.position.set(0,4.2,i*1.6);S.add(m)}
+ S.add(new T.HemisphereLight('#bcc6dc','#050505',.35));
+ const spot=new T.SpotLight('#f4f7ff',140,0,.32,.9,2);S.add(spot,spot.target);
+ window.LP.t=85;
+ /* interaction */
+ const ray=new T.Raycaster(),nd=new T.Vector2(),goal=new T.Vector3(1.2,.9,1.1),hitT=[bm,cm];let pointerIn=false,headOn=true;
+ sk.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();nd.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(nd,cam);const h=ray.intersectObjects(hitT,false)[0];if(h)goal.copy(h.point);pointerIn=true},{passive:true});
+ sk.addEventListener('pointerleave',()=>pointerIn=false);
+ cv.addEventListener('dblclick',()=>{headOn=!headOn;U.uHead.value=headOn?1:3;S.background.set(headOn?'#0A0B0D':'#050506');toast(headOn?'Фары выключены':'Фары включены')});
+ const rs=()=>{const w=sk.clientWidth,h=sk.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};new ResizeObserver(rs).observe(sk);rs();
+ const tgt=new T.Vector3(.15,.55,0);let idleT=0;
+ function pose(ang,rad,y,c=cam){c.position.set(Math.sin(ang)*rad,y,Math.cos(ang)*rad);c.lookAt(tgt)}
+ function frame(t){const p=H.p,e=p*p*(3-2*p);const port=cam.aspect<1?1.55:1;tgt.y=cam.aspect<1?-.45:.55;
+  const ang=.78-1.05*e+(STATE.lx/innerWidth-.5)*.08,rad=(7.4-1.9*e)*port,y=1.85-.6*e+(STATE.ly/innerHeight-.5)*.15;pose(ang,rad,y);
+  if(!pointerIn||TOUCH&&!STATE.moved){goal.set(Math.sin(t/2400)*1.8,.95+.15*Math.sin(t/1300),.9)}
+  U.uLamp.value.lerp(goal,.12);
+  const pol=sm(.32,.82,p);U.uPolish.value=pol;body.clearcoatRoughness=.16*(1-pol)+.015;body.roughness=.34-.12*pol;
+  const now=performance.now();const idle=now-STATE.last;U.uDust.value+=((idle>30000?Math.min(1,(idle-30000)/20000):0)-U.uDust.value)*(idle>30000?.01:.06);
+  $('#lmpst').textContent=U.uDust.value>.3?'пыль оседает':pol>.98?'зеркало':pol>0?'полировка '+Math.round(pol*100)+'%':'активна';
+  spot.position.copy(cam.position).add(new T.Vector3(0,1.2,0));spot.target.position.copy(U.uLamp.value);
+  R.render(S,cam)}
+ /* snapshots */
+ let SR=null;const scam=new T.PerspectiveCamera(30,1.6,.1,60);
+ snap=(col,ang,fin)=>{if(!SR){SR=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});SR.setPixelRatio(1);SR.setSize(960,600,false);SR.toneMapping=T.ACESFilmicToneMapping;SR.outputColorSpace=T.SRGBColorSpace}
+  const keep={c:body.color.getHex(),r:body.roughness,m:body.metalness,cc:body.clearcoat,ccr:body.clearcoatRoughness,on:U.uOn.value,po:U.uPolish.value,du:U.uDust.value};
+  body.color.set(col);const F={gloss:[.3,.5,1,.02],satin:[.45,.35,.3,.3],matte:[.7,.1,0,.5],metal:[.25,.9,1,.03]}[fin]||[.22,.6,1,.02];
+  body.roughness=F[0];body.metalness=F[1];body.clearcoat=F[2];body.clearcoatRoughness=F[3];U.uOn.value=0;U.uPolish.value=1;U.uDust.value=0;U.uFlake.value={matte:0,satin:.3,gloss:.5,metal:1}[fin]??.7;
+  pose(ang,7.2,1.45,scam);const url=(SR.render(S,scam),SR.domElement.toDataURL('image/jpeg',.86));
+  body.color.setHex(keep.c);body.roughness=keep.r;body.metalness=keep.m;body.clearcoat=keep.cc;body.clearcoatRoughness=keep.ccr;U.uOn.value=keep.on;U.uPolish.value=keep.po;U.uDust.value=keep.du;U.uFlake.value=.7;return url};
+ let first=true;
+ FX.push(t=>{if(!STATE.home||!H.vis)return;frame(t);if(first){first=false;document.body.classList.add('gl-on');done3d(true);setTimeout(()=>{fillSnaps(document)},400)}});
+ if(!STATE.home){document.body.classList.add('gl-on');done3d(true);fillSnaps(document)}
+}
+}
+</script>
+</body>
+</html>
