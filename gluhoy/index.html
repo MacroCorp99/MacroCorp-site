@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Глухой переулок</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="claude:search" content="Демонстрационный сайт вымышленного клуба хоррор-квестов «Глухой переулок» с отрендеренными 3D-сценами: ночной коридор с фигурой в освещённой двери, палата с решёткой и лунным лучом, архив с фонариком, детская и лесной обряд. Каталог квестов со шкалой страха, онлайн-бронирование по сеансам с расчётом цены, сертификаты, праздники, правила и контакты. Похоже на сайт квест-комнаты или escape room с кинематографичной тёмной атмосферой.">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@300;500&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* VOICE occasion: кинематографичный хоррор, тихий и дорогой, а не кричащий
+   IDEA афиша фильма: кадры-рендеры ведут, текст как титры поверх темноты
+   PICTURE отрендеренный коридор с фигурой в двери на весь первый экран; кадр на каждый квест
+   COLOUR почти чёрный #0b0a09, белёсый #ece6dc, свет лампы #e3b35c для деталей, красный #c8141f только для действий
+   TYPE IBM Plex Sans Condensed 300/500 + IBM Plex Mono для мелких меток
+   LAYOUT кадр во весь экран, заголовок в нижнем левом углу; на телефоне кадр, под ним заголовок и кнопка */
+:root{color-scheme:dark;--bg:#0b0a09;--bg2:#12100e;--ink:#ece6dc;--mute:#a39a8e;--lamp:#e3b35c;--red:#c8141f;--red2:#a10f18;--line:rgba(236,230,220,.12)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:300;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(36px,5vw,60px)}
+img{max-width:100%;display:block}
+a{color:inherit}
+.mono{font:13px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--mute)}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);max-width:60ch;margin:16px 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:2px;border:1px solid var(--red);background:var(--red);color:#fff;font:500 16px "IBM Plex Sans Condensed",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--red2)}
+.btn.ghost{background:transparent;border-color:rgba(236,230,220,.35);color:var(--ink)}
+.btn.ghost:hover{background:rgba(236,230,220,.06)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.classList.add('js');setTimeout(()=>document.documentElement.classList.remove('js'),2500)</script>
+</head>
+<body>
+<style>
+.demo{position:relative;z-index:30;background:var(--lamp);color:#140f08;text-align:center;font:500 15px/1.35 "IBM Plex Sans Condensed",sans-serif;padding:8px 16px}
+</style>
+<div class="demo" id="demo" role="note">Демонстрационный проект: клуба «Глухой переулок» не существует, адрес, телефон и бронирование ненастоящие.</div>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(11,10,9,.88);backdrop-filter:blur(8px);border-color:var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;padding:12px max(5vw,16px)}
+.logo{white-space:nowrap;font-weight:500;font-size:20px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.logo span{color:var(--lamp)}
+.nav nav{display:flex;gap:22px}
+.nav nav a{text-decoration:none;color:var(--mute);font-size:16px;white-space:nowrap}
+.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:40px;padding:0 16px}
+@media(max-width:1080px){.nav .tel{display:none}}
+@media(max-width:860px){.nav nav{display:none}}
+</style>
+<header class="nav" id="nav"><div class="wrap">
+  <a class="logo" href="#top">Глухой <span>переулок</span></a>
+  <nav aria-label="Разделы"><a href="#quests">Квесты</a><a href="#book">Расписание</a><a href="#how">Как проходит</a><a href="#gifts">Подарки</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a></nav>
+  <span class="tel mono nw" style="color:var(--ink)">+7 (495) 555-13-13</span>
+  <a class="btn" href="#book">Забронировать</a>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;background:#050404}
+.hero .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(11,10,9,1) 0%,rgba(11,10,9,.55) 28%,rgba(11,10,9,0) 55%),linear-gradient(90deg,rgba(11,10,9,.6),rgba(11,10,9,0) 50%)}
+.hero .txt{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(36px,6vw,72px);max-width:1240px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.hero h1{font-size:clamp(56px,9.5vw,136px);letter-spacing:-.035em}
+.hero h1 .w{display:inline-block}
+.hero p{font-size:clamp(18px,1.6vw,21px);color:#d3cabd;margin:18px 0 28px;max-width:44ch}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;gap:14px;border-left:1px solid var(--line);padding-left:24px}
+.facts div{display:grid}
+.facts b{font-weight:300;font-size:30px;line-height:1}
+.js .hero .shot{opacity:0;transform:scale(1.08)}
+.js .hero h1 .w{opacity:0;transform:translateY(18px);filter:blur(8px)}
+.js .hero .fade{opacity:0}
+@media(max-width:760px){.hero{min-height:0;align-items:stretch;display:block}.hero .shot{position:relative;height:62svh;min-height:380px}.hero::after{background:linear-gradient(0deg,rgba(11,10,9,1) 0%,rgba(11,10,9,0) 40%);height:62svh;min-height:380px}.hero .txt{grid-template-columns:1fr;margin-top:-90px}.facts{border-left:0;padding-left:0;grid-template-columns:repeat(3,auto);justify-content:start;gap:20px}.facts b{font-size:24px}}
+</style>
+<section class="hero" id="top">
+  <img class="shot" src="img/hero.jpg" alt="Тёмный коридор с клетчатым полом, в конце приоткрытая дверь, в тёплом свете стоит силуэт человека" width="1920" height="1080" fetchpriority="high">
+  <div class="txt">
+    <div>
+      <h1 aria-label="Глухой переулок"><span class="w" aria-hidden="true">Глухой</span> <span class="w" aria-hidden="true">переулок</span></h1>
+      <p class="fade">Хоррор-квесты с живыми актёрами. Семьдесят минут в темноте, где за каждой дверью кто-то есть.</p>
+      <div class="row fade"><a class="btn" href="#book">Выбрать время</a><a class="btn ghost" href="#quests">Смотреть квесты</a></div>
+    </div>
+    <div class="facts fade">
+      <div><b>4</b><span class="mono">квеста в здании</span></div>
+      <div><b>2–8</b><span class="mono">игроков</span></div>
+      <div><b>70</b><span class="mono">минут игры</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--mute);font:16px "IBM Plex Sans Condensed",sans-serif;cursor:pointer}
+.chip:hover{background:rgba(236,230,220,.05)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:40px}
+.q{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:20px;transition:background .2s}
+.q figure{margin:0 0 20px;position:relative;overflow:hidden;aspect-ratio:16/10;background:#000}
+.q figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.q:hover figure img{transform:scale(1.03)}
+.q .tag{position:absolute;left:12px;top:12px;font:12px "IBM Plex Mono",monospace;background:rgba(11,10,9,.8);border:1px solid var(--line);padding:4px 8px;color:var(--lamp)}
+.q h3{font-size:clamp(30px,3vw,40px)}
+.q p{margin:10px 0 0;color:var(--mute)}
+.qmeta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}
+.qmeta span b{color:var(--ink);font-weight:400}
+.fear{display:flex;align-items:center;gap:10px;margin-top:14px}
+.fear i{display:flex;gap:3px}
+.fear i span{width:22px;height:4px;background:rgba(236,230,220,.15)}
+.fear i span.on{background:var(--lamp)}
+.qfoot{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.price b{font:300 28px "IBM Plex Sans Condensed",sans-serif;color:var(--ink)}
+.empty{grid-column:1/-1;color:var(--mute);padding:40px 0}
+.note{margin-top:28px}
+@media(max-width:760px){.qgrid{grid-template-columns:1fr}}
+</style>
+<section class="band" id="quests"><div class="wrap">
+  <div class="qhead">
+    <div><h2>Квесты</h2><p class="lead">Каждый квест можно пройти в обычном режиме или в контактном, где актёры могут касаться игроков. Контактный только для тех, кому есть 18.</p></div>
+    <div class="filters" role="group" aria-label="Фильтр по страху">
+      <button class="chip" data-f="all" aria-pressed="true">Все</button>
+      <button class="chip" data-f="soft" aria-pressed="false">Для первого раза</button>
+      <button class="chip" data-f="hard" aria-pressed="false">Очень страшно</button>
+      <button class="chip" data-f="kids" aria-pressed="false">С подростками</button>
+    </div>
+  </div>
+  <div class="qgrid" id="qgrid"></div>
+  <p class="note mono">Названия, сюжеты, цены и контакты — образец для макета. Кадры отрендерены для этого сайта.</p>
+</div></section>
+
+<style>
+#book{background:var(--bg2);border-block:1px solid var(--line)}
+.bk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:40px;align-items:start}
+.panel{border:1px solid var(--line);padding:clamp(18px,2.4vw,32px);background:var(--bg)}
+.lbl{display:block;margin:0 0 8px}
+select,input{width:100%;min-height:48px;padding:10px 12px;border-radius:2px;border:1px solid rgba(236,230,220,.22);background:#0e0c0b;color:var(--ink);font:16px "IBM Plex Sans Condensed",sans-serif}
+.days{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:20px 0}
+.day{flex:none;scroll-snap-align:start;width:74px;min-height:66px;border:1px solid var(--line);background:transparent;color:var(--ink);font:13px/1.2 "IBM Plex Mono",monospace;cursor:pointer;border-radius:2px}
+.day b{display:block;font:300 24px "IBM Plex Sans Condensed",sans-serif;margin-top:2px}
+.day.we{color:var(--lamp)}
+.day:hover{background:rgba(236,230,220,.05)}
+.day[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.slot{min-height:62px;border:1px solid var(--line);background:transparent;color:var(--ink);font:300 22px/1.1 "IBM Plex Sans Condensed",sans-serif;cursor:pointer;border-radius:2px}
+.slot small{display:block;font:12px "IBM Plex Mono",monospace;color:var(--mute);margin-top:3px}
+.slot:hover:not(:disabled){background:rgba(236,230,220,.05)}
+.slot:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.slot[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.slot[aria-pressed=true] small{color:#ffd6d6}
+.legend{display:flex;gap:6px 20px;flex-wrap:wrap;margin-top:14px}
+.form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;color:var(--mute);font-size:15px}
+.chk input{width:20px;min-height:20px;height:20px;flex:none;margin-top:3px;accent-color:var(--red)}
+.sum{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:4px}
+.sum .tot{font-weight:300;font-size:40px;line-height:1.1}
+.err{color:#ff9a8f;font-size:15px;min-height:1.2em}
+.ok{display:none}
+.ok h3{font-size:36px;color:var(--lamp)}
+.ok p{color:var(--mute)}
+@media(max-width:900px){.bk{grid-template-columns:1fr}}
+@media(max-width:420px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="book"><div class="wrap">
+  <h2>Расписание и бронь</h2>
+  <p class="lead">Выберите квест, день и сеанс. Предоплата не нужна: администратор перезвонит в течение 15 минут и подтвердит игру.</p>
+  <div class="bk">
+    <div class="panel">
+      <label class="lbl mono" for="bq">Квест</label>
+      <select id="bq"></select>
+      <div class="days" id="days" role="group" aria-label="День"></div>
+      <div class="slots" id="slots" role="group" aria-label="Сеанс"></div>
+      <div class="legend mono"><span>Будни до 17:00 дешевле</span><span>Цена за команду до 4 человек, дальше <span class="nw">+1 000 ₽</span> за игрока</span></div>
+    </div>
+    <div class="panel">
+      <form class="form" id="bf" novalidate>
+        <div class="two">
+          <div><label class="lbl mono" for="bn">Имя</label><input id="bn" autocomplete="given-name" value="Алина"></div>
+          <div><label class="lbl mono" for="bp">Телефон</label><input id="bp" type="tel" autocomplete="tel" placeholder="+7 900 000-00-00"></div>
+        </div>
+        <div class="two">
+          <div><label class="lbl mono" for="bc">Игроков</label><select id="bc"></select></div>
+          <div><label class="lbl mono" for="bm">Режим</label><select id="bm"><option value="0">Обычный</option><option value="1500">Контактный 18+, +1 500 ₽</option></select></div>
+        </div>
+        <label class="chk"><input type="checkbox" id="bt"> В команде есть игроки 14–17 лет: с ними нужен взрослый и согласие родителей</label>
+        <div class="sum" id="sum"></div>
+        <div class="err" id="err" role="alert"></div>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <p class="mono" style="margin:0">Демо: заявка остаётся на странице. Здесь подключается CRM или сервис бронирования.</p>
+      </form>
+      <div class="ok" id="ok" aria-live="polite"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px);align-items:start}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:minmax(7.5em,auto) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+.tl .t{font-weight:300;font-size:clamp(26px,3vw,34px);line-height:1;color:var(--lamp)}
+.tl h3{font-size:22px;font-weight:500;letter-spacing:0}
+.tl p{margin:6px 0 0;color:var(--mute)}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:56px}
+.rules div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px solid var(--line);color:var(--mute)}
+.rules b{font-weight:500;color:var(--ink)}
+@media(max-width:860px){.how,.rules{grid-template-columns:1fr}}
+@media(max-width:420px){.tl li{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="band" id="how"><div class="wrap">
+  <div class="how">
+    <div><h2>Как проходит игра</h2><p class="lead">Страшно должно быть внутри, а не на входе. Поэтому до игры всё спокойно и понятно.</p></div>
+    <ol class="tl">
+      <li><span class="t nw">−15 мин</span><div><h3>Приходите заранее</h3><p>В холле оставите вещи в шкафчике, переоденетесь в чёрные комбинезоны и подпишете правила.</p></div></li>
+      <li><span class="t nw">10 мин</span><div><h3>Инструктаж</h3><p>Ведущий расскажет легенду и стоп-слово. По нему игра останавливается сразу и включается свет.</p></div></li>
+      <li><span class="t nw">70 мин</span><div><h3>Внутри</h3><p>Загадки, тёмные коридоры и актёры. Ведущий видит вас по камерам и подскажет по рации.</p></div></li>
+      <li><span class="t nw">После</span><div><h3>Фото и чай</h3><p>Общее фото в холле, запись с камер по желанию и чай, чтобы прийти в себя.</p></div></li>
+    </ol>
+  </div>
+  <div class="rules">
+    <div><b>14+</b><span>Подростки 14–17 лет играют только со взрослым и с письменным согласием родителей.</span></div>
+    <div><b>18+</b><span>Контактный режим: актёры могут касаться игроков. Нужен паспорт.</span></div>
+    <div><b>Здоровье</b><span>Не рекомендуем при беременности, болезнях сердца и эпилепсии. В квестах есть стробоскоп.</span></div>
+    <div><b>Нельзя</b><span>Приходить в нетрезвом виде, бить актёров и трогать реквизит, помеченный красным.</span></div>
+  </div>
+</div></section>
+
+<style>
+#gifts{position:relative;overflow:hidden;border-block:1px solid var(--line)}
+#gifts .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.45}
+#gifts::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(11,10,9,.85) 45%,rgba(11,10,9,.3) 100%);z-index:1}
+#gifts .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:center}
+.card{aspect-ratio:1.6;width:100%;max-width:480px;justify-self:end;position:relative;overflow:hidden;border:1px solid rgba(227,179,92,.45);background:#000;padding:24px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 46%;opacity:.8}
+.card>*:not(img){position:relative}
+.card .v{font-weight:300;font-size:clamp(36px,4vw,52px);line-height:1;color:var(--lamp)}
+.offers{display:grid;gap:0;margin-top:28px}
+.offers div{border-top:1px solid var(--line);padding:16px 0}
+.offers h3{font-size:24px;font-weight:500;letter-spacing:0}
+.offers p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:860px){#gifts .wrap{grid-template-columns:1fr}.card{justify-self:start}}
+</style>
+<section class="band" id="gifts">
+  <img class="bgimg" src="img/q4.jpg" alt="" aria-hidden="true" loading="lazy">
+  <div class="wrap">
+    <div>
+      <h2>Подарить страх</h2>
+      <p class="lead">Электронный сертификат приходит на почту сразу. Бумажный, в чёрном конверте с сургучом, можно забрать в холле. Действует 6 месяцев на любой квест.</p>
+      <div class="offers">
+        <div><h3>Дни рождения</h3><p>Квест и комната для праздника на 2 часа, торт можно принести свой. Актёр поздравит именинника по сценарию.</p></div>
+        <div><h3>Корпоративы</h3><p>Команды до 30 человек играют в 4 квеста одновременно, потом общий финал в холле. Документы для юрлиц.</p></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn ghost" href="#contacts">Заказать сертификат или праздник</a></p>
+    </div>
+    <div class="card">
+      <img src="img/hero.jpg" alt="" aria-hidden="true" loading="lazy">
+      <span style="font-weight:500;font-size:20px">Глухой <span style="color:var(--lamp)">переулок</span></span>
+      <div><div class="mono" style="color:#d3cabd">Подарочный сертификат</div><div class="v nw">6 500 ₽</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px);align-items:start}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-size:20px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--lamp);font-weight:300;font-size:26px;line-height:.9}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--mute);max-width:60ch}
+@media(max-width:860px){.faq{grid-template-columns:1fr}}
+</style>
+<section class="band" id="faq"><div class="wrap faq">
+  <div><h2>Вопросы</h2><p class="lead">Не нашли ответ — напишите в Telegram, отвечаем с 10:00 до 23:00.</p></div>
+  <div>
+    <details open><summary>Насколько страшно на самом деле?</summary><p>У каждого квеста есть шкала страха из пяти делений. Новичкам советуем начать с «Архива» или «Детской».</p></details>
+    <details><summary>Что если станет совсем плохо?</summary><p>Скажите стоп-слово или поднимите руки над головой. Актёры сразу отходят, включается свет, ведущий выводит игрока за минуту.</p></details>
+    <details><summary>Можно прийти вдвоём?</summary><p>Да, минимальная команда — 2 человека. Цена за команду до 4 игроков одинаковая.</p></details>
+    <details><summary>Как отменить или перенести игру?</summary><p>Бесплатно не позднее чем за 24 часа до начала. Позже — перенос с доплатой 1 000 ₽.</p></details>
+    <details><summary>Есть ли парковка и раздевалка?</summary><p>Во дворе бесплатная парковка на 10 машин. Раздевалка и шкафчики с ключами в холле.</p></details>
+    <details><summary>Можно снимать на телефон?</summary><p>Внутри нельзя, телефоны остаются в шкафчике. Видео с камер можно купить после игры за 1 000 ₽.</p></details>
+  </div>
+</div></section>
+
+<style>
+#contacts{background:#070605;border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.ct div{border-top:1px solid var(--line);padding-top:16px}
+.ct p{margin:8px 0 0;color:var(--mute)}
+.ct p b{color:var(--ink);font-weight:500}
+.cta{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:64px;padding-top:20px;border-top:1px solid var(--line)}
+@media(max-width:900px){.ct{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.ct{grid-template-columns:1fr}}
+</style>
+<section class="band" id="contacts"><div class="wrap">
+  <div class="cta"><h2>Дверь открыта<br>каждый вечер</h2><a class="btn" href="#book">Выбрать сеанс</a></div>
+  <div class="ct">
+    <div><span class="mono">Адрес</span><p><b>Москва, Глухой пер., 13, стр. 2</b><br>Вход со двора, железная дверь без вывески. 7 минут от метро.</p></div>
+    <div><span class="mono">Телефон</span><p><b class="nw">+7 (495) 555-13-13</b><br>Telegram и WhatsApp: <span class="nw">@gluhoy_pereulok</span></p></div>
+    <div><span class="mono">Часы работы</span><p><b>Каждый день 10:00–00:30</b><br>Последний сеанс в 22:15.</p></div>
+    <div><span class="mono">Почта</span><p><b>hello@gluhoy.example</b><br>Для корпоративов и сертификатов.</p></div>
+  </div>
+  <footer class="mono"><span>© 2026 «Глухой переулок»</span><span>Адрес, телефон и почта — образец для макета</span><a href="#top">Наверх</a></footer>
+</div></section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+{
+const Q=[
+ {id:"asylum",img:"q1",name:"Палата №6",t:"Заброшенная больница, где главврач так и не ушёл домой. Лунный свет через решётку — единственное, чему здесь можно верить.",fear:5,min:2,max:6,age:"18+",act:2,f:["hard"],tag:"Хит"},
+ {id:"archive",img:"q2",name:"Архив",t:"Подвал старого НИИ. Найдите личное дело пропавшего лаборанта, пока не сел фонарик.",fear:2,min:2,max:5,age:"14+",act:1,f:["soft","kids"],tag:"Для первого раза"},
+ {id:"nursery",img:"q3",name:"Детская",t:"Дом, где по ночам кто-то поёт колыбельные. Детские загадки с недетской атмосферой.",fear:3,min:2,max:6,age:"14+",act:1,f:["soft","kids"],tag:""},
+ {id:"village",img:"q4",name:"Обряд",t:"Поляна в лесу, круг из камней и праздник, на который вас не звали. Больше всего актёров и самый длинный маршрут.",fear:5,min:3,max:8,age:"18+",act:3,f:["hard"],tag:"Новинка"}
+];
+const TIMES=["10:00","11:45","13:30","15:15","17:00","18:45","20:30","22:15"];
+const fmt=n=>n.toLocaleString("ru-RU")+" ₽";
+const $=id=>document.getElementById(id);
+let filter="all";
+const renderQ=()=>{const list=Q.filter(q=>filter==="all"||q.f.includes(filter));
+ $("qgrid").innerHTML=list.length?list.map(q=>`<article class="q"><figure><img src="img/${q.img}.jpg" alt="Кадр квеста «${q.name}»" loading="lazy" width="1200" height="750">${q.tag?`<span class="tag">${q.tag}</span>`:""}</figure><h3>${q.name}</h3><p>${q.t}</p><div class="fear mono">Страх <i aria-label="${q.fear} из 5">${[1,2,3,4,5].map(n=>`<span class="${n<=q.fear?"on":""}"></span>`).join("")}</i></div><div class="qmeta mono"><span>Игроки <b class="nw">${q.min}–${q.max}</b></span><span>Возраст <b>${q.age}</b></span><span>Время <b class="nw">70 мин</b></span><span>Актёры <b>${q.act}</b></span></div><div class="qfoot"><span class="price mono">от <b class="nw">${fmt(4500)}</b></span><button class="btn ghost" data-q="${q.id}">Выбрать время</button></div></article>`).join(""):`<p class="empty">Таких квестов нет. Попробуйте другой фильтр.</p>`};
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{filter=c.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderQ()}));
+$("qgrid").addEventListener("click",e=>{const b=e.target.closest("[data-q]");if(!b)return;st.q=b.dataset.q;st.slot=null;$("bq").value=st.q;syncCount();pickFirst();renderDays();renderSlots();$("book").scrollIntoView({behavior:"smooth"})});
+
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(14)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const WD=["вс","пн","вт","ср","чт","пт","сб"],MON=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const isWE=d=>d.getDay()===0||d.getDay()===6;
+const price=(d,t)=>isWE(d)?6500:(parseInt(t)<17?4500:5500);
+const busy=(q,di,ti)=>{let h=0;for(const c of q+di+"x"+ti)h=(h*31+c.charCodeAt(0))>>>0;return h%100<(di<2?55:28)};
+const now=new Date();
+const past=(di,t)=>{const [hh,mm]=t.split(":").map(Number);return di===0&&hh*60+mm<=now.getHours()*60+now.getMinutes()+30};
+const st={q:"asylum",d:0,slot:null};
+$("bq").innerHTML=Q.map(q=>`<option value="${q.id}">${q.name} · ${q.age}</option>`).join("");
+const syncCount=()=>{const q=Q.find(x=>x.id===st.q),cur=+$("bc").value||4,sel=Math.min(Math.max(cur,q.min),q.max);$("bc").innerHTML=[...Array(q.max-q.min+1)].map((_,i)=>{const n=q.min+i;return `<option ${n===sel?"selected":""}>${n}</option>`}).join("")};
+const renderDays=()=>{$("days").innerHTML=days.map((d,i)=>`<button type="button" class="day ${isWE(d)?"we":""}" data-d="${i}" aria-pressed="${i===st.d}">${i===0?"сегодня":i===1?"завтра":WD[d.getDay()]}<b>${d.getDate()}</b></button>`).join("")};
+const renderSlots=()=>{const d=days[st.d];$("slots").innerHTML=TIMES.map((t,i)=>{const off=past(st.d,t)||busy(st.q,st.d,i);return `<button type="button" class="slot" data-t="${t}" ${off?"disabled":""} aria-pressed="${st.slot===t}">${t}<small>${off?"занято":fmt(price(d,t))}</small></button>`}).join("");renderSum()};
+const renderSum=()=>{const q=Q.find(x=>x.id===st.q),d=days[st.d],n=+$("bc").value,mode=+$("bm").value;
+ if(!st.slot){$("sum").innerHTML=`<span class="mono">${q.name}, ${d.getDate()} ${MON[d.getMonth()]}. Выберите сеанс.</span>`;return}
+ const base=price(d,st.slot),extra=Math.max(0,n-4)*1000,tot=base+extra+mode;
+ $("sum").innerHTML=`<span>${q.name} · ${d.getDate()} ${MON[d.getMonth()]}, ${WD[d.getDay()]} · <span class="nw">${st.slot}</span></span><span class="mono">До 4 человек <span class="nw">${fmt(base)}</span>${extra?` · ещё ${n-4} игр. <span class="nw">+${fmt(extra)}</span>`:""}${mode?` · контактный <span class="nw">+${fmt(mode)}</span>`:""}</span><span class="tot nw">${fmt(tot)}</span>`};
+const pickFirst=()=>{for(let di=0;di<days.length;di++)for(let ti=0;ti<TIMES.length;ti++)if(!past(di,TIMES[ti])&&!busy(st.q,di,ti)){st.d=di;st.slot=TIMES[ti];return}};
+$("days").addEventListener("click",e=>{const b=e.target.closest("[data-d]");if(!b)return;st.d=+b.dataset.d;st.slot=null;renderDays();renderSlots()});
+$("slots").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b||b.disabled)return;st.slot=b.dataset.t;renderSlots()});
+$("bq").addEventListener("change",e=>{st.q=e.target.value;st.slot=null;syncCount();renderSlots()});
+$("bc").addEventListener("change",renderSum);
+$("bm").addEventListener("change",renderSum);
+$("bf").addEventListener("submit",e=>{e.preventDefault();const name=$("bn").value.trim(),tel=$("bp").value.replace(/\D/g,"");let msg="";
+ if(!st.slot)msg="Выберите сеанс.";else if(!name)msg="Укажите имя.";else if(tel.length<10)msg="Проверьте номер телефона: нужно 10–11 цифр.";else if(+$("bm").value&&$("bt").checked)msg="Контактный режим доступен только командам старше 18 лет.";
+ $("err").textContent=msg;if(msg)return;
+ const q=Q.find(x=>x.id===st.q),d=days[st.d],ok=$("ok");ok.innerHTML="";
+ const h=document.createElement("h3");h.textContent="Заявка принята";
+ const p=document.createElement("p");p.textContent=`${name}, ждём вас на «${q.name}» ${d.getDate()} ${MON[d.getMonth()]} в ${st.slot}. Администратор перезвонит на ${$("bp").value} в течение 15 минут.`;
+ const b=document.createElement("button");b.className="btn ghost";b.type="button";b.textContent="Новая бронь";b.onclick=()=>{ok.style.display="none";$("bf").style.display="grid";st.slot=null;renderSlots()};
+ ok.append(h,p,b);$("bf").style.display="none";ok.style.display="block"});
+renderQ();syncCount();pickFirst();renderDays();renderSlots();
+
+// nav background after hero
+const nav=$("nav"),demo=$("demo");const onScroll=()=>{nav.style.top=Math.max(0,demo.offsetHeight-scrollY)+"px";nav.classList.toggle("solid",scrollY>40)};addEventListener("resize",onScroll);addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+// the page's one moment: the hero shot develops out of darkness, title words rise out of blur
+const root=document.documentElement;
+const denied=matchMedia("(prefers-reduced-motion: reduce)").matches||navigator.connection?.saveData;
+root.dataset.motion=denied?"off":"on";
+const settle=()=>root.classList.remove("js");
+if(denied||!window.gsap){settle()}else{
+ const shot=document.querySelector(".hero .shot");
+ const run=()=>{const tl=gsap.timeline({defaults:{ease:"power3.out"},onComplete:()=>gsap.set(".hero .shot, .hero .w, .hero .fade",{clearProps:"all"})});
+  tl.fromTo(shot,{opacity:0,scale:1.08,filter:"brightness(0)"},{opacity:1,scale:1,filter:"brightness(1)",duration:2.4,ease:"power2.out"})
+    .fromTo(".hero .w",{opacity:0,y:18,filter:"blur(8px)"},{opacity:1,y:0,filter:"blur(0px)",duration:.6,stagger:.09},.7)
+    .fromTo(".hero .fade",{opacity:0},{opacity:1,duration:.6,stagger:.08},1.1);
+  root.classList.remove("js")};
+ if(shot.complete&&shot.naturalWidth)run();else{shot.addEventListener("load",run,{once:true});shot.addEventListener("error",settle,{once:true})}
+}
+}
+</script>
+</body>
+</html>
