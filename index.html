@@ -491,10 +491,12 @@ details p{padding:0 0 28px;color:var(--mute);max-width:760px}
           <div class="fld"><label for="fr">Сайты, которые нравятся (ссылки)</label><input id="fr" name="refs"></div>
         </div>
         <div class="fld"><label for="fm">Комментарий</label><textarea id="fm" name="msg"></textarea></div>
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <p class="fld er" id="fErr" role="alert" style="margin:0 0 12px"></p>
         <label class="cb"><input type="checkbox" id="fpd" required><span>Согласен на обработку персональных данных в соответствии с политикой конфиденциальности</span></label>
         <button class="btn p mag" type="submit">Отправить заявку <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7h12M8 2l5 5-5 5"/></svg></button>
       </form>
-      <div class="ok" id="ok" tabindex="-1"><span class="lab">ЗАЯВКА СФОРМИРОВАНА</span><h3 style="margin:16px 0 12px">Спасибо, <span id="okN"></span></h3><p class="mu">Это демо-версия: данные пока никуда не отправляются. После подключения CRM заявка будет приходить в amoCRM и Telegram с источником трафика, а клиент увидит срок ответа.</p><div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn g s" id="okCopy">Скопировать текст заявки</button><button class="btn g s" id="okNew">Новая заявка</button></div></div>
+      <div class="ok" id="ok" tabindex="-1"><span class="lab">ЗАЯВКА ОТПРАВЛЕНА</span><h3 style="margin:16px 0 12px">Спасибо, <span id="okN"></span></h3><p class="mu">Заявка у нас. Ответим в течение 2 часов в рабочее время — по телефону или в Telegram, как вы указали.</p><div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap"><button class="btn g s" id="okCopy">Скопировать текст заявки</button><button class="btn g s" id="okNew">Новая заявка</button></div></div>
     </div>
     <aside>
       <div><span class="lab">ПОЧТА</span><b>MacroCorp9@gmail.com</b></div>
@@ -686,7 +688,13 @@ $('#ftabs').onclick=e=>{if(e.target.dataset.f===undefined)return;fmode=+e.target
 function prefill(){const m=$('#fm');const fc=ss.get('fromCase'),fk=ss.get('fromCalc');if(fc){m.value=`Хочу проект как «${fc}».`;ss.set('fromCase','')}else if(fk){const t=SVC.find(x=>x.id===st.type);m.value=`Расчёт калькулятора: ${t.t}, уровень «${LV[st.lvl].t}», опции: ${st.opt.map(id=>CALC.opt.find(o=>o.id===id).t).join(', ')||'нет'}. Оценка: ${st.sum}`;ss.set('fromCalc','')}}
 const check=f=>{const i=$('input,textarea',f);if(!i||!i.required)return true;let msg='';if(!i.value.trim())msg=i.id==='fn'?'Напишите, как к вам обращаться':'Оставьте телефон или ник в Telegram, чтобы мы ответили';f.classList.toggle('bad',!!msg);$('.er',f).textContent=msg;return!msg};
 $$('.fld',form).forEach(f=>{const i=$('input,textarea',f);i&&i.addEventListener('blur',()=>check(f));i&&i.addEventListener('input',()=>{if(f.classList.contains('bad'))check(f)})});
-form.addEventListener('submit',e=>{e.preventDefault();const ok=$$('.fld',form).map(check).every(Boolean);if(!ok){$('.bad input',form)?.focus();return}if(!$('#fpd').checked){$('#fpd').focus();$('.cb').style.color='#ff8f7a';return}$('.cb').style.color='';$('#okN').textContent=$('#fn').value.trim();form.style.display='none';$('#ftabs').style.display='none';$('#ok').classList.add('on');$('#ok').focus()});
+form.addEventListener('submit',e=>{e.preventDefault();const ok=$$('.fld',form).map(check).every(Boolean);if(!ok){$('.bad input',form)?.focus();return}if(!$('#fpd').checked){$('#fpd').focus();$('.cb').style.color='#ff8f7a';return}$('.cb').style.color='';send()});
+async function send(){const btn=$('button[type=submit]',form),err=$('#fErr'),d=Object.fromEntries(new FormData(form));d.mode=fmode?'brief':'quick';const u=new URLSearchParams(location.search);d.source=[document.referrer&&('реферер: '+document.referrer),...['utm_source','utm_medium','utm_campaign'].map(k=>u.get(k)&&(k+'='+u.get(k)))].filter(Boolean).join(', ')||'прямой заход';
+ err.textContent='';btn.disabled=true;const lbl=btn.firstChild.textContent;btn.firstChild.textContent='Отправляем… ';
+ try{const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),12000);const r=await fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ctl.signal});clearTimeout(tm);const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw 0;
+  $('#okN').textContent=$('#fn').value.trim();form.style.display='none';$('#ftabs').style.display='none';$('#ok').classList.add('on');$('#ok').focus()}
+ catch(_){err.textContent='Не получилось отправить заявку. Напишите нам напрямую в Telegram @MacroCorp или на MacroCorp9@gmail.com — ответим так же быстро.'}
+ finally{btn.disabled=false;btn.firstChild.textContent=lbl}}
 $('#okNew').onclick=()=>{form.reset();form.style.display='';$('#ftabs').style.display='';$('#ok').classList.remove('on')};
 $('#okCopy').onclick=async e=>{const d=new FormData(form);const txt=[...d.entries()].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('\n');try{await navigator.clipboard.writeText(txt);e.target.textContent='Скопировано'}catch(_){e.target.textContent='Не удалось скопировать'}};
 
